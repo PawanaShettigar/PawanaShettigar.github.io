@@ -3992,8 +3992,8 @@ body #header .content p.typewriter {
 /* The map: covers the open space under the name, tilted back a little like a map lying in space */
 body #header nav {
     position: relative;
-    width: clamp(20rem, 46vw, 46rem);
-    height: clamp(18rem, calc(100vh - 25rem), 34rem);
+    width: clamp(20rem, 62vw, 62rem);
+    height: clamp(19rem, calc(100vh - 24rem), 36rem);
     margin-top: 1.75rem;
     -webkit-transform: perspective(1100px) rotateX(14deg);
     transform: perspective(1100px) rotateX(14deg);
@@ -4079,7 +4079,7 @@ body #header nav ul:before {
     content: '';
     position: absolute;
     top: 0;
-    left: 50%;
+    left: 46%;
     width: 12px;
     height: 12px;
     border: 2px solid #ffd3e4;
@@ -4101,17 +4101,18 @@ body #header nav ul li {
     transform: none;
 }
 
-body #header nav ul li:nth-child(1) { left: 22%; top: 14%; }
-body #header nav ul li:nth-child(2) { left: 76%; top: 30%; }
-body #header nav ul li:nth-child(3) { left: 28%; top: 48%; }
-body #header nav ul li:nth-child(4) { left: 72%; top: 64%; }
-body #header nav ul li:nth-child(5) { left: 26%; top: 80%; }
-body #header nav ul li:nth-child(6) { left: 64%; top: 96%; }
+/* Stops sit at uneven spots across the sky, like places marked on a map */
+body #header nav ul li:nth-child(1) { left: 24%; top: 12%; }
+body #header nav ul li:nth-child(2) { left: 63%; top: 22%; }
+body #header nav ul li:nth-child(3) { left: 40%; top: 41%; }
+body #header nav ul li:nth-child(4) { left: 82%; top: 47%; }
+body #header nav ul li:nth-child(5) { left: 30%; top: 70%; }
+body #header nav ul li:nth-child(6) { left: 70%; top: 90%; }
 
 body #header nav ul li a {
     position: absolute;
     top: 0;
-    left: -12px;
+    left: -18px;
     display: -webkit-flex;
     display: flex;
     -webkit-align-items: center;
@@ -4137,29 +4138,47 @@ body #header nav ul li a {
     transition: color 0.25s ease;
 }
 
-/* Stops on the right side of the trail put their names on the left, towards the middle */
-body #header nav ul li:nth-child(even) a {
+/* Research and Poems put their names on the left, where the trail leaves room */
+body #header nav ul li:nth-child(3) a,
+body #header nav ul li:nth-child(4) a {
     left: auto;
-    right: -12px;
+    right: -18px;
     -webkit-flex-direction: row-reverse;
     flex-direction: row-reverse;
 }
 
-/* Each stop is a small glossy planet */
+/* Each stop is a landmark showing what is there, tilted a little as if drawn by hand */
 body #header nav ul li a:before {
-    content: '';
     -webkit-flex: none;
     flex: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 34% 30%, #ffffff 0%, #ffd0e2 18%, #ff5fae 48%, #c2276e 78%, #6d1240 100%);
-    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 59, 157, 0.55);
-    -webkit-transition: -webkit-transform 0.25s ease, box-shadow 0.25s ease;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    width: 36px;
+    text-align: center;
+    font-family: 'Font Awesome 6 Free', 'Font Awesome 5 Free';
+    font-weight: 900;
+    font-style: normal;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: #ff9ccb;
+    text-shadow:
+        0 1px 0 #d8417f,
+        0 2px 0 #a52a63,
+        0 3px 0 #7a1c49,
+        0 5px 6px rgba(0, 0, 0, 0.75),
+        0 0 14px rgba(255, 59, 157, 0.55);
+    -webkit-transform: rotate(var(--tilt, 0deg));
+    transform: rotate(var(--tilt, 0deg));
+    -webkit-transition: -webkit-transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
+    transition: transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
     -webkit-animation: stop-float 5s ease-in-out infinite;
     animation: stop-float 5s ease-in-out infinite;
 }
+
+/* Intro: astronaut. CV: scroll. Research: satellite dish. Poems: quill. Vault: gem. */
+body #header nav ul li:nth-child(1) a:before { content: '\f4fb'; --tilt: -8deg; }
+body #header nav ul li:nth-child(2) a:before { content: '\f70e'; --tilt: 7deg; }
+body #header nav ul li:nth-child(3) a:before { content: '\f7c0'; --tilt: -12deg; }
+body #header nav ul li:nth-child(4) a:before { content: '\f52d'; --tilt: 14deg; }
+body #header nav ul li:nth-child(5) a:before { content: '\f3a5'; --tilt: -6deg; }
 
 /* The stops float gently, each a little out of step with the others */
 body #header nav ul li:nth-child(2) a:before { -webkit-animation-delay: -0.9s; animation-delay: -0.9s; }
@@ -4193,9 +4212,14 @@ body.motion-paused #header nav ul li a:before {
 
 /* The last stop: X marks the spot */
 body #header nav ul li:last-child a:before {
-    width: 26px;
-    height: 26px;
-    border-radius: 0;
+    content: '';
+    width: 36px;
+    height: 30px;
+    background-size: 30px 30px !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    --tilt: 4deg;
+    text-shadow: none;
     background:
         linear-gradient(45deg, transparent 40%, #ff3b9d 40%, #ff3b9d 60%, transparent 60%),
         linear-gradient(-45deg, transparent 40%, #ff3b9d 40%, #ff3b9d 60%, transparent 60%);
@@ -4219,16 +4243,22 @@ body #header nav ul li a:focus-visible {
 
 body #header nav ul li a:hover:before,
 body #header nav ul li a:focus-visible:before {
-    -webkit-transform: translateY(-3px) scale(1.15);
-    transform: translateY(-3px) scale(1.15);
-    box-shadow: 0 11px 14px rgba(0, 0, 0, 0.6), 0 0 22px rgba(255, 59, 157, 0.9);
+    color: #ffe3f0;
+    text-shadow:
+        0 1px 0 #d8417f,
+        0 2px 0 #a52a63,
+        0 3px 0 #7a1c49,
+        0 9px 10px rgba(0, 0, 0, 0.7),
+        0 0 22px rgba(255, 59, 157, 1);
+    -webkit-transform: rotate(0deg) translateY(-3px) scale(1.2);
+    transform: rotate(0deg) translateY(-3px) scale(1.2);
 }
 
 body #header nav ul li:last-child a:hover:before,
 body #header nav ul li:last-child a:focus-visible:before {
+    text-shadow: none;
     -webkit-transform: translateY(-3px) rotate(90deg) scale(1.1);
     transform: translateY(-3px) rotate(90deg) scale(1.1);
-    box-shadow: none;
 }
 
 /* The template's line through the middle of the menu is not needed */
