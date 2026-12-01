@@ -3949,7 +3949,7 @@ body #header .content p.typewriter {
 body #header nav {
     position: relative;
     width: clamp(20rem, 66vw, 70rem);
-    height: clamp(20rem, calc(100vh - 21rem), 44rem);
+    height: clamp(27rem, calc((100vh - 21rem) * 1.36), 60rem);
     margin-top: 1.5rem;
 }
 
@@ -4033,8 +4033,8 @@ body #header nav ul {
 body #header nav ul:before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 46%;
+    top: 0.2%;
+    left: 56.8%;
     width: 9px;
     height: 9px;
     border: 1.5px solid rgba(255, 228, 238, 0.75);
@@ -4058,12 +4058,12 @@ body #header nav ul li {
 }
 
 /* Stops sit at uneven spots across the sky, like places marked on a map */
-body #header nav ul li:nth-child(1) { left: 26%; top: 10%; }
-body #header nav ul li:nth-child(2) { left: 62%; top: 17%; }
-body #header nav ul li:nth-child(3) { left: 38%; top: 40%; }
-body #header nav ul li:nth-child(4) { left: 80%; top: 50%; }
-body #header nav ul li:nth-child(5) { left: 27%; top: 70%; }
-body #header nav ul li:nth-child(6) { left: 72%; top: 90%; }
+body #header nav ul li:nth-child(1) { left: 31.6%; top: 12.0%; }
+body #header nav ul li:nth-child(2) { left: 65.9%; top: 23.1%; }
+body #header nav ul li:nth-child(3) { left: 35.7%; top: 45.6%; }
+body #header nav ul li:nth-child(4) { left: 83.0%; top: 50.3%; }
+body #header nav ul li:nth-child(5) { left: 43.3%; top: 79.3%; }
+body #header nav ul li:nth-child(6) { left: 85.8%; top: 91.7%; }
 
 body #header nav ul li a {
     position: absolute;
@@ -4095,13 +4095,24 @@ body #header nav ul li a {
     transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 
-/* Research and Poems put their names on the left, where the trail leaves room */
-body #header nav ul li:nth-child(3) a,
-body #header nav ul li:nth-child(4) a {
+/* Research puts its name on the left, where the trail leaves room */
+body #header nav ul li:nth-child(3) a {
     left: auto;
     right: -16px;
     -webkit-flex-direction: row-reverse;
     flex-direction: row-reverse;
+}
+
+/* CV and Poems sit on level stretches of the trail, so their names go above the landmark */
+body #header nav ul li:nth-child(2) a,
+body #header nav ul li:nth-child(4) a {
+    left: 0;
+    right: auto;
+    -webkit-flex-direction: column-reverse;
+    flex-direction: column-reverse;
+    gap: 0.2rem;
+    -webkit-transform: translate(-50%, calc(-100% + 0.95rem));
+    transform: translate(-50%, calc(-100% + 0.95rem));
 }
 
 /* Each stop is a landmark showing what is there, glowing softly like the stars,
@@ -4116,6 +4127,7 @@ body #header nav ul li a:before {
     font-style: normal;
     font-size: 1.5rem;
     line-height: 1;
+    height: 1.5rem;
     color: rgba(255, 214, 230, 0.9);
     text-shadow: 0 0 8px rgba(255, 140, 190, 0.7), 0 0 22px rgba(255, 59, 157, 0.3);
     mix-blend-mode: screen;
@@ -4223,12 +4235,20 @@ body #header nav.use-middle:after {
 
     body #header nav {
         width: 90vw;
-        height: clamp(24rem, calc(100vh - 19rem), 32rem);
+        height: clamp(30rem, calc(100vh - 16rem), 40rem);
     }
 
     body #header nav ul li a {
         font-size: 1.1rem;
         gap: 0.5rem;
+    }
+
+    /* Contact sits near the right edge on phones, so its name goes on the left of the X */
+    body #header nav ul li:nth-child(6) a {
+        left: auto;
+        right: -16px;
+        -webkit-flex-direction: row-reverse;
+        flex-direction: row-reverse;
     }
 }
 
