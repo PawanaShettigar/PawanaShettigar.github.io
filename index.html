@@ -923,7 +923,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     const TRAVEL = 8000;  // ms from the name to the X
     const REST = 1600;    // ms before the next run
-    const length = path.getTotalLength();
 
     let elapsed = 0;
     let last = null;
@@ -932,6 +931,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // The trail is drawn in a 100 x 100 box stretched over the map, so scale its points
         const w = nav.clientWidth / 100;
         const h = nav.clientHeight / 100;
+        const length = path.getTotalLength();  // the layout script can reshape the trail
         const at = progress * length;
         const p = path.getPointAtLength(at);
         const q = path.getPointAtLength(Math.min(length, at + 0.5));
@@ -1117,6 +1117,207 @@ document.addEventListener("DOMContentLoaded", function () {
         lastDraw = now;
         draw();
     }
+
+})();
+
+// =========================================
+// LAYOUT AROUND THE SCENE
+// On wide screens the name, tagline and menu are placed in the open sky
+// between Saturn and the astronaut, so no text ever sits on either of them.
+// The outlines below were measured from the image and video (in image pixels,
+// one value every 8 rows, with a safety margin): how far right Saturn reaches,
+// and how far left the astronaut reaches at any moment of the video.
+// =========================================
+(function () {
+
+    const OUTLINE = {
+        step: 8, w: 1280, h: 720,
+        saturn: [367,374,381,388,396,402,409,414,419,424,429,435,440,443,446,451,457,463,467,470,474,476,481,486,486,498,516,521,525,525,525,525,525,525,525,525,525,524,527,527,527,527,527,523,511,511,502,497,494,490,485,481,478,476,473,473,473,473,462,459,467,474,482,490,498,505,512,520,527,534,541,541,541,541,569,576,582,588,594,600,606,611,617,622,622,622,635,639,639,639],
+        astronaut: [1280,1280,1280,956,936,923,923,923,923,923,935,893,886,886,886,886,886,818,818,818,810,810,810,810,810,810,810,810,809,809,809,809,809,818,818,883,888,897,897,905,890,876,869,869,869,869,869,884,1010,1010,1013,1013,1018,1062,1062,1062,1064,1065,1065,1071,1074,1077,1080,1085,1097,1110,1121,1135,1144,1151,1159,1170,1187,1193,1191,1191,1191,1191,1191,1195,1280,1280,1280,1280,1280,1280,1280,1280,1280,1280]
+    };
+
+    // Pawana's trail: where each stop sits across the open sky (0 = by Saturn, 1 = by the astronaut),
+    // how far down the map (0 to 1), and which side its name goes
+    const STOPS = [
+        { x: 0.00, y: 0.120, label: 'right' },   // Intro
+        { x: 0.90, y: 0.231, label: 'above' },   // CV
+        { x: 0.03, y: 0.456, label: 'right' },   // Research
+        { x: 1.00, y: 0.503, label: 'above' },   // Poems
+        { x: 0.10, y: 0.793, label: 'right' },   // Vault
+        { x: 1.00, y: 0.917, label: 'right' }    // Contact
+    ];
+    const PAD = 22;  // clear space kept between text and the scene, in screen pixels
+
+    const header = document.getElementById('header');
+    const content = header && header.querySelector('.content');
+    const h1 = content && content.querySelector('h1');
+    const tag = content && content.querySelector('.typewriter');
+    const nav = header && header.querySelector('nav');
+    const ul = nav && nav.querySelector('ul');
+    const path = nav && nav.querySelector('.trail path');
+    if (!h1 || !tag || !ul || !path) return;
+
+    const lis = Array.prototype.slice.call(ul.children);
+    const wide = window.matchMedia('(min-aspect-ratio: 4/3)');
+    const originalTrail = path.getAttribute('d');
+
+    // Where Saturn ends and the astronaut begins on a screen row, using the same placement as the CSS
+    function saturnEdge(Y, vw, vh) {
+        const s = Math.max(vw / OUTLINE.w, vh / OUTLINE.h);
+        const ox = (vw - OUTLINE.w * s) / 2, oy = (vh - OUTLINE.h * s) / 2;
+        const i = Math.round((Y - oy) / s / OUTLINE.step);
+        return (i < 0 || i >= OUTLINE.saturn.length) ? 0 : ox + OUTLINE.saturn[i] * s;
+    }
+
+    function astronautEdge(Y, vw, vh) {
+        const lh = Math.min(0.85 * vh, 0.5 * vw), lw = lh * 16 / 9, s = lh / OUTLINE.h;
+        const ox = vw - lw, oy = (vh - lh) / 2;
+        const i = Math.round((Y - oy) / s / OUTLINE.step);
+        return (i < 0 || i >= OUTLINE.astronaut.length) ? vw : ox + OUTLINE.astronaut[i] * s;
+    }
+
+    // The open sky shared by every row from y0 to y1
+    function openSky(y0, y1, vw, vh) {
+        let L = 0, R = vw;
+        for (let Y = y0; Y <= y1; Y += 4) {
+            L = Math.max(L, saturnEdge(Y, vw, vh));
+            R = Math.min(R, astronautEdge(Y, vw, vh));
+        }
+        return [L + PAD, R - PAD];
+    }
+
+    // The tagline types itself in, so its box is not its real width: measure the text itself
+    const ruler = document.createElement('canvas').getContext('2d');
+    function textWidth(el) {
+        const cs = getComputedStyle(el);
+        ruler.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        const text = el.textContent.trim();
+        const spacing = parseFloat(cs.letterSpacing) || 0;
+        return ruler.measureText(text).width + spacing * text.length;
+    }
+
+    function reset() {
+        document.body.classList.remove('has-scene-layout');
+        content.style.transform = '';
+        content.style.removeProperty('--name-size');
+        content.style.removeProperty('--tag-size');
+        tag.classList.remove('tagline-wrap');
+        tag.style.removeProperty('--tag-max');
+        tag.style.transform = '';
+        ul.style.removeProperty('--start-x');
+        ul.style.removeProperty('--start-y');
+        lis.forEach(function (li) { li.style.left = ''; li.style.top = ''; });
+        path.setAttribute('d', originalTrail);
+    }
+
+    function layout() {
+        if (!wide.matches) { reset(); return; }
+        if (document.body.classList.contains('is-article-visible')) return;
+
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const scroll = window.scrollY || 0;
+        if (!document.body.classList.contains('has-scene-layout')) document.body.classList.add('has-scene-layout');
+
+        // 1. Name and tagline: centred in the open sky beside them, smaller only if the gap is too narrow
+        content.style.transform = '';
+        content.style.removeProperty('--name-size');
+        content.style.removeProperty('--tag-size');
+        let nameSize = parseFloat(getComputedStyle(h1).fontSize);
+        let tagSize = parseFloat(getComputedStyle(tag).fontSize);
+        let shift = 0;
+        // The name and the tagline each fit the open sky at their own height, each centred in it.
+        // The tagline never goes below a readable size: if it still does not fit, it wraps onto two lines.
+        const MIN_TAG = 15;
+        tag.classList.remove('tagline-wrap');
+        tag.style.removeProperty('--tag-max');
+        tag.style.transform = '';
+        let tagShift = 0;
+        for (let k = 0; k < 6; k++) {
+            const nr = h1.getBoundingClientRect(), tr = tag.getBoundingClientRect();
+            const skyName = openSky(nr.top + scroll, nr.bottom + scroll, vw, vh);
+            const skyTag = openSky(tr.top + scroll, tr.bottom + scroll, vw, vh);
+            const centre = (skyName[0] + skyName[1]) / 2;
+            const tagWidth = skyTag[1] - skyTag[0];
+            const fitName = (skyName[1] - skyName[0]) / textWidth(h1);
+            const wrapped = tag.classList.contains('tagline-wrap');
+            const fitTag = wrapped ? 1 : tagWidth / textWidth(tag);
+            shift = centre - vw / 2;
+            tagShift = (skyTag[0] + skyTag[1]) / 2 - centre;
+            if (wrapped) tag.style.setProperty('--tag-max', Math.max(120, tagWidth) + 'px');
+            if (fitName >= 0.995 && fitTag >= 0.995) break;
+            if (fitName < 0.995) { nameSize *= fitName; content.style.setProperty('--name-size', nameSize + 'px'); }
+            if (fitTag < 0.995) {
+                tagSize = Math.max(MIN_TAG, tagSize * fitTag);
+                content.style.setProperty('--tag-size', tagSize + 'px');
+                if (tagSize === MIN_TAG) tag.classList.add('tagline-wrap');
+            }
+        }
+        tag.style.transform = tagShift ? 'translateX(' + tagShift + 'px)' : '';
+        content.style.transform = 'translateX(' + shift + 'px)';
+
+        // 2. Menu: each stop slides along its row to stay in the open sky, names included
+        const box = nav.getBoundingClientRect();
+        const top = box.top + scroll, H = box.height, left = box.left, W = box.width;
+        const pts = [[vw / 2 + shift, top]];
+
+        STOPS.forEach(function (stop, i) {
+            const a = lis[i].querySelector('a');
+            const r = a.getBoundingClientRect();
+            const aw = r.width, ah = r.height, icon = 17;
+            const Y = top + stop.y * H;
+            let lo, hi, sky;
+            if (stop.label === 'above') {
+                sky = openSky(Y - ah + 16, Y + 16, vw, vh);
+                lo = sky[0] + aw / 2; hi = sky[1] - aw / 2;
+            } else {
+                sky = openSky(Y - ah / 2, Y + ah / 2, vw, vh);
+                lo = sky[0] + icon; hi = sky[1] - aw + icon;
+            }
+            const x = hi >= lo ? lo + stop.x * (hi - lo) : (lo + hi) / 2;
+            pts.push([x, Y]);
+            lis[i].style.left = ((x - left) / W * 100).toFixed(2) + '%';
+            lis[i].style.top = (stop.y * 100).toFixed(2) + '%';
+        });
+
+        // 3. The trail: S-curves through the stops, in the map's 100 x 100 box
+        const P = pts.map(function (p) { return [(p[0] - left) / W * 100, (p[1] - top) / H * 100]; });
+        // each curve dips at least a label and a half below a stop, so the line never runs through a name
+        const labelH = lis[0].querySelector('a').getBoundingClientRect().height;
+        const dip = Math.max(12, labelH * 2.2 / H * 100);
+        let d = 'M' + P[0][0].toFixed(1) + ',' + P[0][1].toFixed(1);
+        for (let i = 0; i < P.length - 1; i++) {
+            const a = Math.max((P[i + 1][1] - P[i][1]) * 0.55, dip);
+            d += ' C' + P[i][0].toFixed(1) + ',' + (P[i][1] + a).toFixed(1) + ' ' +
+                 P[i + 1][0].toFixed(1) + ',' + (P[i + 1][1] - a).toFixed(1) + ' ' +
+                 P[i + 1][0].toFixed(1) + ',' + P[i + 1][1].toFixed(1);
+        }
+        path.setAttribute('d', d);
+        ul.style.setProperty('--start-x', P[0][0].toFixed(2) + '%');
+        ul.style.setProperty('--start-y', '0%');
+    }
+
+    let queued = false;
+    function schedule() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () { queued = false; layout(); });
+    }
+
+    window.addEventListener('resize', schedule);
+    if (wide.addEventListener) wide.addEventListener('change', schedule);
+    // run once fonts are in, and again after the page's opening reveal has settled
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(schedule);
+    window.addEventListener('load', function () { schedule(); setTimeout(schedule, 1400); setTimeout(schedule, 2600); });
+    // the name block slides into place as the page opens; fit it again once that movement ends
+    const inner = content.querySelector('.inner');
+    if (inner) inner.addEventListener('transitionend', schedule);
+    // when the opening reveal ends or a section closes, the header settles again: re-check then
+    let state = '';
+    new MutationObserver(function () {
+        const b = document.body.classList;
+        const now = b.contains('is-preload') + '|' + b.contains('is-article-visible');
+        if (now !== state) { state = now; schedule(); }
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
 })();
 </script>

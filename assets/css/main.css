@@ -3991,7 +3991,7 @@ body #header .content h1 {
     font-family: 'Fraunces', Georgia, serif;
     font-style: normal;
     font-weight: 800;
-    font-size: 4.8rem;
+    font-size: var(--name-size, 4.8rem);
     line-height: 1.02;
     letter-spacing: 0.005em !important;
     text-transform: none;
@@ -4016,12 +4016,22 @@ body #header .content p.typewriter {
     font-family: 'Fraunces', Georgia, serif;
     font-style: italic;
     font-weight: 400;
-    font-size: 1.4rem;
+    font-size: var(--tag-size, 1.4rem);
     line-height: 1.55;
     letter-spacing: 0.01em;
     text-transform: none;
     color: #fbe9ef;
     text-shadow: 0 1px 0 rgba(147, 63, 97, 0.8), 0 2px 8px rgba(0, 0, 0, 0.85);
+}
+
+/* On narrow gaps the tagline wraps onto two lines rather than shrinking too small (set by the layout script) */
+body #header .content p.typewriter.tagline-wrap {
+    white-space: normal;
+    width: auto;
+    max-width: var(--tag-max, 30rem);
+    border-right: 0;
+    -webkit-animation: none;
+    animation: none;
 }
 
 /* ---------- The map ---------- */
@@ -4104,8 +4114,8 @@ body #header nav ul {
 body #header nav ul:before {
     content: '';
     position: absolute;
-    top: 0.2%;
-    left: 56.2%;
+    top: var(--start-y, 0.2%);
+    left: var(--start-x, 56.2%);
     width: 7px;
     height: 7px;
     border: 1.5px solid rgba(255, 238, 243, 0.8);
@@ -4137,12 +4147,12 @@ body #header nav ul li:nth-child(6) { left: 92.0%; top: 91.7%; }
 body #header nav ul li a {
     position: absolute;
     top: 0;
-    left: -15px;
+    left: -17px;
     display: -webkit-flex;
     display: flex;
     -webkit-align-items: center;
     align-items: center;
-    gap: 0.65rem;
+    gap: 0.7rem;
     width: auto;
     height: auto;
     min-width: 0;
@@ -4151,12 +4161,13 @@ body #header nav ul li a {
     white-space: nowrap;
     font-family: 'Fraunces', Georgia, serif;
     font-style: italic;
-    font-weight: 500;
-    font-size: 1.55rem;
+    font-weight: 600;
+    font-size: clamp(1.45rem, 2.1vw, 2.1rem);
     letter-spacing: 0.005em;
     text-transform: none;
     color: #f8eef2 !important;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+    /* a soft halo in the sky's colour, as on printed maps, so a nearby line never cuts the letters */
+    text-shadow: 0 0 3px rgba(24, 22, 27, 0.95), 0 0 8px rgba(24, 22, 27, 0.9), 0 0 14px rgba(24, 22, 27, 0.7), 0 1px 2px rgba(0, 0, 0, 0.9);
     outline: none;
     -webkit-transform: translateY(-50%);
     transform: translateY(-50%);
@@ -4172,21 +4183,21 @@ body #header nav ul li:nth-child(4) a {
     -webkit-flex-direction: column-reverse;
     flex-direction: column-reverse;
     gap: 0.15rem;
-    -webkit-transform: translate(-50%, calc(-100% + 0.875rem));
-    transform: translate(-50%, calc(-100% + 0.875rem));
+    -webkit-transform: translate(-50%, calc(-100% + 1rem));
+    transform: translate(-50%, calc(-100% + 1rem));
 }
 
 /* Each stop is a small landmark showing what is there, in warm white */
 body #header nav ul li a:before {
     -webkit-flex: none;
     flex: none;
-    width: 30px;
-    height: 1.35rem;
+    width: 34px;
+    height: 1.6rem;
     text-align: center;
     font-family: 'Font Awesome 6 Free', 'Font Awesome 5 Free';
     font-weight: 900;
     font-style: normal;
-    font-size: 1.35rem;
+    font-size: 1.6rem;
     line-height: 1;
     color: #f3e8ec;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
@@ -4204,12 +4215,12 @@ body #header nav ul li:nth-child(5) a:before { content: '\f3a5'; }
 /* The last stop: X marks the spot */
 body #header nav ul li:last-child a:before {
     content: '';
-    width: 30px;
-    height: 24px;
+    width: 34px;
+    height: 28px;
     text-shadow: none;
     background:
-        linear-gradient(45deg, transparent 44%, #f3e8ec 44%, #f3e8ec 56%, transparent 56%) center / 20px 20px no-repeat,
-        linear-gradient(-45deg, transparent 44%, #f3e8ec 44%, #f3e8ec 56%, transparent 56%) center / 20px 20px no-repeat;
+        linear-gradient(45deg, transparent 44%, #f3e8ec 44%, #f3e8ec 56%, transparent 56%) center / 24px 24px no-repeat,
+        linear-gradient(-45deg, transparent 44%, #f3e8ec 44%, #f3e8ec 56%, transparent 56%) center / 24px 24px no-repeat;
     -webkit-filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
 }
@@ -4243,8 +4254,8 @@ body #header nav ul li a:focus-visible:before {
 body #header nav ul li:last-child a:hover:before,
 body #header nav ul li:last-child a:focus-visible:before {
     background:
-        linear-gradient(45deg, transparent 44%, #ff8fc2 44%, #ff8fc2 56%, transparent 56%) center / 20px 20px no-repeat,
-        linear-gradient(-45deg, transparent 44%, #ff8fc2 44%, #ff8fc2 56%, transparent 56%) center / 20px 20px no-repeat;
+        linear-gradient(45deg, transparent 44%, #ff8fc2 44%, #ff8fc2 56%, transparent 56%) center / 24px 24px no-repeat,
+        linear-gradient(-45deg, transparent 44%, #ff8fc2 44%, #ff8fc2 56%, transparent 56%) center / 24px 24px no-repeat;
     -webkit-transform: rotate(90deg) scale(1.1);
     transform: rotate(90deg) scale(1.1);
 }
@@ -4252,6 +4263,14 @@ body #header nav ul li:last-child a:focus-visible:before {
 /* The template's line through the middle of the menu is not needed */
 body #header nav.use-middle:after {
     display: none;
+}
+
+/* Wide screens: the map spans the page and the layout script places each stop in the open sky */
+@media (min-aspect-ratio: 4/3) {
+    body.has-scene-layout #header nav {
+        width: calc(100vw - 5rem);
+        max-width: none;
+    }
 }
 
 /* ---------- Phones and narrow screens ---------- */
@@ -4278,7 +4297,7 @@ body #header nav.use-middle:after {
     /* Contact sits near the right edge on phones, so its name goes on the left of the X */
     body #header nav ul li:nth-child(6) a {
         left: auto;
-        right: -15px;
+        right: -17px;
         -webkit-flex-direction: row-reverse;
         flex-direction: row-reverse;
     }
