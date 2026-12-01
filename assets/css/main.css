@@ -3890,7 +3890,8 @@ body.is-article-visible .bg-planet {
     background-size: 480px 480px, 100% 100%;
 }
 
-.bg-planet {
+.bg-planet,
+.bg-planet-gl {
     display: none;
 }
 
@@ -3902,7 +3903,6 @@ body.is-article-visible .bg-planet {
         display: none;
     }
 
-    .bg-planet,
     #bg-video {
         position: absolute;
         top: calc((100vh - min(85vh, 50vw)) / 2);
@@ -3912,17 +3912,35 @@ body.is-article-visible .bg-planet {
         mask-composite: intersect;
     }
 
+    /* Saturn at its full size, filling the left side top to bottom */
     .bg-planet {
         display: block;
+        position: absolute;
+        top: 0;
         left: 0;
+        width: 100%;
+        height: 100%;
         z-index: 1;
         background: url("../../images/astronaut-bg.jpg") center / cover no-repeat;
-        -webkit-mask-image:
-            linear-gradient(to right, #000 0%, #000 46%, transparent 60%),
-            linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
-        mask-image:
-            linear-gradient(to right, #000 0%, #000 46%, transparent 60%),
-            linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 40%, transparent 56%);
+        mask-image: linear-gradient(to right, #000 0%, #000 40%, transparent 56%);
+    }
+
+    /* The moving Saturn (drawn by the script) covers the left 60% of the screen */
+    .bg-planet-gl {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 60vw;
+        height: 100vh;
+        z-index: 1;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 66%, transparent 93%);
+        mask-image: linear-gradient(to right, #000 0%, #000 66%, transparent 93%);
+    }
+
+    #bg.has-planet-gl .bg-planet {
+        display: none;
     }
 
     #bg-video {
@@ -4011,7 +4029,7 @@ body #header .content p.typewriter {
 /* It fills the open sky under the name; its width follows the free space between the edges */
 body #header nav {
     position: relative;
-    width: min(66vw, 100vh, 62rem);
+    width: min(72vw, 110vh, 68rem);
     height: clamp(24rem, calc(100vh - 19rem), 50rem);
     margin-top: 1.75rem;
 }
@@ -4087,7 +4105,7 @@ body #header nav ul:before {
     content: '';
     position: absolute;
     top: 0.2%;
-    left: 56.8%;
+    left: 56.2%;
     width: 7px;
     height: 7px;
     border: 1.5px solid rgba(255, 238, 243, 0.8);
@@ -4108,13 +4126,13 @@ body #header nav ul li {
     transform: none;
 }
 
-/* Stop positions, as Pawana placed them */
-body #header nav ul li:nth-child(1) { left: 31.6%; top: 12.0%; }
-body #header nav ul li:nth-child(2) { left: 65.9%; top: 23.1%; }
-body #header nav ul li:nth-child(3) { left: 35.7%; top: 45.6%; }
-body #header nav ul li:nth-child(4) { left: 83.0%; top: 50.3%; }
-body #header nav ul li:nth-child(5) { left: 43.3%; top: 79.3%; }
-body #header nav ul li:nth-child(6) { left: 85.8%; top: 91.7%; }
+/* Stop positions: Pawana's placement, spread across the open sky between Saturn and the astronaut */
+body #header nav ul li:nth-child(1) { left: 25.0%; top: 12.0%; }
+body #header nav ul li:nth-child(2) { left: 67.4%; top: 23.1%; }
+body #header nav ul li:nth-child(3) { left: 30.1%; top: 45.6%; }
+body #header nav ul li:nth-child(4) { left: 88.5%; top: 50.3%; }
+body #header nav ul li:nth-child(5) { left: 39.5%; top: 79.3%; }
+body #header nav ul li:nth-child(6) { left: 92.0%; top: 91.7%; }
 
 body #header nav ul li a {
     position: absolute;
@@ -4144,14 +4162,6 @@ body #header nav ul li a {
     transform: translateY(-50%);
     -webkit-transition: color 0.25s ease;
     transition: color 0.25s ease;
-}
-
-/* Research puts its name on the left, where the trail leaves room */
-body #header nav ul li:nth-child(3) a {
-    left: auto;
-    right: -15px;
-    -webkit-flex-direction: row-reverse;
-    flex-direction: row-reverse;
 }
 
 /* CV and Poems sit on level stretches of the trail, so their names go above the landmark */

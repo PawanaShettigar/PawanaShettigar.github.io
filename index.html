@@ -46,7 +46,7 @@
 							</div>
 						</div>
 						<nav>
-							<svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M56.8,0.2 C56.8,6.7 31.6,5.5 31.6,12.0 C31.6,18.1 65.9,17.0 65.9,23.1 C65.9,35.5 35.7,33.2 35.7,45.6 C35.7,50.6 83.0,45.3 83.0,50.3 C83.0,66.2 43.3,63.3 43.3,79.3 C43.3,86.1 85.8,84.9 85.8,91.7" /></svg>
+							<svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M56.2,0.2 C56.2,12.2 25.0,0.0 25.0,12.0 C25.0,24.0 67.4,11.1 67.4,23.1 C67.4,35.5 30.1,33.2 30.1,45.6 C30.1,57.6 88.5,38.3 88.5,50.3 C88.5,66.2 39.5,63.3 39.5,79.3 C39.5,91.3 92.0,79.7 92.0,91.7" /></svg>
 							<ul>
 								<li><a href="#intro">Intro</a></li>
 								<li><a href="#CV">CV</a></li>
@@ -718,6 +718,7 @@
 			<div id="bg">
 				<!-- On wide screens the planet (from the still) sits at the left edge and the video's astronaut at the right edge -->
 				<div class="bg-planet" aria-hidden="true"></div>
+				<canvas class="bg-planet-gl" aria-hidden="true"></canvas>
 				<!-- Astronaut loop. Started by the script below so reduced motion and data saver are respected. -->
 				<video id="bg-video" muted loop playsinline preload="none" poster="images/astronaut-bg.jpg" aria-hidden="true" tabindex="-1">
 					<source src="images/astronaut-bg.mp4" type="video/mp4" />
@@ -969,6 +970,153 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     requestAnimationFrame(frame);
+
+})();
+
+// =========================================
+// SATURN IN MOTION
+// On wide screens, Saturn is drawn from the still image with gentle motion:
+// the cloud bands sway and swirl like wind, and a soft light slides along the
+// ring. It stops with the pause button, while a section is open, and for
+// reduced motion. Without WebGL the still planet simply stays.
+// =========================================
+(function () {
+
+    const bg = document.getElementById('bg');
+    const canvas = bg && bg.querySelector('.bg-planet-gl');
+    if (!canvas) return;
+
+    const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+    if (!gl) return;
+
+    const wide = window.matchMedia('(min-aspect-ratio: 4/3)');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
+    const FRAG = [
+        'precision mediump float;',
+        'uniform sampler2D u_img;',
+        'uniform vec2 u_view;',     // screen size in px
+        'uniform vec2 u_size;',     // image size in px
+        'uniform float u_t;',       // seconds
+        // Saturn's disc in the image (fitted to its edge) and the line where the front ring crosses it
+        'const vec2 C = vec2(33.4, 289.6);',
+        'const float R = 408.0;',
+        'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+        'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);',
+        '  return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);}',
+        'void main(){',
+        '  vec2 frag = vec2(gl_FragCoord.x, u_view.y - gl_FragCoord.y);',
+        '  float s = max(u_view.x / u_size.x, u_view.y / u_size.y);',
+        '  vec2 p = (frag - 0.5 * u_view) / s + 0.5 * u_size;',
+        '  vec2 q = p;',
+        '  vec2 d = (p - C) / R;',
+        '  float r = length(d);',
+        '  float ringTop = 390.0 + 0.6 * p.x;',
+        // clouds move only on the disc, above the front ring, and not at the very edge
+        '  float w = (1.0 - smoothstep(0.80, 0.94, r)) * (1.0 - smoothstep(ringTop - 45.0, ringTop - 10.0, p.y));',
+        '  if (w > 0.0) {',
+        '    float z = sqrt(max(0.0, 1.0 - r * r));',
+        '    float sway = sin(d.y * 16.0 + u_t * 0.35) * 0.7 + sin(d.y * 6.0 - u_t * 0.22) * 0.8;',
+        '    vec2 n = vec2(noise(p * 0.010 + vec2(u_t * 0.06, 0.0)), noise(p * 0.010 + vec2(7.3, u_t * 0.05))) - 0.5;',
+        '    q += (vec2(sway * 3.0 * z, 0.0) + n * vec2(9.0, 4.0)) * w;',
+        '  }',
+        '  vec4 col = texture2D(u_img, q / u_size);',
+        // a soft light slides along the front ring, left to right
+        '  float band = p.y - ringTop;',
+        '  float inRing = smoothstep(-6.0, 4.0, band) * (1.0 - smoothstep(70.0, 85.0, band)) * step(p.x, 620.0);',
+        '  float lum = dot(col.rgb, vec3(0.299, 0.587, 0.114));',
+        '  float glint = exp(-pow((p.x - mod(u_t * 70.0, 900.0) + 150.0) / 60.0, 2.0));',
+        '  col.rgb += inRing * smoothstep(0.35, 0.7, lum) * glint * 0.16;',
+        '  gl_FragColor = vec4(col.rgb, 1.0);',
+        '}'
+    ].join('\n');
+
+    function shader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    }
+
+    const vs = shader(gl.VERTEX_SHADER, VERT);
+    const fs = shader(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return;
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'a');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const uView = gl.getUniformLocation(prog, 'u_view');
+    const uSize = gl.getUniformLocation(prog, 'u_size');
+    const uT = gl.getUniformLocation(prog, 'u_t');
+
+    const img = new Image();
+    img.onload = function () {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+        gl.uniform2f(uSize, img.naturalWidth, img.naturalHeight);
+        bg.classList.add('has-planet-gl');
+        requestAnimationFrame(frame);
+    };
+    img.src = 'images/astronaut-bg.jpg';
+
+    let t = 0;          // animation time in seconds, only advances while moving
+    let lastNow = null;
+    let lastDraw = 0;
+    let drawn = false;
+
+    function draw() {
+        const w = Math.round(window.innerWidth * 0.6);
+        const h = window.innerHeight;
+        if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+            gl.viewport(0, 0, w, h);
+            drawn = false;
+        }
+        gl.uniform2f(uView, window.innerWidth, h);
+        gl.uniform1f(uT, t);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        drawn = true;
+    }
+
+    function frame(now) {
+        requestAnimationFrame(frame);
+        if (!wide.matches) { lastNow = null; return; }
+
+        const still = reduceMotion.matches ||
+            document.body.classList.contains('motion-paused') ||
+            document.body.classList.contains('is-article-visible');
+
+        if (still) {
+            lastNow = null;
+            if (!drawn || canvas.width !== Math.round(window.innerWidth * 0.6) || canvas.height !== window.innerHeight) draw();
+            return;
+        }
+
+        if (lastNow !== null) t += (now - lastNow) / 1000;
+        lastNow = now;
+
+        // about 30 frames a second is plenty for slow clouds, and kinder to laptops
+        if (now - lastDraw < 33) return;
+        lastDraw = now;
+        draw();
+    }
 
 })();
 </script>
