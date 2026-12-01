@@ -3737,7 +3737,427 @@ h1, .section-title {
   }
 }
 
+/* ==========================================================================
+   ASTRONAUT BACKGROUND VIDEO
+   Sits between the still image (#bg:after) and the dark overlay (#bg:before),
+   so text contrast and the blur when a section opens stay the same.
+   ========================================================================== */
 
+/* The still is the first frame of the video, so nothing jumps when it starts */
+#bg:after {
+    background-image: url("../../images/astronaut-bg.jpg");
+    -moz-transform: none;
+    -webkit-transform: none;
+    -ms-transform: none;
+    transform: none;
+    z-index: 0;
+}
 
+#bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    z-index: 1;
+    pointer-events: none;
+    -moz-transition: -moz-transform 0.325s ease-in-out, -moz-filter 0.325s ease-in-out;
+    -webkit-transition: -webkit-transform 0.325s ease-in-out, -webkit-filter 0.325s ease-in-out;
+    -ms-transition: -ms-transform 0.325s ease-in-out, -ms-filter 0.325s ease-in-out;
+    transition: transform 0.325s ease-in-out, filter 0.325s ease-in-out;
+}
 
+/* Same soft blur as the old background when a section is open */
+body.is-article-visible #bg-video,
+body.is-article-visible #bg:after {
+    -moz-transform: scale(1.03);
+    -webkit-transform: scale(1.03);
+    -ms-transform: scale(1.03);
+    transform: scale(1.03);
+    -moz-filter: blur(0.2rem);
+    -webkit-filter: blur(0.2rem);
+    -ms-filter: blur(0.2rem);
+    filter: blur(0.2rem);
+}
 
+/* Pause / play button: same circle as the footer icons */
+.bg-video-toggle,
+.bg-video-toggle:hover,
+.bg-video-toggle:active {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 10;
+    width: 2.25rem;
+    height: 2.25rem;
+    min-width: 0;
+    padding: 0 !important; /* the site-wide button rule forces 2rem side padding */
+    border: 0;
+    border-radius: 100%;
+    background-color: rgba(19, 21, 25, 0.35);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    letter-spacing: 0;
+    line-height: 2.25rem;
+    text-indent: 0;
+    -moz-transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.325s ease-in-out, visibility 0.325s ease-in-out;
+    -webkit-transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.325s ease-in-out, visibility 0.325s ease-in-out;
+    -ms-transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.325s ease-in-out, visibility 0.325s ease-in-out;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, opacity 0.325s ease-in-out, visibility 0.325s ease-in-out;
+}
+
+.bg-video-toggle .icon {
+    color: #ff3b9d;
+}
+
+.bg-video-toggle .icon:before {
+    margin: 0;
+}
+
+.bg-video-toggle:hover,
+.bg-video-toggle:focus-visible {
+    background-color: rgba(255, 59, 157, 0.15);
+    box-shadow: inset 0 0 0 1px #ff3b9d, 0 4px 12px rgba(255, 59, 157, 0.3);
+    transform: translateY(-3px);
+}
+
+.bg-video-toggle:focus-visible {
+    outline: 2px solid #ff3b9d;
+    outline-offset: 3px;
+}
+
+/* Phones: the copyright line runs edge to edge at the bottom, so use the top corner */
+@media screen and (max-width: 736px) {
+    .bg-video-toggle,
+    .bg-video-toggle:hover,
+    .bg-video-toggle:active {
+        top: 1rem;
+        right: 1rem;
+        bottom: auto;
+    }
+}
+
+/* Hidden until the script runs (the site-wide button rule forces display with !important) */
+.bg-video-toggle[hidden] {
+    display: none !important;
+}
+
+/* Out of the way while the page loads and while a section is open */
+body.is-preload .bg-video-toggle,
+body.is-article-visible .bg-video-toggle {
+    opacity: 0;
+    visibility: hidden; /* also keeps it out of the keyboard tab order */
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #bg-video,
+    .bg-video-toggle {
+        -moz-transition: none;
+        -webkit-transition: none;
+        -ms-transition: none;
+        transition: none;
+    }
+
+    .bg-video-toggle:hover,
+    .bg-video-toggle:focus-visible {
+        transform: none;
+    }
+}
+
+/* ==========================================================================
+   HEADER AS A PAGE FROM A STAR ATLAS
+   The name is set like an engraved constellation label, and the menu is a
+   constellation running down the open sky between the planet and the
+   astronaut: each section is a star on the line, its name beside it.
+   Pink only marks what you can interact with.
+   ========================================================================== */
+
+/* A soft dark glow behind the centre keeps the light text readable over the video */
+body #header {
+    background-image: radial-gradient(ellipse at center, rgba(10, 9, 11, 0.6) 0%, rgba(10, 9, 11, 0.3) 45%, rgba(10, 9, 11, 0) 72%);
+}
+
+/* No white connector lines between the parts any more */
+body #header > *:before {
+    display: none;
+}
+
+body #header > * {
+    margin-top: 1.75rem;
+}
+
+body #header > :first-child {
+    margin-top: 0;
+}
+
+/* A tiny ringed planet above the name, echoing the one in the background,
+   instead of the gem in a circle */
+body #header .logo {
+    position: relative;
+    width: 3rem;
+    height: 1.5rem;
+    line-height: 1;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+body #header .logo .icon {
+    display: none;
+}
+
+body #header .logo:before,
+body #header .logo:after {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+}
+
+/* the ring */
+body #header .logo:before {
+    width: 2.6rem;
+    height: 0.7rem;
+    background: none;
+    border: 1px solid rgba(255, 196, 220, 0.8);
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255, 59, 157, 0.45);
+    -webkit-transform: translate(-50%, -50%) rotate(-18deg);
+    transform: translate(-50%, -50%) rotate(-18deg);
+}
+
+/* the planet */
+body #header .logo:after {
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff6fa 0%, #f4b8cc 55%, #c98f86 100%);
+    box-shadow: 0 0 12px rgba(255, 59, 157, 0.7), 0 0 30px rgba(255, 59, 157, 0.35);
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+}
+
+/* Name and tagline: engraved italic, no box */
+body #header .content {
+    border: 0;
+}
+
+body #header .content .inner {
+    padding: 0 1rem;
+    background: none;
+}
+
+body #header .content h1 {
+    font-family: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 3.75rem;
+    line-height: 1.1;
+    letter-spacing: 0.01em !important;
+    text-transform: none;
+    margin: 0 0 0.75rem 0;
+    color: #f6eef1;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-text-fill-color: #f6eef1;
+    text-shadow: 0 0 22px rgba(255, 59, 157, 0.35), 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+body #header .content p.typewriter {
+    font-family: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: rgba(246, 238, 241, 0.88);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* The constellation menu, running down the middle */
+body #header nav {
+    width: 22rem;
+    max-width: 92vw;
+}
+
+body #header nav ul {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+/* The line joining the stars. Its points match the star positions below:
+   each row is 2.75rem tall and the stars step 6px left and right of centre. */
+body #header nav .asterism {
+    position: absolute;
+    top: 0;
+    left: calc(50% - 12px);
+    width: 24px;
+    height: 16.5rem;
+    overflow: visible;
+    pointer-events: none;
+    -webkit-clip-path: inset(0 0 0 0);
+    clip-path: inset(0 0 0 0);
+    -webkit-transition: -webkit-clip-path 1.6s ease-in-out 0.5s;
+    transition: clip-path 1.6s ease-in-out 0.5s;
+}
+
+body #header nav .asterism polyline {
+    fill: none;
+    stroke: rgba(244, 184, 204, 0.55);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+/* While the page loads the line is hidden, then it draws itself downwards */
+body.is-preload #header nav .asterism {
+    -webkit-clip-path: inset(0 0 100% 0);
+    clip-path: inset(0 0 100% 0);
+}
+
+body #header nav ul li {
+    display: block;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+}
+
+body #header nav ul li a {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 2.75rem;
+    line-height: 2.75rem;
+    min-width: 0;
+    font-family: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+    outline: none;
+    -webkit-transition: color 0.25s ease;
+    transition: color 0.25s ease;
+}
+
+/* Names alternate sides of the line, like labels on a star chart */
+body #header nav ul li:nth-child(odd) a {
+    text-align: right;
+    padding: 0 calc(50% + 1.1rem) 0 0;
+}
+
+body #header nav ul li:nth-child(even) a {
+    text-align: left;
+    padding: 0 0 0 calc(50% + 1.1rem);
+}
+
+/* Each section is a star drawn the way star charts draw them: a round dot,
+   sized by brightness. The orbit ring (a:after) appears on hover and focus. */
+body #header nav ul li a:before,
+body #header nav ul li a:after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(50% - 6px);
+    border-radius: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+}
+
+body #header nav ul li:nth-child(even) a:before,
+body #header nav ul li:nth-child(even) a:after {
+    left: calc(50% + 6px);
+}
+
+body #header nav ul li a:before {
+    width: 7px;
+    height: 7px;
+    background: #fff3f8;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 14px rgba(255, 59, 157, 0.55);
+    -webkit-transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+body #header nav ul li:nth-child(1) a:before { width: 5px; height: 5px; }
+body #header nav ul li:nth-child(3) a:before { width: 9px; height: 9px; }
+body #header nav ul li:nth-child(4) a:before { width: 8px; height: 8px; }
+body #header nav ul li:nth-child(5) a:before { width: 6px; height: 6px; }
+
+body #header nav ul li a:after {
+    width: 22px;
+    height: 22px;
+    border: 1px solid rgba(255, 59, 157, 0.85);
+    opacity: 0;
+    -webkit-transform: translate(-50%, -50%) scale(0.4);
+    transform: translate(-50%, -50%) scale(0.4);
+    -webkit-transition: opacity 0.3s ease, -webkit-transform 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Hover and keyboard focus: the star flares and its name turns pink */
+body #header nav ul li a:hover,
+body #header nav ul li a:focus-visible {
+    background-color: transparent;
+    color: #ffb8d7 !important;
+}
+
+body #header nav ul li a:focus-visible {
+    text-decoration: underline dotted rgba(255, 59, 157, 0.9);
+    text-underline-offset: 0.3em;
+}
+
+body #header nav ul li a:hover:before,
+body #header nav ul li a:focus-visible:before {
+    background: #ff3b9d;
+    box-shadow: 0 0 10px rgba(255, 59, 157, 1), 0 0 26px rgba(255, 59, 157, 0.7);
+}
+
+body #header nav ul li a:hover:after,
+body #header nav ul li a:focus-visible:after {
+    opacity: 1;
+    -webkit-transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) scale(1);
+}
+
+body #header nav ul li a:active {
+    background-color: transparent;
+}
+
+/* The template's line through the middle of the menu is not needed */
+body #header nav.use-middle:after {
+    display: none;
+}
+
+@media screen and (max-width: 736px) {
+    body #header .content h1 {
+        font-size: 2.75rem;
+    }
+
+    body #header .content p.typewriter {
+        font-size: 1.05rem;
+    }
+
+    body #header nav ul li a {
+        font-size: 1.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body #header nav .asterism,
+    body #header nav ul li a,
+    body #header nav ul li a:before,
+    body #header nav ul li a:after {
+        -webkit-transition: none;
+        transition: none;
+    }
+}

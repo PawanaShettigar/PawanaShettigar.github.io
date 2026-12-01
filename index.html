@@ -12,6 +12,9 @@
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
 
 </head>
 	<body class="is-preload">
@@ -43,6 +46,7 @@
 							</div>
 						</div>
 						<nav>
+							<svg class="asterism" viewBox="0 0 24 264" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="6,22 18,66 6,110 18,154 6,198 18,242" /></svg>
 							<ul>
 								<li><a href="#intro">Intro</a></li>
 								<li><a href="#CV">CV</a></li>
@@ -711,7 +715,15 @@
 			</div>
 
 		<!-- BG -->
-			<div id="bg"></div>
+			<div id="bg">
+				<!-- Astronaut loop. Started by the script below so reduced motion and data saver are respected. -->
+				<video id="bg-video" muted loop playsinline preload="none" poster="images/astronaut-bg.jpg" aria-hidden="true" tabindex="-1">
+					<source src="images/astronaut-bg.mp4" type="video/mp4" />
+				</video>
+			</div>
+			<button type="button" id="bg-video-toggle" class="bg-video-toggle" aria-pressed="false" aria-label="Pause background animation" title="Pause background animation" hidden>
+				<span class="icon solid fa-pause" aria-hidden="true"></span>
+			</button>
 
 		<!-- Scripts -->
 			<script src="assets/js/jquery.min.js"></script>
@@ -812,6 +824,78 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+</script>
+
+<script>
+// =========================================
+// ASTRONAUT BACKGROUND VIDEO
+// Plays unless the visitor prefers reduced motion or has data saver on.
+// The pause button remembers the visitor's own choice, which always wins.
+// =========================================
+(function () {
+
+    const video = document.getElementById('bg-video');
+    const toggle = document.getElementById('bg-video-toggle');
+
+    if (!video || !toggle) return;
+
+    const icon = toggle.querySelector('.icon');
+    const STORAGE_KEY = 'bgVideoPaused';
+
+    const prefersReducedMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+
+    let savedChoice = null;
+    try { savedChoice = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+
+    const startPaused = savedChoice !== null
+        ? savedChoice === '1'
+        : (prefersReducedMotion || saveData);
+
+    function showState(paused) {
+        const label = paused ? 'Play background animation' : 'Pause background animation';
+        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        toggle.setAttribute('aria-label', label);
+        toggle.title = label;
+        icon.classList.toggle('fa-pause', !paused);
+        icon.classList.toggle('fa-play', paused);
+    }
+
+    // The button always shows what the video is really doing.
+    video.addEventListener('play', function () { showState(false); });
+    video.addEventListener('pause', function () { showState(true); });
+
+    function play() {
+        const attempt = video.play();
+        // Some phones block autoplay (for example in low power mode): the button then offers Play.
+        if (attempt && attempt.catch) attempt.catch(function () { showState(video.paused); });
+    }
+
+    function pause() {
+        video.pause();
+    }
+
+    showState(true);
+    toggle.hidden = false;
+
+    if (startPaused) {
+        pause();
+    } else {
+        play();
+    }
+
+    toggle.addEventListener('click', function () {
+        const pausing = !video.paused;
+        if (pausing) {
+            pause();
+        } else {
+            play();
+        }
+        try { localStorage.setItem(STORAGE_KEY, pausing ? '1' : '0'); } catch (e) {}
+    });
+
+})();
 </script>
 	</body>
 </html>
