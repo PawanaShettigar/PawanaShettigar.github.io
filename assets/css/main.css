@@ -3856,9 +3856,10 @@ body.is-article-visible .bg-video-toggle {
 
 /* ==========================================================================
    HEADER AS A TREASURE MAP
-   The name is set in Fraunces with a little depth, and the menu is a dotted
-   trail winding down through the open space between the planet and the
-   astronaut, from the name to Contact, where X marks the spot.
+   The menu is a trail of starlight drawn across the open sky between the
+   planet and the astronaut, from the name down to Contact, where X marks
+   the spot. Its colours come from the scene and it is blended into the
+   sky, so it reads as part of the background rather than sitting on top.
    ========================================================================== */
 
 /* Let the video show at full strength: a light overlay, and no blur when a section opens */
@@ -3891,58 +3892,13 @@ body #header > * {
     margin-top: 1.25rem;
 }
 
-body #header > :first-child {
-    margin-top: 0;
-}
-
-/* A tiny ringed planet above the name, echoing the one in the background */
+/* No mark above the name: the name opens the page */
 body #header .logo {
-    position: relative;
-    width: 3rem;
-    height: 1.5rem;
-    line-height: 1;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-}
-
-body #header .logo .icon {
     display: none;
 }
 
-body #header .logo:before,
-body #header .logo:after {
-    content: '';
-    display: block;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-}
-
-body #header .logo:before {
-    width: 2.6rem;
-    height: 0.7rem;
-    background: none;
-    border: 1px solid rgba(255, 196, 220, 0.85);
-    border-radius: 50%;
-    box-shadow: 0 0 6px rgba(255, 59, 157, 0.45);
-    -webkit-transform: translate(-50%, -50%) rotate(-18deg);
-    transform: translate(-50%, -50%) rotate(-18deg);
-}
-
-body #header .logo:after {
-    width: 0.95rem;
-    height: 0.95rem;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff6fa 0%, #f4b8cc 55%, #c98f86 100%);
-    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.6), 0 0 12px rgba(255, 59, 157, 0.7);
-    -webkit-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-}
-
-/* Name and tagline */
 body #header .content {
+    margin-top: 0;
     border: 0;
 }
 
@@ -3989,19 +3945,16 @@ body #header .content p.typewriter {
     text-shadow: 0 1px 0 rgba(147, 63, 97, 0.9), 0 2px 8px rgba(0, 0, 0, 0.9);
 }
 
-/* The map: covers the open space under the name, tilted back a little like a map lying in space */
+/* The map: fills the open sky under the name, down to just above the footer */
 body #header nav {
     position: relative;
-    width: clamp(20rem, 62vw, 62rem);
-    height: clamp(19rem, calc(100vh - 24rem), 36rem);
-    margin-top: 1.75rem;
-    -webkit-transform: perspective(1100px) rotateX(14deg);
-    transform: perspective(1100px) rotateX(14deg);
-    -webkit-transform-origin: 50% 0;
-    transform-origin: 50% 0;
+    width: clamp(20rem, 66vw, 70rem);
+    height: clamp(20rem, calc(100vh - 21rem), 44rem);
+    margin-top: 1.5rem;
 }
 
-/* The dotted trail. Its points match the stop positions below. */
+/* The trail: a line of soft starlight dots, blended into the sky like the stars are.
+   Its points match the stop positions below. */
 body #header nav .trail {
     position: absolute;
     top: 0;
@@ -4010,52 +3963,54 @@ body #header nav .trail {
     height: 100%;
     overflow: visible;
     pointer-events: none;
-    -webkit-filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 6px rgba(255, 59, 157, 0.45));
-    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 6px rgba(255, 59, 157, 0.45));
+    mix-blend-mode: screen;
+    -webkit-filter: drop-shadow(0 0 4px rgba(255, 150, 190, 0.55));
+    filter: drop-shadow(0 0 4px rgba(255, 150, 190, 0.55));
     -webkit-clip-path: inset(-30px -30px -30px -30px);
     clip-path: inset(-30px -30px -30px -30px);
-    -webkit-transition: -webkit-clip-path 2s ease-in-out 0.4s;
-    transition: clip-path 2s ease-in-out 0.4s;
+    -webkit-transition: -webkit-clip-path 2.4s ease-in-out 0.4s;
+    transition: clip-path 2.4s ease-in-out 0.4s;
 }
 
 body #header nav .trail path {
     fill: none;
-    stroke: #ffd3e4;
-    stroke-width: 2.5;
+    stroke: rgba(255, 228, 238, 0.7);
+    stroke-width: 2;
     stroke-linecap: round;
-    stroke-dasharray: 9 9;
+    stroke-dasharray: 1.5 8;
     vector-effect: non-scaling-stroke;
-    -webkit-animation: trail-flow 1.8s linear infinite;
-    animation: trail-flow 1.8s linear infinite;
+    -webkit-animation: trail-flow 2.2s linear infinite;
+    animation: trail-flow 2.2s linear infinite;
 }
 
-/* The dashes flow along the trail, from the name towards the X */
-@-webkit-keyframes trail-flow { to { stroke-dashoffset: -18; } }
-@keyframes trail-flow { to { stroke-dashoffset: -18; } }
+/* The dots drift along the trail, from the name towards the X */
+@-webkit-keyframes trail-flow { to { stroke-dashoffset: -9.5; } }
+@keyframes trail-flow { to { stroke-dashoffset: -9.5; } }
+
+/* While the page loads the trail is hidden, then it draws itself from the name downwards */
+body.is-preload #header nav .trail {
+    -webkit-clip-path: inset(-30px -30px 100% -30px);
+    clip-path: inset(-30px -30px 100% -30px);
+}
 
 /* A small comet travels the trail (placed by the script at the end of the page) */
 body #header nav .trail-comet {
     position: absolute;
     top: 0;
     left: 0;
-    width: 38px;
-    height: 6px;
-    margin: -3px 0 0 -34px;
-    border-radius: 3px;
-    background: linear-gradient(90deg, rgba(255, 59, 157, 0) 0%, rgba(255, 150, 200, 0.55) 60%, #fff6fa 92%, #ffffff 100%);
-    -webkit-filter: drop-shadow(0 0 6px rgba(255, 59, 157, 0.95));
-    filter: drop-shadow(0 0 6px rgba(255, 59, 157, 0.95));
-    -webkit-transform-origin: 34px 3px;
-    transform-origin: 34px 3px;
+    width: 40px;
+    height: 4px;
+    margin: -2px 0 0 -36px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255, 200, 225, 0) 0%, rgba(255, 210, 230, 0.45) 60%, #fff8fb 94%, #ffffff 100%);
+    mix-blend-mode: screen;
+    -webkit-filter: drop-shadow(0 0 5px rgba(255, 170, 205, 0.9));
+    filter: drop-shadow(0 0 5px rgba(255, 170, 205, 0.9));
+    -webkit-transform-origin: 36px 2px;
+    transform-origin: 36px 2px;
     opacity: 0;
     pointer-events: none;
     will-change: transform, opacity;
-}
-
-/* While the page loads the trail is hidden, then it draws itself from the name downwards */
-body.is-preload #header nav .trail {
-    -webkit-clip-path: inset(-30px -30px 100% -30px);
-    clip-path: inset(-30px -30px 100% -30px);
 }
 
 body #header nav ul {
@@ -4074,18 +4029,19 @@ body #header nav ul {
     border-radius: 0;
 }
 
-/* Where the trail starts, just under the name */
+/* Where the trail starts, just under the name: a faint ring of light */
 body #header nav ul:before {
     content: '';
     position: absolute;
     top: 0;
     left: 46%;
-    width: 12px;
-    height: 12px;
-    border: 2px solid #ffd3e4;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid rgba(255, 228, 238, 0.75);
     border-radius: 50%;
-    background: rgba(20, 10, 16, 0.6);
-    box-shadow: 0 3px 4px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 59, 157, 0.5);
+    background: none;
+    box-shadow: 0 0 8px rgba(255, 150, 190, 0.6);
+    mix-blend-mode: screen;
     -webkit-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
 }
@@ -4102,22 +4058,22 @@ body #header nav ul li {
 }
 
 /* Stops sit at uneven spots across the sky, like places marked on a map */
-body #header nav ul li:nth-child(1) { left: 24%; top: 12%; }
-body #header nav ul li:nth-child(2) { left: 63%; top: 22%; }
-body #header nav ul li:nth-child(3) { left: 40%; top: 41%; }
-body #header nav ul li:nth-child(4) { left: 82%; top: 47%; }
-body #header nav ul li:nth-child(5) { left: 30%; top: 70%; }
-body #header nav ul li:nth-child(6) { left: 70%; top: 90%; }
+body #header nav ul li:nth-child(1) { left: 26%; top: 10%; }
+body #header nav ul li:nth-child(2) { left: 62%; top: 17%; }
+body #header nav ul li:nth-child(3) { left: 38%; top: 40%; }
+body #header nav ul li:nth-child(4) { left: 80%; top: 50%; }
+body #header nav ul li:nth-child(5) { left: 27%; top: 70%; }
+body #header nav ul li:nth-child(6) { left: 72%; top: 90%; }
 
 body #header nav ul li a {
     position: absolute;
     top: 0;
-    left: -18px;
+    left: -16px;
     display: -webkit-flex;
     display: flex;
     -webkit-align-items: center;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.6rem;
     width: auto;
     height: auto;
     min-width: 0;
@@ -4126,49 +4082,47 @@ body #header nav ul li a {
     white-space: nowrap;
     font-family: 'Fraunces', Georgia, serif;
     font-style: italic;
-    font-weight: 600;
-    font-size: 1.25rem;
+    font-weight: 500;
+    font-size: 1.2rem;
     letter-spacing: 0.01em;
     text-transform: none;
-    text-shadow: 0 1px 0 #e088aa, 0 2px 0 #b3557a, 0 3px 6px rgba(0, 0, 0, 0.85);
+    color: rgba(255, 240, 245, 0.92) !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65), 0 0 14px rgba(255, 150, 190, 0.25);
     outline: none;
     -webkit-transform: translateY(-50%);
     transform: translateY(-50%);
-    -webkit-transition: color 0.25s ease;
-    transition: color 0.25s ease;
+    -webkit-transition: color 0.25s ease, text-shadow 0.25s ease;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 
 /* Research and Poems put their names on the left, where the trail leaves room */
 body #header nav ul li:nth-child(3) a,
 body #header nav ul li:nth-child(4) a {
     left: auto;
-    right: -18px;
+    right: -16px;
     -webkit-flex-direction: row-reverse;
     flex-direction: row-reverse;
 }
 
-/* Each stop is a landmark showing what is there, tilted a little as if drawn by hand */
+/* Each stop is a landmark showing what is there, glowing softly like the stars,
+   and tilted a little as if drawn by hand */
 body #header nav ul li a:before {
     -webkit-flex: none;
     flex: none;
-    width: 36px;
+    width: 32px;
     text-align: center;
     font-family: 'Font Awesome 6 Free', 'Font Awesome 5 Free';
     font-weight: 900;
     font-style: normal;
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     line-height: 1;
-    color: #ff9ccb;
-    text-shadow:
-        0 1px 0 #d8417f,
-        0 2px 0 #a52a63,
-        0 3px 0 #7a1c49,
-        0 5px 6px rgba(0, 0, 0, 0.75),
-        0 0 14px rgba(255, 59, 157, 0.55);
+    color: rgba(255, 214, 230, 0.9);
+    text-shadow: 0 0 8px rgba(255, 140, 190, 0.7), 0 0 22px rgba(255, 59, 157, 0.3);
+    mix-blend-mode: screen;
     -webkit-transform: rotate(var(--tilt, 0deg));
     transform: rotate(var(--tilt, 0deg));
-    -webkit-transition: -webkit-transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
-    transition: transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
+    -webkit-transition: -webkit-transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+    transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
     -webkit-animation: stop-float 5s ease-in-out infinite;
     animation: stop-float 5s ease-in-out infinite;
 }
@@ -4179,6 +4133,20 @@ body #header nav ul li:nth-child(2) a:before { content: '\f70e'; --tilt: 7deg; }
 body #header nav ul li:nth-child(3) a:before { content: '\f7c0'; --tilt: -12deg; }
 body #header nav ul li:nth-child(4) a:before { content: '\f52d'; --tilt: 14deg; }
 body #header nav ul li:nth-child(5) a:before { content: '\f3a5'; --tilt: -6deg; }
+
+/* The last stop: X marks the spot, in soft rose light */
+body #header nav ul li:last-child a:before {
+    content: '';
+    width: 32px;
+    height: 26px;
+    --tilt: 4deg;
+    text-shadow: none;
+    background:
+        linear-gradient(45deg, transparent 43%, rgba(255, 143, 192, 0.95) 43%, rgba(255, 143, 192, 0.95) 57%, transparent 57%) center / 24px 24px no-repeat,
+        linear-gradient(-45deg, transparent 43%, rgba(255, 143, 192, 0.95) 43%, rgba(255, 143, 192, 0.95) 57%, transparent 57%) center / 24px 24px no-repeat;
+    -webkit-filter: drop-shadow(0 0 6px rgba(255, 120, 180, 0.8));
+    filter: drop-shadow(0 0 6px rgba(255, 120, 180, 0.8));
+}
 
 /* The stops float gently, each a little out of step with the others */
 body #header nav ul li:nth-child(2) a:before { -webkit-animation-delay: -0.9s; animation-delay: -0.9s; }
@@ -4199,8 +4167,37 @@ body #header nav ul li:nth-child(6) a:before { -webkit-animation-delay: -4.5s; a
 
 /* When the comet lands on the X, the X glows for a moment */
 body #header nav ul li.is-reached a:before {
-    -webkit-filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 16px rgba(255, 59, 157, 1));
-    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 16px rgba(255, 59, 157, 1));
+    -webkit-filter: drop-shadow(0 0 14px rgba(255, 140, 195, 1));
+    filter: drop-shadow(0 0 14px rgba(255, 140, 195, 1));
+}
+
+/* Hover and keyboard focus: the landmark brightens and straightens, the name turns rose */
+body #header nav ul li a:hover,
+body #header nav ul li a:focus-visible,
+body #header nav ul li a:active {
+    background-color: transparent;
+    color: #ffd0e4 !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 140, 190, 0.6);
+}
+
+body #header nav ul li a:focus-visible {
+    text-decoration: underline dotted rgba(255, 170, 205, 0.9);
+    text-underline-offset: 0.3em;
+}
+
+body #header nav ul li a:hover:before,
+body #header nav ul li a:focus-visible:before {
+    color: #fff4f8;
+    text-shadow: 0 0 10px rgba(255, 160, 200, 1), 0 0 28px rgba(255, 59, 157, 0.6);
+    -webkit-transform: rotate(0deg) scale(1.15);
+    transform: rotate(0deg) scale(1.15);
+}
+
+body #header nav ul li:last-child a:hover:before,
+body #header nav ul li:last-child a:focus-visible:before {
+    text-shadow: none;
+    -webkit-transform: rotate(90deg) scale(1.1);
+    transform: rotate(90deg) scale(1.1);
 }
 
 /* The pause button stops the map too */
@@ -4208,57 +4205,6 @@ body.motion-paused #header nav .trail path,
 body.motion-paused #header nav ul li a:before {
     -webkit-animation-play-state: paused;
     animation-play-state: paused;
-}
-
-/* The last stop: X marks the spot */
-body #header nav ul li:last-child a:before {
-    content: '';
-    width: 36px;
-    height: 30px;
-    background-size: 30px 30px !important;
-    background-position: center !important;
-    background-repeat: no-repeat !important;
-    --tilt: 4deg;
-    text-shadow: none;
-    background:
-        linear-gradient(45deg, transparent 40%, #ff3b9d 40%, #ff3b9d 60%, transparent 60%),
-        linear-gradient(-45deg, transparent 40%, #ff3b9d 40%, #ff3b9d 60%, transparent 60%);
-    box-shadow: none;
-    -webkit-filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 8px rgba(255, 59, 157, 0.7));
-    filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 8px rgba(255, 59, 157, 0.7));
-}
-
-/* Hover and keyboard focus: the planet lifts off the map and the name turns pink */
-body #header nav ul li a:hover,
-body #header nav ul li a:focus-visible,
-body #header nav ul li a:active {
-    background-color: transparent;
-    color: #ffc2dc !important;
-}
-
-body #header nav ul li a:focus-visible {
-    text-decoration: underline dotted #ff3b9d;
-    text-underline-offset: 0.3em;
-}
-
-body #header nav ul li a:hover:before,
-body #header nav ul li a:focus-visible:before {
-    color: #ffe3f0;
-    text-shadow:
-        0 1px 0 #d8417f,
-        0 2px 0 #a52a63,
-        0 3px 0 #7a1c49,
-        0 9px 10px rgba(0, 0, 0, 0.7),
-        0 0 22px rgba(255, 59, 157, 1);
-    -webkit-transform: rotate(0deg) translateY(-3px) scale(1.2);
-    transform: rotate(0deg) translateY(-3px) scale(1.2);
-}
-
-body #header nav ul li:last-child a:hover:before,
-body #header nav ul li:last-child a:focus-visible:before {
-    text-shadow: none;
-    -webkit-transform: translateY(-3px) rotate(90deg) scale(1.1);
-    transform: translateY(-3px) rotate(90deg) scale(1.1);
 }
 
 /* The template's line through the middle of the menu is not needed */
@@ -4276,15 +4222,13 @@ body #header nav.use-middle:after {
     }
 
     body #header nav {
-        width: 88vw;
-        height: clamp(22rem, calc(100vh - 21rem), 30rem);
-        -webkit-transform: perspective(900px) rotateX(10deg);
-        transform: perspective(900px) rotateX(10deg);
+        width: 90vw;
+        height: clamp(24rem, calc(100vh - 19rem), 32rem);
     }
 
     body #header nav ul li a {
         font-size: 1.1rem;
-        gap: 0.6rem;
+        gap: 0.5rem;
     }
 }
 
@@ -4310,7 +4254,7 @@ body #header nav.use-middle:after {
     body #header nav ul li a:focus-visible:before,
     body #header nav ul li:last-child a:hover:before,
     body #header nav ul li:last-child a:focus-visible:before {
-        -webkit-transform: none;
-        transform: none;
+        -webkit-transform: rotate(var(--tilt, 0deg));
+        transform: rotate(var(--tilt, 0deg));
     }
 }
