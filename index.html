@@ -46,7 +46,7 @@
 							</div>
 						</div>
 						<nav>
-							<svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M56.2,0.2 C56.2,12.2 25.0,0.0 25.0,12.0 C25.0,24.0 67.4,11.1 67.4,23.1 C67.4,35.5 30.1,33.2 30.1,45.6 C30.1,57.6 88.5,38.3 88.5,50.3 C88.5,66.2 39.5,63.3 39.5,79.3 C39.5,91.3 92.0,79.7 92.0,91.7" /></svg>
+							<svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="trail-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4f8"/><stop offset="0.55" stop-color="#ffc9df"/><stop offset="1" stop-color="#ff8fc2"/></linearGradient></defs><path class="trail-glow" d="M56.2,0.2 C56.2,12.2 25.0,0.0 25.0,12.0 C25.0,24.0 67.4,11.1 67.4,23.1 C67.4,35.5 30.1,33.2 30.1,45.6 C30.1,57.6 88.5,38.3 88.5,50.3 C88.5,66.2 39.5,63.3 39.5,79.3 C39.5,91.3 92.0,79.7 92.0,91.7" /><path class="trail-line" d="M56.2,0.2 C56.2,12.2 25.0,0.0 25.0,12.0 C25.0,24.0 67.4,11.1 67.4,23.1 C67.4,35.5 30.1,33.2 30.1,45.6 C30.1,57.6 88.5,38.3 88.5,50.3 C88.5,66.2 39.5,63.3 39.5,79.3 C39.5,91.3 92.0,79.7 92.0,91.7" /><path class="trail-sparks" d="M56.2,0.2 C56.2,12.2 25.0,0.0 25.0,12.0 C25.0,24.0 67.4,11.1 67.4,23.1 C67.4,35.5 30.1,33.2 30.1,45.6 C30.1,57.6 88.5,38.3 88.5,50.3 C88.5,66.2 39.5,63.3 39.5,79.3 C39.5,91.3 92.0,79.7 92.0,91.7" /></svg>
 							<ul>
 								<li><a href="#intro">Intro</a></li>
 								<li><a href="#CV">CV</a></li>
@@ -1132,21 +1132,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const OUTLINE = {
         step: 8, w: 1280, h: 720,
-        saturn: [367,374,381,388,396,402,409,414,419,424,429,435,440,443,446,451,457,463,467,470,474,476,481,486,486,498,516,521,525,525,525,525,525,525,525,525,525,524,527,527,527,527,527,523,511,511,502,497,494,490,485,481,478,476,473,473,473,473,462,459,467,474,482,490,498,505,512,520,527,534,541,541,541,541,569,576,582,588,594,600,606,611,617,622,622,622,635,639,639,639],
-        astronaut: [1280,1280,1280,956,936,923,923,923,923,923,935,893,886,886,886,886,886,818,818,818,810,810,810,810,810,810,810,810,809,809,809,809,809,818,818,883,888,897,897,905,890,876,869,869,869,869,869,884,1010,1010,1013,1013,1018,1062,1062,1062,1064,1065,1065,1071,1074,1077,1080,1085,1097,1110,1121,1135,1144,1151,1159,1170,1187,1193,1191,1191,1191,1191,1191,1195,1280,1280,1280,1280,1280,1280,1280,1280,1280,1280]
+        saturn: [333,341,348,355,362,368,374,380,385,391,395,400,405,409,413,416,420,423,427,429,432,435,437,439,442,443,445,447,448,449,450,451,452,453,453,453,453,453,453,453,452,452,451,450,449,447,446,444,484,480,475,471,468,466,463,463,463,463,452,449,457,464,472,480,488,495,502,510,517,524,531,531,531,531,559,566,572,578,584,590,596,601,607,612,612,612,625,629,629,629],
+        astronaut: [1280,1280,1280,964,944,931,931,931,931,931,943,901,894,894,894,894,894,826,826,826,818,818,818,818,818,818,818,818,817,817,817,817,817,826,826,891,896,905,905,913,898,884,877,877,877,877,877,892,1018,1018,1021,1021,1026,1070,1070,1070,1072,1073,1073,1079,1082,1085,1088,1093,1105,1118,1129,1143,1152,1159,1167,1178,1195,1201,1199,1199,1199,1199,1199,1203,1280,1280,1280,1280,1280,1280,1280,1280,1280,1280]
     };
 
     // Pawana's trail: where each stop sits across the open sky (0 = by Saturn, 1 = by the astronaut),
     // how far down the map (0 to 1), and which side its name goes
     const STOPS = [
         { x: 0.00, y: 0.120, label: 'right' },   // Intro
-        { x: 0.90, y: 0.231, label: 'above' },   // CV
-        { x: 0.03, y: 0.456, label: 'right' },   // Research
+        { x: 1.00, y: 0.231, label: 'above' },   // CV
+        { x: 0.02, y: 0.456, label: 'right' },   // Research
         { x: 1.00, y: 0.503, label: 'above' },   // Poems
-        { x: 0.10, y: 0.793, label: 'right' },   // Vault
-        { x: 1.00, y: 0.917, label: 'right' }    // Contact
+        { x: 0.05, y: 0.793, label: 'right' },   // Vault
+        { x: 0.97, y: 0.917, label: 'right' }    // Contact
     ];
-    const PAD = 22;  // clear space kept between text and the scene, in screen pixels
+    const PAD = 18;  // clear space kept between text and the scene, in screen pixels
 
     const header = document.getElementById('header');
     const content = header && header.querySelector('.content');
@@ -1155,6 +1155,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const nav = header && header.querySelector('nav');
     const ul = nav && nav.querySelector('ul');
     const path = nav && nav.querySelector('.trail path');
+    const trailPaths = nav ? Array.prototype.slice.call(nav.querySelectorAll('.trail path')) : [];
     if (!h1 || !tag || !ul || !path) return;
 
     const lis = Array.prototype.slice.call(ul.children);
@@ -1207,11 +1208,28 @@ document.addEventListener("DOMContentLoaded", function () {
         ul.style.removeProperty('--start-x');
         ul.style.removeProperty('--start-y');
         lis.forEach(function (li) { li.style.left = ''; li.style.top = ''; });
-        path.setAttribute('d', originalTrail);
+        nav.style.height = '';
+        trailPaths.forEach(function (p) { p.setAttribute('d', originalTrail); });
+    }
+
+    // The map takes whatever height is left above the footer, so the page never needs scrolling
+    function fitHeight(vh) {
+        if (!document.body.classList.contains('fits-screen')) document.body.classList.add('fits-screen');
+        nav.style.height = '';
+        const footer = document.getElementById('footer');
+        const padBottom = parseFloat(getComputedStyle(document.getElementById('wrapper')).paddingBottom) || 0;
+        // how far the footer's bottom (plus the page's bottom padding) sits past the screen's edge;
+        // negative means spare room, and the map grows into it
+        const overflow = footer ? footer.getBoundingClientRect().bottom + (window.scrollY || 0) + padBottom - vh : document.documentElement.scrollHeight - vh;
+        const minMap = 15 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+        nav.style.height = Math.max(minMap, nav.getBoundingClientRect().height - overflow - 6) + 'px';
+        // anything still below the screen's edge comes off the map too
+        const rest = document.documentElement.scrollHeight - vh;
+        if (rest > 0) nav.style.height = Math.max(minMap, nav.getBoundingClientRect().height - rest - 2) + 'px';
     }
 
     function layout() {
-        if (!wide.matches) { reset(); return; }
+        if (!wide.matches) { reset(); fitHeight(window.innerHeight); return; }
         if (document.body.classList.contains('is-article-visible')) return;
 
         const vw = window.innerWidth, vh = window.innerHeight;
@@ -1255,7 +1273,10 @@ document.addEventListener("DOMContentLoaded", function () {
         tag.style.transform = tagShift ? 'translateX(' + tagShift + 'px)' : '';
         content.style.transform = 'translateX(' + shift + 'px)';
 
-        // 2. Menu: each stop slides along its row to stay in the open sky, names included
+        // 2. Everything on one screen
+        fitHeight(vh);
+
+        // 3. Menu: each stop slides along its row to stay in the open sky, names included
         const box = nav.getBoundingClientRect();
         const top = box.top + scroll, H = box.height, left = box.left, W = box.width;
         const pts = [[vw / 2 + shift, top]];
@@ -1279,7 +1300,7 @@ document.addEventListener("DOMContentLoaded", function () {
             lis[i].style.top = (stop.y * 100).toFixed(2) + '%';
         });
 
-        // 3. The trail: S-curves through the stops, in the map's 100 x 100 box
+        // 4. The trail: S-curves through the stops, in the map's 100 x 100 box
         const P = pts.map(function (p) { return [(p[0] - left) / W * 100, (p[1] - top) / H * 100]; });
         // each curve dips at least a label and a half below a stop, so the line never runs through a name
         const labelH = lis[0].querySelector('a').getBoundingClientRect().height;
@@ -1291,7 +1312,7 @@ document.addEventListener("DOMContentLoaded", function () {
                  P[i + 1][0].toFixed(1) + ',' + (P[i + 1][1] - a).toFixed(1) + ' ' +
                  P[i + 1][0].toFixed(1) + ',' + P[i + 1][1].toFixed(1);
         }
-        path.setAttribute('d', d);
+        trailPaths.forEach(function (p) { p.setAttribute('d', d); });
         ul.style.setProperty('--start-x', P[0][0].toFixed(2) + '%');
         ul.style.setProperty('--start-y', '0%');
     }
