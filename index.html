@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&display=swap">
 
 </head>
 	<body class="is-preload">
@@ -46,7 +46,7 @@
 							</div>
 						</div>
 						<nav>
-							<svg class="asterism" viewBox="0 0 24 264" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="6,22 18,66 6,110 18,154 6,198 18,242" /></svg>
+							<svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M50,0 C50,11 22,3 22,14 C22,25 76,19 76,30 C76,41 28,37 28,48 C28,59 72,53 72,64 C72,75 26,69 26,80 C26,91 64,85 64,96" /></svg>
 							<ul>
 								<li><a href="#intro">Intro</a></li>
 								<li><a href="#CV">CV</a></li>
@@ -721,7 +721,7 @@
 					<source src="images/astronaut-bg.mp4" type="video/mp4" />
 				</video>
 			</div>
-			<button type="button" id="bg-video-toggle" class="bg-video-toggle" aria-pressed="false" aria-label="Pause background animation" title="Pause background animation" hidden>
+			<button type="button" id="bg-video-toggle" class="bg-video-toggle" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden>
 				<span class="icon solid fa-pause" aria-hidden="true"></span>
 			</button>
 
@@ -854,7 +854,9 @@ document.addEventListener("DOMContentLoaded", function () {
         : (prefersReducedMotion || saveData);
 
     function showState(paused) {
-        const label = paused ? 'Play background animation' : 'Pause background animation';
+        const label = paused ? 'Play animations' : 'Pause animations';
+        // The map's trail, comet and floating stops follow the same switch
+        document.body.classList.toggle('motion-paused', paused);
         toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
         toggle.setAttribute('aria-label', label);
         toggle.title = label;
@@ -894,6 +896,77 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         try { localStorage.setItem(STORAGE_KEY, pausing ? '1' : '0'); } catch (e) {}
     });
+
+})();
+
+// =========================================
+// TREASURE MAP COMET
+// A small comet travels the dotted trail from the name to the X, rests, and goes again.
+// It stops when animations are paused and never runs for reduced motion.
+// =========================================
+(function () {
+
+    const nav = document.querySelector('#header nav');
+    const path = nav && nav.querySelector('.trail path');
+    const lastStop = nav && nav.querySelector('li:last-child');
+
+    if (!path || !path.getTotalLength) return;
+
+    const comet = document.createElement('span');
+    comet.className = 'trail-comet';
+    comet.setAttribute('aria-hidden', 'true');
+    nav.appendChild(comet);
+
+    const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    const TRAVEL = 8000;  // ms from the name to the X
+    const REST = 1600;    // ms before the next run
+    const length = path.getTotalLength();
+
+    let elapsed = 0;
+    let last = null;
+
+    function place(progress) {
+        // The trail is drawn in a 100 x 100 box stretched over the map, so scale its points
+        const w = nav.clientWidth / 100;
+        const h = nav.clientHeight / 100;
+        const at = progress * length;
+        const p = path.getPointAtLength(at);
+        const q = path.getPointAtLength(Math.min(length, at + 0.5));
+        const angle = Math.atan2((q.y - p.y) * h, (q.x - p.x) * w);
+        comet.style.transform = 'translate(' + (p.x * w) + 'px, ' + (p.y * h) + 'px) rotate(' + angle + 'rad)';
+    }
+
+    function frame(now) {
+        const stopped = reduceMotion.matches ||
+            document.body.classList.contains('motion-paused') ||
+            document.body.classList.contains('is-article-visible');
+
+        if (stopped) {
+            last = null;
+            comet.style.opacity = '0';
+            requestAnimationFrame(frame);
+            return;
+        }
+
+        if (last !== null) elapsed = (elapsed + (now - last)) % (TRAVEL + REST);
+        last = now;
+
+        if (elapsed < TRAVEL) {
+            const t = elapsed / TRAVEL;
+            const eased = 0.5 - Math.cos(Math.PI * t) / 2;
+            place(eased);
+            // fade in at the start, fade out as it lands
+            comet.style.opacity = String(Math.min(1, t / 0.05, (1 - t) / 0.06));
+            if (lastStop) lastStop.classList.toggle('is-reached', t > 0.97);
+        } else {
+            comet.style.opacity = '0';
+            if (lastStop) lastStop.classList.toggle('is-reached', elapsed < TRAVEL + 700);
+        }
+
+        requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
 
 })();
 </script>
