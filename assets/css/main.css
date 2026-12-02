@@ -3855,12 +3855,12 @@ body.is-article-visible .bg-video-toggle {
 }
 
 /* ==========================================================================
-   HEADER AS A TREASURE MAP
+   THE HOME SCREEN
    A portfolio front page: the name and menu lead, and the scene frames them.
-   On wide screens the planet and the astronaut are smaller and sit at the
-   left and right edges, leaving calm starry sky in the middle. The menu is a
-   clean trail through the stops, from the name down to Contact (X marks the
-   spot). Colours are warm white; pink only marks what you point at.
+   On wide screens Saturn and the astronaut sit at the left and right edges,
+   leaving calm starry sky in the middle. The menu is a spiral galaxy with the
+   six sections on its arms. The script at the end of the page places it all.
+   Colours are warm white; pink only marks what you point at.
    ========================================================================== */
 
 /* ---------- Background ---------- */
@@ -3986,6 +3986,12 @@ body #header .content .inner {
     background: none;
 }
 
+/* The layout script slides the tagline sideways to keep it clear of Saturn; once the page has opened,
+   the template's box must not clip it (it cut off the first letter on narrower screens) */
+body.has-scene-layout:not(.is-preload) #header .content .inner {
+    overflow: visible;
+}
+
 /* The name stands out of the page: stacked pink shadows give it depth */
 body #header .content h1 {
     font-family: 'Fraunces', Georgia, serif;
@@ -4034,91 +4040,14 @@ body #header .content p.typewriter.tagline-wrap {
     animation: none;
 }
 
-/* ---------- The map ---------- */
+/* ---------- The menu ---------- */
 
-/* It fills the open sky under the name; its width follows the free space between the edges */
+/* It fills the open sky under the name; the script sets its height so the page fits one screen */
 body #header nav {
     position: relative;
-    width: min(72vw, 110vh, 68rem);
+    width: 90vw;
     height: clamp(24rem, calc(100vh - 19rem), 50rem);
     margin-top: 1.75rem;
-}
-
-/* The trail, in three layers sharing one path: a soft pink glow, the line itself
-   (warm white shading into pink as it travels down), and bright sparks drifting
-   along it towards the X. Its points match the stop positions below. */
-body #header nav .trail {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-    -webkit-filter: drop-shadow(0 0 5px rgba(255, 120, 180, 0.55)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
-    filter: drop-shadow(0 0 5px rgba(255, 120, 180, 0.55)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
-    -webkit-clip-path: inset(-30px -30px -30px -30px);
-    clip-path: inset(-30px -30px -30px -30px);
-    -webkit-transition: -webkit-clip-path 2.2s ease-in-out 0.4s;
-    transition: clip-path 2.2s ease-in-out 0.4s;
-}
-
-body #header nav .trail path {
-    fill: none;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-}
-
-body #header nav .trail .trail-glow {
-    stroke: rgba(255, 150, 200, 0.2);
-    stroke-width: 7;
-}
-
-body #header nav .trail .trail-line {
-    stroke: url(#trail-grad);
-    stroke-width: 2;
-}
-
-body #header nav .trail .trail-sparks {
-    stroke: #ffffff;
-    stroke-width: 3.5;
-    stroke-dasharray: 0.5 22;
-    -webkit-animation: trail-sparks 2s linear infinite;
-    animation: trail-sparks 2s linear infinite;
-}
-
-@-webkit-keyframes trail-sparks { to { stroke-dashoffset: -22.5; } }
-@keyframes trail-sparks { to { stroke-dashoffset: -22.5; } }
-
-/* The pause button stops the sparks too */
-body.motion-paused #header nav .trail .trail-sparks {
-    -webkit-animation-play-state: paused;
-    animation-play-state: paused;
-}
-
-/* While the page loads the trail is hidden, then it draws itself from the name downwards */
-body.is-preload #header nav .trail {
-    -webkit-clip-path: inset(-30px -30px 100% -30px);
-    clip-path: inset(-30px -30px 100% -30px);
-}
-
-/* A small comet travels the trail (placed by the script at the end of the page) */
-body #header nav .trail-comet {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 40px;
-    height: 3px;
-    margin: -1.5px 0 0 -36px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, rgba(255, 240, 245, 0) 0%, rgba(255, 240, 245, 0.45) 60%, #ffffff 100%);
-    -webkit-filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
-    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
-    -webkit-transform-origin: 36px 1.5px;
-    transform-origin: 36px 1.5px;
-    opacity: 0;
-    pointer-events: none;
-    will-change: transform, opacity;
 }
 
 body #header nav ul {
@@ -4137,22 +4066,11 @@ body #header nav ul {
     border-radius: 0;
 }
 
-/* Where the trail starts, just under the name */
-body #header nav ul:before {
-    content: '';
-    position: absolute;
-    top: var(--start-y, 0.2%);
-    left: var(--start-x, 56.2%);
-    width: 7px;
-    height: 7px;
-    border: 1.5px solid rgba(255, 238, 243, 0.8);
-    border-radius: 50%;
-    background: none;
-    -webkit-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
+/* The template's line through the middle of the menu is not needed */
+body #header nav.use-middle:after {
+    display: none;
 }
 
-/* Each stop sits on the trail; its link hangs off that point */
 body #header nav ul li {
     position: absolute;
     width: 0;
@@ -4163,147 +4081,82 @@ body #header nav ul li {
     transform: none;
 }
 
-/* Stop positions: Pawana's placement, spread across the open sky between Saturn and the astronaut */
-body #header nav ul li:nth-child(1) { left: 25.0%; top: 12.0%; }
-body #header nav ul li:nth-child(2) { left: 67.4%; top: 23.1%; }
-body #header nav ul li:nth-child(3) { left: 30.1%; top: 45.6%; }
-body #header nav ul li:nth-child(4) { left: 88.5%; top: 50.3%; }
-body #header nav ul li:nth-child(5) { left: 39.5%; top: 79.3%; }
-body #header nav ul li:nth-child(6) { left: 92.0%; top: 91.7%; }
+/* Until the script places them exactly, the names stand roughly where they will be */
+body #header nav ul li:nth-child(1) { left: 14%; top: 0; }
+body #header nav ul li:nth-child(2) { left: 64%; top: 17%; }
+body #header nav ul li:nth-child(3) { left: 4%; top: 43%; }
+body #header nav ul li:nth-child(4) { left: 66%; top: 44%; }
+body #header nav ul li:nth-child(5) { left: 18%; top: 71%; }
+body #header nav ul li:nth-child(6) { left: 60%; top: 87%; }
 
+/* The names: large and easy to read, warm white, with a tight halo in the sky's colour
+   so the dust they sit in never cuts the letters */
 body #header nav ul li a {
     position: absolute;
     top: 0;
-    left: -17px;
-    display: -webkit-flex;
-    display: flex;
-    -webkit-align-items: center;
-    align-items: center;
-    gap: 0.7rem;
+    left: 0;
+    display: block;
     width: auto;
     height: auto;
     min-width: 0;
-    padding: 0.2rem 0;
-    line-height: 1.2;
+    padding: 0 0.1em;
+    line-height: 1.15;
     white-space: nowrap;
-    font-family: 'Fraunces', Georgia, serif;
-    font-style: italic;
-    font-weight: 600;
-    font-size: clamp(1.45rem, 2.1vw, 2.1rem);
-    letter-spacing: 0.005em;
-    text-transform: none;
-    color: #f8eef2 !important;
-    /* a soft halo in the sky's colour, as on printed maps, so a nearby line never cuts the letters */
-    text-shadow: 0 0 3px rgba(24, 22, 27, 0.95), 0 0 8px rgba(24, 22, 27, 0.9), 0 0 14px rgba(24, 22, 27, 0.7), 0 1px 2px rgba(0, 0, 0, 0.9);
-    outline: none;
-    -webkit-transform: translateY(-50%);
-    transform: translateY(-50%);
-    -webkit-transition: color 0.25s ease;
-    transition: color 0.25s ease;
-}
-
-/* CV and Poems sit on level stretches of the trail, so their names go above the landmark */
-body #header nav ul li:nth-child(2) a,
-body #header nav ul li:nth-child(4) a {
-    left: 0;
-    right: auto;
-    -webkit-flex-direction: column-reverse;
-    flex-direction: column-reverse;
-    gap: 0.15rem;
-    -webkit-transform: translate(-50%, calc(-100% + 1rem));
-    transform: translate(-50%, calc(-100% + 1rem));
-}
-
-/* Each stop is a small landmark showing what is there, in warm white */
-body #header nav ul li a:before {
-    -webkit-flex: none;
-    flex: none;
-    width: 34px;
-    height: 1.6rem;
-    text-align: center;
-    font-family: 'Font Awesome 6 Free', 'Font Awesome 5 Free';
-    font-weight: 900;
+    font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif;
     font-style: normal;
-    font-size: 1.6rem;
-    line-height: 1;
-    color: #f3e8ec;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-    -webkit-transition: color 0.25s ease, -webkit-transform 0.25s ease;
-    transition: color 0.25s ease, transform 0.25s ease;
+    font-weight: 500;
+    font-size: var(--menu-size, clamp(1.75rem, 2.35vw, 2.45rem));
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: #fff6f9 !important;
+    text-shadow: 0 0 2px rgba(22, 20, 25, 0.95), 0 0 7px rgba(22, 20, 25, 0.75), 0 1px 14px rgba(22, 20, 25, 0.4);
+    outline: none;
+    -webkit-transform-origin: 50% 60%;
+    transform-origin: 50% 60%;
+    -webkit-transition: color 0.3s ease, -webkit-transform 0.3s ease;
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
-/* Intro: astronaut. CV: scroll. Research: satellite dish. Poems: quill. Vault: gem. */
-body #header nav ul li:nth-child(1) a:before { content: '\f4fb'; }
-body #header nav ul li:nth-child(2) a:before { content: '\f70e'; }
-body #header nav ul li:nth-child(3) a:before { content: '\f7c0'; }
-body #header nav ul li:nth-child(4) a:before { content: '\f52d'; }
-body #header nav ul li:nth-child(5) a:before { content: '\f3a5'; }
-
-/* The last stop: X marks the spot */
-body #header nav ul li:last-child a:before {
-    content: '';
-    width: 34px;
-    height: 28px;
-    text-shadow: none;
-    background:
-        linear-gradient(45deg, transparent 44%, #f3e8ec 44%, #f3e8ec 56%, transparent 56%) center / 24px 24px no-repeat,
-        linear-gradient(-45deg, transparent 44%, #f3e8ec 44%, #f3e8ec 56%, transparent 56%) center / 24px 24px no-repeat;
-    -webkit-filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
-}
-
-/* When the comet lands on the X, the X brightens for a moment */
-body #header nav ul li.is-reached a:before {
-    -webkit-filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
-}
-
-/* Hover and keyboard focus: the landmark and name turn the site's pink */
 body #header nav ul li a:hover,
 body #header nav ul li a:focus-visible,
 body #header nav ul li a:active {
     background-color: transparent;
     color: #ffc2dc !important;
+    -webkit-transform: scale(1.05);
+    transform: scale(1.05);
 }
 
 body #header nav ul li a:focus-visible {
-    text-decoration: underline dotted #ff7fb6;
-    text-underline-offset: 0.3em;
+    text-decoration: underline dotted #ff9cc8;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
 }
 
-body #header nav ul li a:hover:before,
-body #header nav ul li a:focus-visible:before {
-    color: #ff8fc2;
-    -webkit-transform: scale(1.12);
-    transform: scale(1.12);
+/* The galaxy is drawn by the script on two canvases behind the names */
+body #header nav .galaxy-canvas {
+    position: absolute;
+    pointer-events: none;
+    -webkit-transition: opacity 1.6s ease 0.6s;
+    transition: opacity 1.6s ease 0.6s;
 }
 
-body #header nav ul li:last-child a:hover:before,
-body #header nav ul li:last-child a:focus-visible:before {
-    background:
-        linear-gradient(45deg, transparent 44%, #ff8fc2 44%, #ff8fc2 56%, transparent 56%) center / 24px 24px no-repeat,
-        linear-gradient(-45deg, transparent 44%, #ff8fc2 44%, #ff8fc2 56%, transparent 56%) center / 24px 24px no-repeat;
-    -webkit-transform: rotate(90deg) scale(1.1);
-    transform: rotate(90deg) scale(1.1);
+body.is-preload #header nav .galaxy-canvas {
+    opacity: 0;
 }
 
-/* The template's line through the middle of the menu is not needed */
-body #header nav.use-middle:after {
-    display: none;
-}
+/* ---------- One screen ---------- */
 
-/* Wide screens: the map spans the page and the layout script places each stop in the open sky */
-@media (min-aspect-ratio: 4/3) {
-    body.has-scene-layout #header nav {
-        width: calc(100vw - 5rem);
-        max-width: none;
-    }
-}
-
-/* Wide screens fit on one screen: less padding above and below, footer close under the map */
 /* the browser's default 8px body margin was making the page scroll by 16px */
 body.fits-screen {
     margin: 0;
+}
+
+body.has-scene-layout #header nav {
+    width: calc(100vw - 5rem);
+}
+
+body.has-scene-layout #header .content h1 {
+    white-space: nowrap;
 }
 
 body.has-scene-layout #wrapper {
@@ -4315,7 +4168,84 @@ body.has-scene-layout #footer {
     margin-top: 0.75rem;
 }
 
-/* ---------- Phones and narrow screens ---------- */
+/* The script slides the icons and the copyright into the open sky. The footer is only as wide as
+   its content, so sliding them never pushes past the screen's edge. */
+body #footer {
+    width: -webkit-fit-content;
+    width: -moz-fit-content;
+    width: fit-content;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body #footer ul.icons,
+body #footer .copyright {
+    position: relative;
+    left: var(--slide, 0px);
+}
+
+body #footer .copyright {
+    margin-left: auto;
+    margin-right: auto;
+    letter-spacing: 0.1rem;
+    text-wrap: balance;
+}
+
+/* the licence's name stays in one piece when the line wraps */
+body #footer .copyright a {
+    white-space: nowrap;
+}
+
+/* ---------- Footer icons, copyright and the pause button: soft blush to match the scene ---------- */
+
+body #footer ul.icons li a,
+body .bg-video-toggle,
+body .bg-video-toggle:active {
+    color: #f3dde6;
+    background-color: rgba(22, 20, 25, 0.4);
+    box-shadow: inset 0 0 0 1px rgba(255, 214, 229, 0.42);
+}
+
+body .bg-video-toggle .icon {
+    color: #f3dde6;
+}
+
+body #footer ul.icons li a:hover,
+body #footer ul.icons li a:focus-visible,
+body .bg-video-toggle:hover,
+body .bg-video-toggle:focus-visible {
+    color: #ffc2dc;
+    background-color: rgba(255, 194, 220, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(255, 194, 220, 0.85), 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+body .bg-video-toggle:hover .icon,
+body .bg-video-toggle:focus-visible .icon {
+    color: #ffc2dc;
+}
+
+body #footer ul.icons li a:focus-visible,
+body .bg-video-toggle:focus-visible {
+    outline: 2px solid #ffc2dc;
+    outline-offset: 3px;
+}
+
+body #footer .copyright {
+    color: rgba(243, 221, 230, 0.72);
+}
+
+/* the licence line sets its own grey in the page, so this needs !important */
+body #footer .copyright span,
+body #footer .copyright a {
+    color: rgba(243, 221, 230, 0.5) !important;
+}
+
+body #footer .copyright a:hover {
+    color: #ffc2dc !important;
+}
+
+/* ---------- Phones and less motion ---------- */
 
 @media screen and (max-width: 736px) {
     body #header .content h1 {
@@ -4327,44 +4257,19 @@ body.has-scene-layout #footer {
     }
 
     body #header nav {
-        width: 90vw;
         height: clamp(30rem, calc(100vh - 16rem), 40rem);
-    }
-
-    body #header nav ul li a {
-        font-size: 1.25rem;
-        gap: 0.5rem;
-    }
-
-    /* Contact sits near the right edge on phones, so its name goes on the left of the X */
-    body #header nav ul li:nth-child(6) a {
-        left: auto;
-        right: -17px;
-        -webkit-flex-direction: row-reverse;
-        flex-direction: row-reverse;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body #header nav .trail,
-    body #header nav ul li a,
-    body #header nav ul li a:before {
+    body #header nav .galaxy-canvas,
+    body #header nav ul li a {
         -webkit-transition: none;
         transition: none;
     }
 
-    body #header nav .trail-comet {
-        display: none;
-    }
-
-    body #header nav .trail .trail-sparks {
-        -webkit-animation: none;
-        animation: none;
-        stroke: none;
-    }
-
-    body #header nav ul li a:hover:before,
-    body #header nav ul li a:focus-visible:before {
+    body #header nav ul li a:hover,
+    body #header nav ul li a:focus-visible {
         -webkit-transform: none;
         transform: none;
     }

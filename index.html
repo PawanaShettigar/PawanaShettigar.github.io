@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Jost:wght@500&display=swap">
 
 </head>
 	<body class="is-preload">
@@ -46,7 +46,6 @@
 							</div>
 						</div>
 						<nav>
-							<svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="trail-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4f8"/><stop offset="0.55" stop-color="#ffc9df"/><stop offset="1" stop-color="#ff8fc2"/></linearGradient></defs><path class="trail-glow" d="M56.2,0.2 C56.2,12.2 25.0,0.0 25.0,12.0 C25.0,24.0 67.4,11.1 67.4,23.1 C67.4,35.5 30.1,33.2 30.1,45.6 C30.1,57.6 88.5,38.3 88.5,50.3 C88.5,66.2 39.5,63.3 39.5,79.3 C39.5,91.3 92.0,79.7 92.0,91.7" /><path class="trail-line" d="M56.2,0.2 C56.2,12.2 25.0,0.0 25.0,12.0 C25.0,24.0 67.4,11.1 67.4,23.1 C67.4,35.5 30.1,33.2 30.1,45.6 C30.1,57.6 88.5,38.3 88.5,50.3 C88.5,66.2 39.5,63.3 39.5,79.3 C39.5,91.3 92.0,79.7 92.0,91.7" /><path class="trail-sparks" d="M56.2,0.2 C56.2,12.2 25.0,0.0 25.0,12.0 C25.0,24.0 67.4,11.1 67.4,23.1 C67.4,35.5 30.1,33.2 30.1,45.6 C30.1,57.6 88.5,38.3 88.5,50.3 C88.5,66.2 39.5,63.3 39.5,79.3 C39.5,91.3 92.0,79.7 92.0,91.7" /></svg>
 							<ul>
 								<li><a href="#intro">Intro</a></li>
 								<li><a href="#CV">CV</a></li>
@@ -858,7 +857,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function showState(paused) {
         const label = paused ? 'Play animations' : 'Pause animations';
-        // The map's trail, comet and floating stops follow the same switch
+        // Saturn and the galaxy in the menu follow the same switch
         document.body.classList.toggle('motion-paused', paused);
         toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
         toggle.setAttribute('aria-label', label);
@@ -899,77 +898,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         try { localStorage.setItem(STORAGE_KEY, pausing ? '1' : '0'); } catch (e) {}
     });
-
-})();
-
-// =========================================
-// TREASURE MAP COMET
-// A small comet travels the dotted trail from the name to the X, rests, and goes again.
-// It stops when animations are paused and never runs for reduced motion.
-// =========================================
-(function () {
-
-    const nav = document.querySelector('#header nav');
-    const path = nav && nav.querySelector('.trail path');
-    const lastStop = nav && nav.querySelector('li:last-child');
-
-    if (!path || !path.getTotalLength) return;
-
-    const comet = document.createElement('span');
-    comet.className = 'trail-comet';
-    comet.setAttribute('aria-hidden', 'true');
-    nav.appendChild(comet);
-
-    const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-    const TRAVEL = 8000;  // ms from the name to the X
-    const REST = 1600;    // ms before the next run
-
-    let elapsed = 0;
-    let last = null;
-
-    function place(progress) {
-        // The trail is drawn in a 100 x 100 box stretched over the map, so scale its points
-        const w = nav.clientWidth / 100;
-        const h = nav.clientHeight / 100;
-        const length = path.getTotalLength();  // the layout script can reshape the trail
-        const at = progress * length;
-        const p = path.getPointAtLength(at);
-        const q = path.getPointAtLength(Math.min(length, at + 0.5));
-        const angle = Math.atan2((q.y - p.y) * h, (q.x - p.x) * w);
-        comet.style.transform = 'translate(' + (p.x * w) + 'px, ' + (p.y * h) + 'px) rotate(' + angle + 'rad)';
-    }
-
-    function frame(now) {
-        const stopped = reduceMotion.matches ||
-            document.body.classList.contains('motion-paused') ||
-            document.body.classList.contains('is-article-visible');
-
-        if (stopped) {
-            last = null;
-            comet.style.opacity = '0';
-            requestAnimationFrame(frame);
-            return;
-        }
-
-        if (last !== null) elapsed = (elapsed + (now - last)) % (TRAVEL + REST);
-        last = now;
-
-        if (elapsed < TRAVEL) {
-            const t = elapsed / TRAVEL;
-            const eased = 0.5 - Math.cos(Math.PI * t) / 2;
-            place(eased);
-            // fade in at the start, fade out as it lands
-            comet.style.opacity = String(Math.min(1, t / 0.05, (1 - t) / 0.06));
-            if (lastStop) lastStop.classList.toggle('is-reached', t > 0.97);
-        } else {
-            comet.style.opacity = '0';
-            if (lastStop) lastStop.classList.toggle('is-reached', elapsed < TRAVEL + 700);
-        }
-
-        requestAnimationFrame(frame);
-    }
-
-    requestAnimationFrame(frame);
 
 })();
 
@@ -1122,8 +1050,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // =========================================
 // LAYOUT AROUND THE SCENE
-// On wide screens the name, tagline and menu are placed in the open sky
-// between Saturn and the astronaut, so no text ever sits on either of them.
+// The name, tagline, menu and footer are placed in the open sky between Saturn
+// and the astronaut, so no text ever sits on either of them, and everything
+// fits on one screen. The menu is a spiral galaxy: the six sections sit on its
+// two arms, and stardust streams slowly inwards along them.
 // The outlines below were measured from the image and video (in image pixels,
 // one value every 8 rows, with a safety margin): how far right Saturn reaches,
 // and how far left the astronaut reaches at any moment of the video.
@@ -1135,57 +1065,65 @@ document.addEventListener("DOMContentLoaded", function () {
         saturn: [333,341,348,355,362,368,374,380,385,391,395,400,405,409,413,416,420,423,427,429,432,435,437,439,442,443,445,447,448,449,450,451,452,453,453,453,453,453,453,453,452,452,451,450,449,447,446,444,484,480,475,471,468,466,463,463,463,463,452,449,457,464,472,480,488,495,502,510,517,524,531,531,531,531,559,566,572,578,584,590,596,601,607,612,612,612,625,629,629,629],
         astronaut: [1280,1280,1280,964,944,931,931,931,931,931,943,901,894,894,894,894,894,826,826,826,818,818,818,818,818,818,818,818,817,817,817,817,817,826,826,891,896,905,905,913,898,884,877,877,877,877,877,892,1018,1018,1021,1021,1026,1070,1070,1070,1072,1073,1073,1079,1082,1085,1088,1093,1105,1118,1129,1143,1152,1159,1167,1178,1195,1201,1199,1199,1199,1199,1199,1203,1280,1280,1280,1280,1280,1280,1280,1280,1280,1280]
     };
-
-    // Pawana's trail: where each stop sits across the open sky (0 = by Saturn, 1 = by the astronaut),
-    // how far down the map (0 to 1), and which side its name goes
-    const STOPS = [
-        { x: 0.00, y: 0.120, label: 'right' },   // Intro
-        { x: 1.00, y: 0.231, label: 'above' },   // CV
-        { x: 0.02, y: 0.456, label: 'right' },   // Research
-        { x: 1.00, y: 0.503, label: 'above' },   // Poems
-        { x: 0.05, y: 0.793, label: 'right' },   // Vault
-        { x: 0.97, y: 0.917, label: 'right' }    // Contact
-    ];
     const PAD = 18;  // clear space kept between text and the scene, in screen pixels
 
     const header = document.getElementById('header');
+    const wrapper = document.getElementById('wrapper');
+    const footer = document.getElementById('footer');
     const content = header && header.querySelector('.content');
     const h1 = content && content.querySelector('h1');
     const tag = content && content.querySelector('.typewriter');
     const nav = header && header.querySelector('nav');
     const ul = nav && nav.querySelector('ul');
-    const path = nav && nav.querySelector('.trail path');
-    const trailPaths = nav ? Array.prototype.slice.call(nav.querySelectorAll('.trail path')) : [];
-    if (!h1 || !tag || !ul || !path) return;
+    const footIcons = footer && footer.querySelector('ul.icons');
+    const footCopy = footer && footer.querySelector('.copyright');
+    if (!h1 || !tag || !ul || !footIcons || !footCopy || ul.children.length !== 6) return;
 
     const lis = Array.prototype.slice.call(ul.children);
+    const names = lis.map(function (li) { return li.querySelector('a'); });
     const wide = window.matchMedia('(min-aspect-ratio: 4/3)');
-    const originalTrail = path.getAttribute('d');
 
-    // Where Saturn ends and the astronaut begins on a screen row, using the same placement as the CSS
-    function saturnEdge(Y, vw, vh) {
-        const s = Math.max(vw / OUTLINE.w, vh / OUTLINE.h);
-        const ox = (vw - OUTLINE.w * s) / 2, oy = (vh - OUTLINE.h * s) / 2;
-        const i = Math.round((Y - oy) / s / OUTLINE.step);
-        return (i < 0 || i >= OUTLINE.saturn.length) ? 0 : ox + OUTLINE.saturn[i] * s;
+    // ---------- The open sky ----------
+
+    // Where Saturn ends and the astronaut begins on a screen row, using the same placement as the CSS.
+    // On wide screens the astronaut is a smaller layer at the right edge; otherwise both come from one picture.
+    function edge(outline, Y, height, left, top) {
+        const s = height / OUTLINE.h, i = Math.round((Y - top) / s / OUTLINE.step);
+        return i < 0 || i >= outline.length ? null : left + outline[i] * s;
     }
 
-    function astronautEdge(Y, vw, vh) {
-        const lh = Math.min(0.85 * vh, 0.5 * vw), lw = lh * 16 / 9, s = lh / OUTLINE.h;
-        const ox = vw - lw, oy = (vh - lh) / 2;
-        const i = Math.round((Y - oy) / s / OUTLINE.step);
-        return (i < 0 || i >= OUTLINE.astronaut.length) ? vw : ox + OUTLINE.astronaut[i] * s;
-    }
-
-    // The open sky shared by every row from y0 to y1
-    function openSky(y0, y1, vw, vh) {
+    function openSky(y0, y1) {
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const full = Math.max(vh, vw * OUTLINE.h / OUTLINE.w), aspect = OUTLINE.w / OUTLINE.h;
+        const small = wide.matches ? Math.min(0.85 * vh, 0.5 * vw) : full;
+        const fullLeft = (vw - full * aspect) / 2, smallLeft = wide.matches ? vw - small * aspect : fullLeft;
         let L = 0, R = vw;
         for (let Y = y0; Y <= y1; Y += 4) {
-            L = Math.max(L, saturnEdge(Y, vw, vh));
-            R = Math.min(R, astronautEdge(Y, vw, vh));
+            const s = edge(OUTLINE.saturn, Y, full, fullLeft, (vh - full) / 2);
+            const a = edge(OUTLINE.astronaut, Y, small, smallLeft, (vh - small) / 2);
+            if (s !== null) L = Math.max(L, s);
+            if (a !== null) R = Math.min(R, a);
         }
         return [L + PAD, R - PAD];
     }
+
+    // The same beside the footer, where the pause button can be in the way too
+    function footSky(y0, y1) {
+        const sky = openSky(y0, y1), pause = document.getElementById('bg-video-toggle');
+        const p = pause && !pause.hidden ? pause.getBoundingClientRect() : null;
+        if (p && p.width && p.top < y1 && p.bottom > y0) sky[1] = Math.min(sky[1], p.left - PAD);
+        return sky;
+    }
+
+    // The place on screen of what is inside an element, not of its box
+    function inside(first, last) {
+        const r = document.createRange();
+        r.setStartBefore(first);
+        r.setEndAfter(last);
+        return r.getBoundingClientRect();
+    }
+
+    // ---------- Name and tagline (wide screens) ----------
 
     // The tagline types itself in, so its box is not its real width: measure the text itself
     const ruler = document.createElement('canvas').getContext('2d');
@@ -1193,77 +1131,40 @@ document.addEventListener("DOMContentLoaded", function () {
         const cs = getComputedStyle(el);
         ruler.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
         const text = el.textContent.trim();
-        const spacing = parseFloat(cs.letterSpacing) || 0;
-        return ruler.measureText(text).width + spacing * text.length;
+        return ruler.measureText(text).width + (parseFloat(cs.letterSpacing) || 0) * text.length;
     }
 
-    function reset() {
-        document.body.classList.remove('has-scene-layout');
+    function resetName() {
         content.style.transform = '';
         content.style.removeProperty('--name-size');
         content.style.removeProperty('--tag-size');
         tag.classList.remove('tagline-wrap');
         tag.style.removeProperty('--tag-max');
         tag.style.transform = '';
-        ul.style.removeProperty('--start-x');
-        ul.style.removeProperty('--start-y');
-        lis.forEach(function (li) { li.style.left = ''; li.style.top = ''; });
-        nav.style.height = '';
-        trailPaths.forEach(function (p) { p.setAttribute('d', originalTrail); });
     }
 
-    // The map takes whatever height is left above the footer, so the page never needs scrolling
-    function fitHeight(vh) {
-        if (!document.body.classList.contains('fits-screen')) document.body.classList.add('fits-screen');
-        nav.style.height = '';
-        const footer = document.getElementById('footer');
-        const padBottom = parseFloat(getComputedStyle(document.getElementById('wrapper')).paddingBottom) || 0;
-        // how far the footer's bottom (plus the page's bottom padding) sits past the screen's edge;
-        // negative means spare room, and the map grows into it
-        const overflow = footer ? footer.getBoundingClientRect().bottom + (window.scrollY || 0) + padBottom - vh : document.documentElement.scrollHeight - vh;
-        const minMap = 15 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-        nav.style.height = Math.max(minMap, nav.getBoundingClientRect().height - overflow - 6) + 'px';
-        // anything still below the screen's edge comes off the map too
-        const rest = document.documentElement.scrollHeight - vh;
-        if (rest > 0) nav.style.height = Math.max(minMap, nav.getBoundingClientRect().height - rest - 2) + 'px';
-    }
-
-    function layout() {
-        if (!wide.matches) { reset(); fitHeight(window.innerHeight); return; }
-        if (document.body.classList.contains('is-article-visible')) return;
-
-        const vw = window.innerWidth, vh = window.innerHeight;
-        const scroll = window.scrollY || 0;
-        if (!document.body.classList.contains('has-scene-layout')) document.body.classList.add('has-scene-layout');
-
-        // 1. Name and tagline: centred in the open sky beside them, smaller only if the gap is too narrow
-        content.style.transform = '';
-        content.style.removeProperty('--name-size');
-        content.style.removeProperty('--tag-size');
+    // The tagline is centred in the open sky at its height, and the name sits over it, or as near to that as its own
+    // stretch of sky allows. Each is made smaller only if the gap is too narrow.
+    // The tagline never goes below a readable size: if it still does not fit, it wraps onto two lines.
+    function fitName() {
+        const MIN_TAG = 15;
         let nameSize = parseFloat(getComputedStyle(h1).fontSize);
         let tagSize = parseFloat(getComputedStyle(tag).fontSize);
-        let shift = 0;
-        // The name and the tagline each fit the open sky at their own height, each centred in it.
-        // The tagline never goes below a readable size: if it still does not fit, it wraps onto two lines.
-        const MIN_TAG = 15;
-        tag.classList.remove('tagline-wrap');
-        tag.style.removeProperty('--tag-max');
-        tag.style.transform = '';
-        let tagShift = 0;
+        let shift = 0, tagShift = 0;
         for (let k = 0; k < 6; k++) {
-            const nr = h1.getBoundingClientRect(), tr = tag.getBoundingClientRect();
-            const skyName = openSky(nr.top + scroll, nr.bottom + scroll, vw, vh);
-            const skyTag = openSky(tr.top + scroll, tr.bottom + scroll, vw, vh);
-            const centre = (skyName[0] + skyName[1]) / 2;
-            const tagWidth = skyTag[1] - skyTag[0];
-            const fitName = (skyName[1] - skyName[0]) / textWidth(h1);
+            const nr = inside(h1.firstChild, h1.lastChild), tr = tag.getBoundingClientRect();
+            const skyName = openSky(nr.top, nr.bottom), skyTag = openSky(tr.top, tr.bottom);
+            const tagWidth = skyTag[1] - skyTag[0], tagCentre = (skyTag[0] + skyTag[1]) / 2;
+            const lo = skyName[0] + nr.width / 2, hi = skyName[1] - nr.width / 2;
+            const centre = lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, tagCentre));
             const wrapped = tag.classList.contains('tagline-wrap');
+            const fitH1 = (skyName[1] - skyName[0]) / nr.width;
             const fitTag = wrapped ? 1 : tagWidth / textWidth(tag);
-            shift = centre - vw / 2;
-            tagShift = (skyTag[0] + skyTag[1]) / 2 - centre;
+            shift = centre - window.innerWidth / 2;
+            tagShift = tagCentre - centre;
             if (wrapped) tag.style.setProperty('--tag-max', Math.max(120, tagWidth) + 'px');
-            if (fitName >= 0.995 && fitTag >= 0.995) break;
-            if (fitName < 0.995) { nameSize *= fitName; content.style.setProperty('--name-size', nameSize + 'px'); }
+            if (fitH1 >= 0.995 && fitTag >= 0.995) break;
+            if (fitH1 < 0.995) { nameSize *= fitH1; content.style.setProperty('--name-size', nameSize + 'px'); }
             if (fitTag < 0.995) {
                 tagSize = Math.max(MIN_TAG, tagSize * fitTag);
                 content.style.setProperty('--tag-size', tagSize + 'px');
@@ -1272,73 +1173,466 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         tag.style.transform = tagShift ? 'translateX(' + tagShift + 'px)' : '';
         content.style.transform = 'translateX(' + shift + 'px)';
-
-        // 2. Everything on one screen
-        fitHeight(vh);
-
-        // 3. Menu: each stop slides along its row to stay in the open sky, names included
-        const box = nav.getBoundingClientRect();
-        const top = box.top + scroll, H = box.height, left = box.left, W = box.width;
-        const pts = [[vw / 2 + shift, top]];
-
-        STOPS.forEach(function (stop, i) {
-            const a = lis[i].querySelector('a');
-            const r = a.getBoundingClientRect();
-            const aw = r.width, ah = r.height, icon = 17;
-            const Y = top + stop.y * H;
-            let lo, hi, sky;
-            if (stop.label === 'above') {
-                sky = openSky(Y - ah + 16, Y + 16, vw, vh);
-                lo = sky[0] + aw / 2; hi = sky[1] - aw / 2;
-            } else {
-                sky = openSky(Y - ah / 2, Y + ah / 2, vw, vh);
-                lo = sky[0] + icon; hi = sky[1] - aw + icon;
-            }
-            const x = hi >= lo ? lo + stop.x * (hi - lo) : (lo + hi) / 2;
-            pts.push([x, Y]);
-            lis[i].style.left = ((x - left) / W * 100).toFixed(2) + '%';
-            lis[i].style.top = (stop.y * 100).toFixed(2) + '%';
-        });
-
-        // 4. The trail: S-curves through the stops, in the map's 100 x 100 box
-        const P = pts.map(function (p) { return [(p[0] - left) / W * 100, (p[1] - top) / H * 100]; });
-        // each curve dips at least a label and a half below a stop, so the line never runs through a name
-        const labelH = lis[0].querySelector('a').getBoundingClientRect().height;
-        const dip = Math.max(12, labelH * 2.2 / H * 100);
-        let d = 'M' + P[0][0].toFixed(1) + ',' + P[0][1].toFixed(1);
-        for (let i = 0; i < P.length - 1; i++) {
-            const a = Math.max((P[i + 1][1] - P[i][1]) * 0.55, dip);
-            d += ' C' + P[i][0].toFixed(1) + ',' + (P[i][1] + a).toFixed(1) + ' ' +
-                 P[i + 1][0].toFixed(1) + ',' + (P[i + 1][1] - a).toFixed(1) + ' ' +
-                 P[i + 1][0].toFixed(1) + ',' + P[i + 1][1].toFixed(1);
-        }
-        trailPaths.forEach(function (p) { p.setAttribute('d', d); });
-        ul.style.setProperty('--start-x', P[0][0].toFixed(2) + '%');
-        ul.style.setProperty('--start-y', '0%');
     }
 
-    let queued = false;
+    // ---------- One screen ----------
+
+    // The menu takes whatever height is left above the footer, so the page never needs scrolling
+    function fitHeight() {
+        const vh = window.innerHeight;
+        nav.style.height = '';
+        const padBottom = parseFloat(getComputedStyle(wrapper).paddingBottom) || 0;
+        const overflow = footer.getBoundingClientRect().bottom + (window.scrollY || 0) + padBottom - vh;
+        const least = 15 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+        nav.style.height = Math.max(least, nav.getBoundingClientRect().height - overflow - 6) + 'px';
+        // anything still below the screen's edge comes off the menu too
+        const rest = document.documentElement.scrollHeight - vh;
+        if (rest > 0) nav.style.height = Math.max(least, nav.getBoundingClientRect().height - rest - 2) + 'px';
+    }
+
+    // ---------- The galaxy's shape ----------
+
+    // Seen face on, each arm is a logarithmic spiral, r = R0 exp(K (th - TH0)), and the second arm is the first
+    // turned half way round. Seen at a slant, that becomes the stretch and lean fitted in placeNames.
+    const SP = { K: 0.3, R0: 0.58, TH0: 178 * Math.PI / 180, IN: 0.1, OUT: 1.5 };
+    function spiralPoint(r, arm) {
+        const th = SP.TH0 + Math.log(r / SP.R0) / SP.K;
+        const x = -r * Math.cos(th), y = r * Math.sin(th);
+        return arm ? [-x, -y] : [x, y];
+    }
+    // One arm runs outwards through Poems, CV and Intro, the other through Research, Vault and Contact
+    const SPOTS = (function () {
+        const r = [178, 232, 300].map(function (deg) { return SP.R0 * Math.exp(SP.K * (deg * Math.PI / 180 - SP.TH0)); });
+        return [[2, 0], [1, 0], [0, 1], [0, 0], [1, 1], [2, 1]].map(function (p) { return spiralPoint(r[p[0]], p[1]); });
+    })();
+    const TALL = Math.max.apply(null, SPOTS.map(function (p) { return Math.abs(p[1]); }));
+
+    // Where the six names go at their present size, and whether that works
+    function placeNames() {
+        const box = nav.getBoundingClientRect(), top = box.top + (window.scrollY || 0);
+        const sizes = names.map(function (a) { return [a.offsetWidth, a.offsetHeight]; });
+        const tallest = Math.max.apply(null, sizes.map(function (s) { return s[1]; }));
+        const below = 12;       // a little air between Contact and the icons
+        const cy = top + (box.height - below) / 2, b = (box.height - below - tallest) / 2 / TALL;
+        const limits = SPOTS.map(function (p, i) {
+            const y = cy + b * p[1], sky = openSky(y - sizes[i][1] / 2 - 2, y + sizes[i][1] / 2 + 2);
+            return [sky[0] + sizes[i][0] / 2, sky[1] - sizes[i][0] / 2];
+        });
+
+        // The widest galaxy (a), and how far it leans (s), that keeps all six names in the open sky and, as far as
+        // possible, the middle of Vault and Contact (where the icons go) above the middle of the copyright line,
+        // which is wide and low and cannot go far left, beside Saturn's rings.
+        const c = inside(footCopy.firstChild, footCopy.lastChild);
+        const line = footSky(c.top, c.bottom)[0] + c.width / 2;
+        const mx = (SPOTS[4][0] + SPOTS[5][0]) / 2, my = (SPOTS[4][1] + SPOTS[5][1]) / 2;
+        let best = null;
+        for (let a = b * 2.6; a >= b * 0.4; a -= 5) {
+            for (let s = -b; s <= b * 1.6; s += 8) {
+                let lo = -Infinity, hi = Infinity;
+                for (let i = 0; i < 6; i++) {
+                    const dx = a * SPOTS[i][0] + s * SPOTS[i][1];
+                    lo = Math.max(lo, limits[i][0] - dx);
+                    hi = Math.min(hi, limits[i][1] - dx);
+                }
+                if (hi < lo) continue;
+                const ideal = line - a * mx - s * my;       // galaxy centre that lines the two up
+                const cx = Math.max((lo + hi) / 2, Math.min(hi, ideal));
+                const score = a - 0.3 * Math.abs(s) + Math.min(hi - lo, 50) * 0.6 - 1.1 * Math.max(0, ideal - cx);
+                if (!best || score > best.score) best = { score: score, a: a, s: s, cx: cx };
+            }
+        }
+        const why = [];
+        if (!best) {
+            why.push('sky');
+            best = { a: b * 0.7, s: 0, cx: (limits[2][0] + limits[3][1]) / 2 };
+        }
+        const boxes = SPOTS.map(function (p, i) {
+            const x = Math.max(limits[i][0], Math.min(limits[i][1], best.cx + best.a * p[0] + best.s * p[1]));
+            return [x - sizes[i][0] / 2, cy + b * p[1] - sizes[i][1] / 2, sizes[i][0], sizes[i][1]];
+        });
+        for (let i = 0; i < 6; i++) {
+            for (let j = i + 1; j < 6; j++) {
+                const p = boxes[i], q = boxes[j];
+                if (p[0] < q[0] + q[2] + 24 && q[0] < p[0] + p[2] + 24 && p[1] < q[1] + q[3] + 4 && q[1] < p[1] + p[3] + 4) why.push('touch' + i + j);
+            }
+        }
+        // the galaxy's centre needs room between Research and Poems
+        if (boxes[3][0] - (boxes[2][0] + boxes[2][2]) < (wide.matches ? 110 : 40)) why.push('core');
+        return { why: why, boxes: boxes, left: box.left, top: top, W: box.width, H: box.height,
+                 a: best.a, s: best.s, b: b, cx: best.cx, cy: cy };
+    }
+
+    function placeMenu() {
+        nav.style.removeProperty('--menu-size');
+        const least = wide.matches ? 28 : 22;         // the names never go below a size that still reads well
+        let g = null;
+        for (let k = 0; k < 10; k++) {
+            g = placeNames();
+            if (!g.why.length) break;
+            const size = parseFloat(getComputedStyle(names[0]).fontSize) * 0.94;
+            if (size < least) break;
+            nav.style.setProperty('--menu-size', size + 'px');
+        }
+        if (g.W < 10 || g.H < 10) return;
+        nav.setAttribute('data-fit', g.why.length ? 'tight ' + g.why.join(' ') : 'ok');
+        g.boxes.forEach(function (b, i) {
+            lis[i].style.left = ((b[0] - g.left) / g.W * 100).toFixed(2) + '%';
+            lis[i].style.top = ((b[1] - g.top) / g.H * 100).toFixed(2) + '%';
+        });
+        drawGalaxy(g);
+    }
+
+    // ---------- Footer ----------
+
+    // The copyright wraps onto more lines if one does not fit beside Saturn's rings (phones and tablets)
+    function fitCopyright() {
+        footCopy.style.maxWidth = '';
+        const bottom = window.innerHeight - (parseFloat(getComputedStyle(wrapper).paddingBottom) || 0);
+        for (let k = 0; k < 4; k++) {
+            const r = inside(footCopy.firstChild, footCopy.lastChild), sky = footSky(bottom - r.height - 10, bottom);
+            const room = Math.floor(sky[1] - sky[0]);
+            if (r.width <= room) break;
+            footCopy.style.maxWidth = room + 'px';
+        }
+    }
+
+    // The icons are centred between Vault and Contact, and the copyright line sits under them, or as near to
+    // that as Saturn's rings, the astronaut and the pause button allow
+    function placeFooter() {
+        [footIcons, footCopy].forEach(function (el) { el.style.removeProperty('--slide'); });
+        const v = names[4].getBoundingClientRect(), c = names[5].getBoundingClientRect();
+        const target = (v.left + v.right + c.left + c.right) / 4;
+        const links = footIcons.querySelectorAll('a');
+        const rows = [[footIcons, inside(links[0], links[links.length - 1])], [footCopy, inside(footCopy.firstChild, footCopy.lastChild)]];
+        rows.map(function (q) {
+            const r = q[1], sky = footSky(r.top, r.bottom), lo = sky[0] - r.left, hi = sky[1] - r.right;
+            return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, target - (r.left + r.right) / 2));
+        }).forEach(function (slide, i) { rows[i][0].style.setProperty('--slide', slide.toFixed(1) + 'px'); });
+    }
+
+    // ---------- Stardust ----------
+
+    // The dust is drawn by the graphics chip: each speck's place and brightness is worked out there, every frame
+    const REACH_UP = 24, REACH_DOWN = 10;       // the dust may reach this far above and below the menu
+    const ROWS = 48;
+    const VERT = `
+        precision highp float;
+        attribute vec4 p, q;
+        attribute float hue;
+        uniform float t, dpr;
+        uniform vec2 size;
+        uniform vec4 gal;                       // a, s, b, centre x
+        uniform vec4 spiral;                    // K, R0, TH0, centre y
+        uniform vec2 ends;                      // where the arms begin and end
+        uniform vec4 holes[6];
+        uniform vec2 sky[${ROWS}];
+        uniform vec3 hover;
+        varying vec4 colour;
+        varying float radius, box;
+
+        void main() {
+            float a = q.y * (0.6 + 0.4 * sin(t * q.w + q.z));
+            vec2 f;
+            if (p.x < 0.5) {
+                // the arms stay where they are; the dust streams slowly inwards along them
+                float span = ends.y - ends.x;
+                float r = ends.x + mod(p.y - t * 0.007, span);
+                float th = spiral.z + log(r / spiral.y) / spiral.x;
+                f = r * vec2(-cos(th), sin(th)) * (1.0 + p.w) * (p.z > 0.5 ? -1.0 : 1.0);
+                a = min(0.95, a * (0.85 + 0.5 * r)) * min(1.0, min((r - ends.x) / 0.08, (ends.y - r) / 0.4));
+            } else {
+                float th = p.z + t * 0.012 / (0.15 + p.y);
+                f = p.y * vec2(cos(th), -sin(th));
+            }
+            vec2 at = vec2(gal.w + gal.x * f.x + gal.y * f.y, spiral.w + gal.z * f.y);
+
+            // only in the open sky, fading towards its edges
+            float row = clamp(at.y / size.y, 0.0, 0.9999) * float(${ROWS - 1});
+            int i0 = int(row);
+            vec2 m = mix(sky[i0], sky[i0 + 1], fract(row));
+            a *= clamp(min(min(at.x - m.x, m.y - at.x) / 45.0, min(at.y, size.y - at.y) / 24.0), 0.0, 1.0);
+            // and thinning out behind the names, so the letters stay clear
+            for (int i = 0; i < 6; i++) {
+                vec2 d = (at - holes[i].xy) / holes[i].zw;
+                d *= d; d *= d;
+                a *= mix(0.1, 1.0, clamp((d.x + d.y - 1.0) / 2.0, 0.0, 1.0));
+            }
+            // a name being pointed at makes the dust around it shimmer a little
+            if (hover.z > 0.5 && distance(at, hover.xy) < 140.0) a = min(0.95, a * 1.8);
+
+            vec3 c = hue < 0.5 ? vec3(1.0, 0.969, 0.98) : hue < 1.5 ? vec3(1.0, 0.808, 0.886) : hue < 2.5 ? vec3(1.0, 0.878, 0.8) : vec3(1.0, 0.588, 0.745);
+            colour = vec4(c, a);
+            radius = q.x * dpr * 0.5;
+            box = ceil(radius * 2.0) + 2.0;
+            gl_PointSize = box;
+            gl_Position = a < 0.01 ? vec4(2.0, 2.0, 0.0, 1.0) : vec4(at.x / size.x * 2.0 - 1.0, 1.0 - at.y / size.y * 2.0, 0.0, 1.0);
+        }`;
+    const FRAG = `
+        precision mediump float;
+        varying vec4 colour;
+        varying float radius, box;
+        void main() {
+            float a = colour.a * clamp(radius + 0.5 - length(gl_PointCoord - 0.5) * box, 0.0, 1.0);
+            gl_FragColor = vec4(colour.rgb * a, a);
+        }`;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let dust = null;
+
+    // One pair of canvases for the life of the page: a faint haze, and the dust above it
+    function startDust() {
+        const layer = function () {
+            const c = document.createElement('canvas');
+            c.className = 'galaxy-canvas';
+            c.setAttribute('aria-hidden', 'true');
+            nav.insertBefore(c, nav.firstChild);
+            return c;
+        };
+        dust = { canvas: layer(), haze: layer(), gl: null, key: '', count: 0, t: 0, last: null, lastDraw: 0, drawn: false, hover: null };
+        dust.canvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); dust.gl = null; });
+        dust.canvas.addEventListener('webglcontextrestored', function () { compileDust(); dust.key = ''; schedule(); });
+        compileDust();
+        names.forEach(function (a, i) {
+            const on = function () { dust.hover = i; dust.drawn = false; };
+            const off = function () { dust.hover = null; dust.drawn = false; };
+            a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+            a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
+        });
+        requestAnimationFrame(dustFrame);
+    }
+
+    function compileDust() {
+        const gl = dust.canvas.getContext('webgl', { antialias: false, depth: false, powerPreference: 'low-power' });
+        if (!gl) return;                          // no graphics support: the names and the haze are still there
+        const pr = gl.createProgram();
+        [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(function (x) {
+            const sh = gl.createShader(x[0]);
+            gl.shaderSource(sh, x[1]);
+            gl.compileShader(sh);
+            gl.attachShader(pr, sh);
+        });
+        gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+            console.warn('Galaxy shader:', gl.getProgramInfoLog(pr));
+            return;
+        }
+        gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        [['p', 4, 0], ['q', 4, 16], ['hue', 1, 32]].forEach(function (x) {
+            const loc = gl.getAttribLocation(pr, x[0]);
+            gl.enableVertexAttribArray(loc);
+            gl.vertexAttribPointer(loc, x[1], gl.FLOAT, false, 36, x[2]);
+        });
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        dust.at = {};
+        ['t', 'dpr', 'size', 'gal', 'spiral', 'ends', 'holes', 'sky', 'hover'].forEach(function (n) { dust.at[n] = gl.getUniformLocation(pr, n); });
+        dust.gl = gl;
+    }
+
+    function gauss() { let s = 0; for (let i = 0; i < 4; i++) s += Math.random(); return (s - 2) / 0.58; }
+
+    function drawGalaxy(g) {
+        if (!dust) startDust();
+        // the layout runs several times while the page opens: keep the dust if nothing has moved
+        const key = [].concat.apply([g.left, g.top, g.W, g.H, window.innerWidth, window.innerHeight, window.devicePixelRatio * 100], g.boxes)
+            .map(Math.round).join();
+        if (dust.key === key) return;
+        dust.key = key;
+        dust.drawn = false;
+
+        // the open sky, row by row, so the dust fades out before Saturn and the astronaut
+        const y0 = g.top - REACH_UP, H = g.H + REACH_UP + REACH_DOWN, step = H / (ROWS - 1), sky = [];
+        for (let i = 0; i < ROWS; i++) sky.push(openSky(y0 + (i - 1) * step, y0 + (i + 1) * step));
+        // canvas coordinates: x from the sky's leftmost point, y from a little above the menu
+        const x0 = Math.floor(Math.max(0, Math.min.apply(null, sky.map(function (k) { return k[0]; }))));
+        const W = Math.ceil(Math.min(window.innerWidth, Math.max.apply(null, sky.map(function (k) { return k[1]; })))) - x0;
+        const rows = sky.map(function (k) { return [k[0] - x0, k[1] - x0]; });
+        const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1, Math.sqrt(3e6 / (W * H))));
+        [dust.canvas, dust.haze].forEach(function (c) {
+            c.style.left = x0 - g.left + 'px';
+            c.style.top = -REACH_UP + 'px';
+            c.style.width = W + 'px';
+            c.style.height = H + 'px';
+            c.width = Math.round(W * dpr);
+            c.height = Math.round(H * dpr);
+        });
+        const G = { a: g.a, s: g.s, b: g.b, cx: g.cx - x0, cy: g.cy - y0 };
+        dust.centres = g.boxes.map(function (b) { return [b[0] - x0 + b[2] / 2, b[1] - y0 + b[3] / 2]; });
+        drawHaze(G, rows, step, W, H, dpr);
+
+        const gl = dust.gl, at = dust.at;
+        if (!gl) return;
+
+        // every speck: its place (four numbers), then its size, brightness and twinkle, then its colour
+        const out = [];
+        const add = function (place, strength, hue) {
+            const bright = Math.random() < 0.035;
+            out.push(place[0], place[1], place[2], place[3],
+                bright ? 1.5 + Math.random() * 0.9 : 0.6 + Math.pow(Math.random(), 3) * 1.2,
+                Math.min(0.95, (bright ? 0.6 + Math.random() * 0.3 : 0.12 + Math.pow(Math.random(), 2) * 0.5) * strength),
+                Math.random() * 6.283, 0.6 + Math.random() * 1.6,
+                hue === undefined ? [0, 0, 1, 2][(Math.random() * 4) | 0] : hue);
+        };
+        const n = Math.max(0.45, Math.min(1.4, Math.sqrt(G.a * G.b) / 250)), span = SP.OUT - SP.IN;
+        // the arms: crisp along their inner edge, softer behind
+        for (let i = 0; i < 6600 * n; i++) {
+            add([0, Math.random() * span, i % 2, gauss() * 0.055 + (Math.random() < 0.35 ? Math.random() * 0.2 : 0)], 1.15);
+        }
+        // pink knots along them, where new stars form
+        for (let i = 0; i < 30; i++) {
+            const r = Math.random() * span, off = gauss() * 0.04;
+            for (let j = 0; j < 20 * n; j++) {
+                add([0, (r + gauss() * 0.012 + span) % span, i % 2, off + gauss() * 0.022], 1.3, j % 3 ? 3 : 1);
+            }
+        }
+        // a thin scatter between the arms, and the warm centre
+        for (let i = 0; i < 1000 * n; i++) add([1, 0.1 + Math.sqrt(Math.random()) * 1.15, Math.random() * 6.283, 0], 0.55);
+        for (let i = 0; i < 800 * n; i++) add([1, Math.abs(gauss()) * 0.065, Math.random() * 6.283, 0], 1.15, 2);
+        dust.count = out.length / 9;
+
+        const holes = [];
+        g.boxes.forEach(function (b, i) { holes.push(dust.centres[i][0], dust.centres[i][1], b[2] / 2 + 5, b[3] / 2 - 2); });
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.STATIC_DRAW);
+        gl.viewport(0, 0, dust.canvas.width, dust.canvas.height);
+        gl.uniform2f(at.size, W, H);
+        gl.uniform1f(at.dpr, dpr);
+        gl.uniform4f(at.gal, G.a, G.s, G.b, G.cx);
+        gl.uniform4f(at.spiral, SP.K, SP.R0, SP.TH0, G.cy);
+        gl.uniform2f(at.ends, SP.IN, SP.OUT);
+        gl.uniform4fv(at.holes, new Float32Array(holes));
+        gl.uniform2fv(at.sky, new Float32Array([].concat.apply([], rows)));
+    }
+
+    // A very faint haze along the arms and at the centre, fading out with the dust. Drawn once per layout.
+    function drawHaze(G, rows, step, W, H, dpr) {
+        const hc = dust.haze.getContext('2d'), mask = document.createElement('canvas'), mc = mask.getContext('2d');
+        mask.width = dust.haze.width;
+        mask.height = dust.haze.height;
+        hc.setTransform(dpr, 0, 0, dpr, 0, 0);
+        mc.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const puff = function (x, y, r, colour, alpha) {
+            hc.save();
+            hc.transform(G.a, 0, G.s, G.b, G.cx, G.cy);
+            const gr = hc.createRadialGradient(x, y, 0, x, y, r);
+            gr.addColorStop(0, 'rgba(' + colour + ',' + alpha + ')');
+            gr.addColorStop(1, 'rgba(' + colour + ',0)');
+            hc.fillStyle = gr;
+            hc.fillRect(x - r, y - r, 2 * r, 2 * r);
+            hc.restore();
+        };
+        for (let arm = 0; arm < 2; arm++) {
+            for (let r = 0.14; r < SP.OUT; r += 0.02) {
+                const p = spiralPoint(r, arm);
+                puff(p[0], p[1], 0.07 + r * 0.1, '255,196,214', 0.011);
+            }
+        }
+        puff(0, 0, 0.3, '255,222,204', 0.1);
+        puff(0, 0, 0.12, '255,232,216', 0.12);
+
+        const fade = function (x0, y0, x1, y1, share) {
+            const gr = mc.createLinearGradient(x0, y0, x1, y1);
+            [[0, 0], [share, 1], [1 - share, 1], [1, 0]].forEach(function (s) { gr.addColorStop(s[0], 'rgba(0,0,0,' + s[1] + ')'); });
+            return gr;
+        };
+        rows.forEach(function (m, i) {
+            const w = m[1] - m[0];
+            if (w <= 2) return;
+            mc.fillStyle = fade(m[0], 0, m[1], 0, Math.min(0.45, 50 / w));
+            mc.fillRect(m[0], (i - 0.5) * step, w, step + 0.5);
+        });
+        mc.globalCompositeOperation = 'destination-in';
+        mc.fillStyle = fade(0, 0, 0, H, Math.min(0.3, 24 / H));
+        mc.fillRect(0, 0, W, H);
+        hc.setTransform(1, 0, 0, 1, 0, 0);
+        hc.globalCompositeOperation = 'destination-in';
+        hc.drawImage(mask, 0, 0);
+    }
+
+    function drawDust() {
+        const gl = dust.gl, h = dust.hover === null ? null : dust.centres[dust.hover];
+        dust.drawn = true;
+        if (!gl || !dust.count) return;
+        gl.uniform1f(dust.at.t, dust.t);
+        gl.uniform3f(dust.at.hover, h ? h[0] : 0, h ? h[1] : 0, h ? 1 : 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.POINTS, 0, dust.count);
+    }
+
+    // about 30 pictures a second; none while paused, while a section is open, or if the visitor prefers less motion
+    function dustFrame(now) {
+        requestAnimationFrame(dustFrame);
+        const still = reduceMotion.matches ||
+            document.body.classList.contains('motion-paused') ||
+            document.body.classList.contains('is-article-visible');
+        if (still) {
+            dust.last = null;
+            if (!dust.drawn) drawDust();
+            return;
+        }
+        if (now - dust.lastDraw < 30 && dust.drawn) return;
+        if (dust.last !== null) dust.t += Math.min(0.1, (now - dust.last) / 1000);
+        dust.last = now;
+        dust.lastDraw = now;
+        drawDust();
+    }
+
+    // ---------- Putting it together ----------
+
+    function layout() {
+        document.body.classList.add('fits-screen');
+        document.body.classList.toggle('has-scene-layout', wide.matches);
+        resetName();
+        fitCopyright();
+        fitHeight();            // the name's height on the page depends on the menu's, so settle that first
+        if (wide.matches) {
+            fitName();
+            fitHeight();
+        }
+        placeMenu();
+        placeFooter();
+    }
+
+    let queued = false, laidOut = false;
     function schedule() {
         if (queued) return;
         queued = true;
-        requestAnimationFrame(function () { queued = false; layout(); });
+        requestAnimationFrame(function () {
+            queued = false;
+            if (document.body.classList.contains('is-article-visible')) return;     // runs again when the section closes
+            // while the header grows back to full size after a section closes, measurements would be off:
+            // keep the layout there is and come back in a moment
+            const tf = getComputedStyle(header).transform;
+            const moving = tf !== 'none' && tf !== 'matrix(1, 0, 0, 1, 0, 0)';
+            if (moving) setTimeout(schedule, 100);
+            if (moving && laidOut) return;
+            layout();
+            laidOut = true;
+        });
     }
 
     window.addEventListener('resize', schedule);
-    if (wide.addEventListener) wide.addEventListener('change', schedule);
-    // run once fonts are in, and again after the page's opening reveal has settled
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(schedule);
+    // run once the typefaces are in, and again after the page's opening reveal has settled
+    if (document.fonts && document.fonts.load) {
+        document.fonts.ready.then(schedule);
+        [h1, tag, names[0]].forEach(function (el) {
+            const cs = getComputedStyle(el);
+            document.fonts.load(cs.fontStyle + ' ' + cs.fontWeight + ' 48px ' + cs.fontFamily).then(schedule, schedule);
+        });
+    }
     window.addEventListener('load', function () { schedule(); setTimeout(schedule, 1400); setTimeout(schedule, 2600); });
     // the name block slides into place as the page opens; fit it again once that movement ends
-    const inner = content.querySelector('.inner');
-    if (inner) inner.addEventListener('transitionend', schedule);
+    content.querySelector('.inner').addEventListener('transitionend', schedule);
+    // the header also grows back to full size when a section closes: measure again once it has
+    header.addEventListener('transitionend', function (ev) { if (ev.target === header) schedule(); });
     // when the opening reveal ends or a section closes, the header settles again: re-check then
     let state = '';
     new MutationObserver(function () {
         const b = document.body.classList;
         const now = b.contains('is-preload') + '|' + b.contains('is-article-visible');
-        if (now !== state) { state = now; schedule(); }
+        if (now !== state) { state = now; schedule(); setTimeout(schedule, 700); }
     }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    schedule();
 
 })();
 </script>
