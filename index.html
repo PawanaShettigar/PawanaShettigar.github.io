@@ -4,32 +4,38 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html lang="en">
 	<head>
 		<title>Pawana Shettigar</title>
 		<meta charset="utf-8"/>
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css?v=galaxy" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#1c1a1f" />
+		<link rel="stylesheet" href="assets/css/main.css?v=sections" />
+		<link rel="stylesheet" href="assets/css/sections.css?v=1" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Jost:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Jost:ital,wght@0,400;0,500;1,400&display=swap">
 
 </head>
 	<body class="is-preload">
-		<div class="home-stars" aria-hidden="true">
-    		<span style="--x:7%;--y:14%;--s:2px;--d:2.6s;--delay:-1s"></span>
-  			<span style="--x:20%;--y:76%;--s:3px;--d:3.4s;--delay:-2s"></span>
-  			<span style="--x:32%;--y:9%;--s:2px;--d:2.2s;--delay:-.6s"></span>
- 		 	<span style="--x:48%;--y:88%;--s:2px;--d:3.1s;--delay:-1.4s"></span>
-  			<span style="--x:61%;--y:16%;--s:3px;--d:2.8s;--delay:-.3s"></span>
-  			<span style="--x:77%;--y:72%;--s:2px;--d:3.6s;--delay:-2.3s"></span>
-  			<span style="--x:91%;--y:24%;--s:3px;--d:2.5s;--delay:-1.7s"></span>
-  			<span style="--x:12%;--y:48%;--s:2px;--d:3.2s;--delay:-.8s"></span>
- 		 	<span style="--x:84%;--y:49%;--s:2px;--d:2.9s;--delay:-1.1s"></span>
-		</div>
- 
+		<!-- Shown while a section is open -->
+		<nav class="topbar" aria-label="Sections" hidden>
+			<a class="topbar-name" href="#">Pawana Shettigar</a>
+			<ul>
+				<li><a href="#intro">Intro</a></li>
+				<li><a href="#CV">CV</a></li>
+				<li><a href="#research-work-and-projects">Research</a></li>
+				<li><a href="#poem">Poems</a></li>
+				<li><a href="#cosmic-vault">Vault</a></li>
+				<li><a href="#contact">Contact</a></li>
+			</ul>
+			<a class="lights" href="#cosmic-vault" hidden></a>
+			<a class="topbar-home" href="#" aria-label="Back to the galaxy"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
+		</nav>
+		<!-- Tells people that there is more below, until they scroll -->
+		<p class="scroll-hint" hidden><button type="button"></button></p>
 
 		<!-- Wrapper -->
 			<div id="wrapper">
@@ -57,705 +63,562 @@
 						</nav>
 					</header>
 
-				<!-- Main -->
-					<div id="main">
+<!-- Main: one article per section. The script in assets/js/sections.js opens them by their address (#intro, #poem-2, #ashesha ...) -->
+<main id="main" hidden>
 
-						<!-- Intro -->
-							<article id="intro" class="panel-main">
-								<h2 class="section-title">Introduction</h2>
-								<span class="image main"><img src="images/pic01.jpg" alt="" /></span>
-								<p></p>
-								<p>Will write soon</p>
-							</article>
-
-						<!-- CV -->
-							<article id="CV" class="panel-main">
-								<h2 class="section-title">CV</h2>
-								<span class="image main"><img src="images/pic02.jpg" alt="" /></span>
-								<p>Page still under construction</p>
-								<p>Contact <a href="#contact">Pawana</a> directly for CV</p>
-								<a href="cv.pdf" class="pink-btn">Download CV</a>
-							</article>
-
-						<!-- Research work and projects -->
-						<article id="research-work-and-projects" class="panel-main">
-    <h2 class="section-title">Research Work and Projects</h2>
-    
-    <div class="mission-intro">
-        <p>
-            Welcome to my laboratory of ideas. Here, I bridge the gap between 
-            <span class="highlight-text">theoretical astronomy</span> and 
-            <span class="highlight-text">space exploration</span>.
-        </p>
-    </div>
-
-    <!-- Mission Grid -->
-    <div class="mission-grid">
-
-		<!-- Project 1: Space Psychology -->
-        <div class="mission-card">
-            <div class="mission-status pulse-purple">Status: Writing in progress</div>
-            <div class="mission-image">
-                <img src="images/pic03.jpg" alt="Space Habitat" />
-                <div class="mission-overlay">
-                    <a href="#" class="view-btn">Explore - </a>
-                </div>
-            </div>
-            <div class="mission-content">
-                <h3>Colour, Mind & Space</h3>
-                <p class="mission-desc">
-                    A systematic review of colour psychology on psychological well-being of astronauts and analog mission participants in space habitats
-                </p>
-                <div class="mission-payload">
-                    <span class="tech-tag">Human Factors</span>
-                    <span class="tech-tag">Space Psychology</span>
-                    <span class="tech-tag">Astronaut well-being</span>
-                </div>
-            </div>
-		</div>
-		
-        <!-- Project 2: Lagrange points) -->
-        <div class="mission-card">
-            <div class="mission-status pulse-green">Status: Submitted for Publication</div>
-            <div class="mission-image">
-                <!-- Use a techy/blueprint image for this -->
-                <img src="images/pic01.jpg" alt="LAMES Project" />
-                <div class="mission-overlay">
-                    <a href="#" class="view-btn">View Paper</a>
-                </div>
-            </div>
-            <div class="mission-content">
-                <h3>Strategic Deployment at Lagrange Points: Optimising Station-Keeping Dynamics for Deep-Space Observatories</h3>
-                <p class="mission-desc">
-                    <strong>Group Project done under SHE ORBITS:</strong> Team Aurora 
-                </p>
-                <div class="mission-payload">
-                    <span class="tech-tag">Lagrange points</span>
-                    <span class="tech-tag"></span>
-                    <span class="tech-tag"></span>
-                </div>
-            </div>
-        </div>
-		
-        <!-- Project 3: Seyfert Galaxies -->
-        <div class="mission-card">
-            <div class="mission-status pulse-green">Status: Published</div>
-            <div class="mission-image">
-                <img src="images/pic02.jpg" alt="Seyfert Galaxy Research" />
-                <div class="mission-overlay">
-                    <a href="https://doi.org/10.5281/zenodo.22261143" class="view-btn" target="_blank" rel="noopener">Read Review</a>
-                </div>
-            </div>
-            <div class="mission-content">
-                <h3>Understanding The Cosmochemistry Behind The Elemental Abundance Of Seyfert Galaxies: A Review</h3>
-                <p class="mission-desc">
-                    <strong>Published in The Journal of Rising Scientists (Research Girl), Volume 1, Issue 1, 2026.</strong> This paper reviews the cosmochemical investigation of Seyfert galaxies and how this knowledge can lead to a greater understanding of the evolution of galaxies. 
-                </p>
-                <div class="mission-payload">
-                    <span class="tech-tag">Spectroscopy</span>
-                    <span class="tech-tag">NASA IPAC</span>
-                    <span class="tech-tag">Astrophysics</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Project 4: LAMES (Personal) -->
-        <div class="mission-card">
-            <div class="mission-status pulse-purple">Status: Brainstorming Ideas</div>
-            <div class="mission-image">
-                <!-- Use a techy/blueprint image for this -->
-                <img src="images/pic01.jpg" alt="LAMES Project" />
-                <div class="mission-overlay">
-                    <a href="#" class="view-btn">View Project Proposal</a>
-                </div>
-            </div>
-            <div class="mission-content">
-                <h3>LAMES: Lunar and Mars Escort System</h3>
-                <p class="mission-desc">
-                    <strong>Personal Project:</strong> The Lunar And Mars Escort System (LAMES) is a research initiative aimed to develop an “escort” support system for astronauts on the Moon and Mars. 
-                </p>
-                <div class="mission-payload">
-                    <span class="tech-tag"></span>
-                    <span class="tech-tag"></span>
-                    <span class="tech-tag">System Design</span>
-                </div>
-            </div>
-        </div>
-		
-		<!-- Project 5: PPP -->
-        <div class="mission-card">
-            <div class="mission-status pulse-green">Status: Prototyping</div>
-            <div class="mission-image">
-                <!-- Use a techy/blueprint image for this -->
-                <img src="images/pic01.jpg" alt="LAMES Project" />
-                <div class="mission-overlay">
-                    <a href="https://pro-va.vercel.app/" class="view-btn" target="_blank" rel="noopener">View Web Prototype </a>
-                </div>
-            </div>
-			
-            <div class="mission-content">
-                <h3>Project Prova: Pause, Prove and Protect</h3>
-                <p class="mission-desc">
-                    <strong>Group Project:</strong> Prova helps Gen Z pause, verify, and think, breaking the scroll-and-share cycle of blind consumption.
-                </p>
-                <div class="mission-payload">
-                    <span class="tech-tag">Proposal writing</span>
-                    <span class="tech-tag">-</span>
-                    <span class="tech-tag">-</span>
-                </div>
-            </div>
-		</div>
-
-
-        <!-- Project: NASA Space Apps Challenge 2026 -->
-        <div class="mission-card">
-            <div class="mission-status pulse-green">Status: Submitted, results pending</div>
-            <div class="mission-image">
-                <img src="images/pic01.jpg" alt="" />
-                <div class="mission-overlay">
-                    <a href="https://team-selenites.github.io/ashesha/" class="view-btn" target="_blank" rel="noopener">Visit Ashesha</a>
-                </div>
-            </div>
-            <div class="mission-content">
-                <h3>Ashesha: Follow a Comet Through SPHEREx</h3>
-                <p class="mission-desc">
-                    <strong>NASA Space Apps Challenge 2026, Team Selenites (team lead):</strong> an accessible web viewer that plays NASA's SPHEREx survey back like a flipbook, built so blind, low-vision and colour-blind visitors can follow the interstellar comet 3I/ATLAS too. I designed the interface and built the sky viewer.
-                </p>
-                <div class="mission-payload">
-                    <span class="tech-tag">SPHEREx</span>
-                    <span class="tech-tag">Accessibility</span>
-                    <span class="tech-tag">Web Development</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Project: Lunar craters -->
-        <div class="mission-card">
-            <div class="mission-status pulse-purple">Status: Writing in progress</div>
-            <div class="mission-image">
-                <img src="images/pic03.jpg" alt="" />
-                <div class="mission-overlay">
-                    <span class="view-btn">Details after publication</span>
-                </div>
-            </div>
-            <div class="mission-content">
-                <h3>Reading the Craters of the Lunar South Pole</h3>
-                <p class="mission-desc">
-                    <strong>Research project:</strong> a data-driven look at the cratered surface near the Moon's south pole, built in Python.
-                </p>
-                <div class="mission-payload">
-                    <span class="tech-tag">Planetary Science</span>
-                    <span class="tech-tag">Python</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Project: Space law (team paper) -->
-        <div class="mission-card">
-            <div class="mission-status pulse-purple">Status: Writing in progress</div>
-            <div class="mission-image">
-                <img src="images/pic02.jpg" alt="" />
-                <div class="mission-overlay">
-                    <span class="view-btn">Details after publication</span>
-                </div>
-            </div>
-            <div class="mission-content">
-                <h3>Governing Close-Approach Satellite Activity: A Comparative Policy Study</h3>
-                <p class="mission-desc">
-                    <strong>Interdisciplinary team paper:</strong> how space law and policy keep pace with new kinds of on-orbit activity.
-                </p>
-                <div class="mission-payload">
-                    <span class="tech-tag">Space Law</span>
-                    <span class="tech-tag">Space Policy</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Tech Arsenal Section -->
-    <h3 class="major" style="margin-top: 3rem;">Technical Arsenal</h3>
-    <div class="tech-arsenal">
-        
-        <div class="arsenal-item"><i class="fas fa-pen-fancy"></i> Scientific Writing</div>
-		<div class="arsenal-item"><i class="fab fa-python"></i> 2 </div>
-        <div class="arsenal-item"><i class="fas fa-database"></i> 3 </div>
-        <div class="arsenal-item"><i class="fas fa-satellite"></i> 4</div>
-        <div class="arsenal-item"><i class="fas fa-atom"></i> 5 </div>
-        <div class="arsenal-item"><i class="fas fa-code"></i> 6 </div>
-    </div>
-
-</article>
-	
-						
-						<!-- Poems -->
-<article id="poem" class="panel-main">
- <!-- Screen 1: Welcome -->
-    <div id="poem-welcome" class="poem-welcome active">
-        <h2 class="section-title">Poetry Collection</h2>
-        <span class="image main"><img src="images/pic03.jpg" alt="Space Art" /></span>
-        <p>This is where I pour my feelings and "let-go" of any bitterness by interconnecting my emotions "metaphorically" with space &lt;3</p>
-        <div style="text-align: center; width: 100%; margin-top: 2rem;">
-            <!-- CHANGED: Added data-target="poem-list" -->
-            <button class="button-nav" data-target="poem-list">Enter Archive</button>
-        </div>
-    </div>
-
-    <!-- Screen 2: List of Poems -->
-    <div id="poem-list" class="poem-list hidden">
-    <h2 class="section-title">The Gravity of Cosmic Emotions</h2>
-    <p class="intro" style="text-align: center; margin-bottom: 2rem;">Select a frequency to tune into...</p>
-
-    <div class="star-map-grid">
-        
-        <div class="star-card" data-target="poem-1">
-            <div class="card-icon"><i class="fas fa-lock anim-lock"></i></div>
-            <h3>Thought I finally seized the edge</h3>
-        </div>
-       
-        <div class="star-card" data-target="poem-2">
-			<div class="card-icon"><i class="fas fa-bahai anim-galaxy"></i></div>
-			<h3>The Whispers of the Galaxies</h3>
-		</div>
-
-        <div class="star-card" data-target="poem-3">
-			<div class="card-icon"><i class="fas fa-meteor anim-meteor"></i></div>
-			<h3>Could've been the Jupiter to my Earth</h3>
-		</div>
-
-        <div class="star-card" data-target="poem-4">
-            <div class="card-icon"><i class="fas fa-shuttle-space anim-escape"></i></div>
-            <h3>Critical to Escape</h3>
-        </div>
-
-		 <div class="star-card" data-target="poem-5">
-            <div class="card-icon">
-                <div class="binary-star-icon">
-                    <i class="fas fa-star anim-binary-star-1"></i>
-                    <i class="fas fa-star anim-binary-star-2"></i>
-                </div>
-            </div>
-            <h3>The Star That Got A Way</h3>
-        </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 3rem;">
-        <button id="pluto-btn" class="pluto-twinkle">💌</button>
-        <p style="font-size: 0.75rem; opacity: 0.7; margin-top: 0.5rem;">
-            Something's twinkling... [PS: Click for Extras]
-        </p>
-    </div>
-</div>
-	
-    <!-- Screen 3: Individual Poems -->
-    
-  <!-- Poem 1: Thought I finally seized the edge -->
-<div id="poem-1" class="poem hidden">
-    <h2 class="section-title">Thought I finally seized the edge</h2>
-    
-    <div class="simple-poem-content">
-        <div class="verse-stanza">
-            <p>In a cage, with key in the pocket wearing an attire with no pockets</p>
-            <p>They own the keys, they own the cage, they sit on their thrones with their rusty lockets</p>
-        </div>
-        
-        <div class="verse-stanza">
-             <p>Ohh! Privilege of their sanctimonious greed</p>
-			 <p>I can sense their witty smile; As I shed the tears of ordeal</p>
-             <p>Clawing through their bluest flames for the key</p>
-             <p>With my hopes dying in their cold decree</p>
-        </div>
-        
-        <div class="verse-stanza">
-            <p>Gazed at me with their sympathetic eyes</p>
-            <p>And gave the key as a frozen prize</p>
-        </div>
-        
-        <div class="verse-stanza">
-            <p>My heart whispered "<em>That's a trick</em>"</p>
-            <p>Crept towards the lock with the freedom in my hands</p>
-            <p>only to realize the lock was my <em>biometric</em></p>
-        </div>
-    </div>
-    
-    <div class="poem-nav-row">
-        <button class="back-to-archive button-nav" data-target="poem-list">← Back to Archive</button>
-        <button class="next-poem button-nav" data-target="poem-2">Next Poem →</button>
-    </div>
-</div>
-
-  <!-- Poem 2: The Whispers of the Galaxies -->
-<div id="poem-2" class="poem hidden">
-    <h2 class="section-title">The Whispers of the Galaxies</h2>
-    
-    <div class="simple-poem-content">
-        <div class="verse-stanza">
-            <p>You hear my silent roar,</p>
-            <p>As the cosmic sinkhole within me gnaws at my core.</p>
-        </div>
-        
-        <div class="verse-stanza">
-            <p>I'm the galaxy;</p>
-            <p>You ruminate to feed your space fantasy.</p>
-        </div>
-        
-        <div class="verse-stanza">
-            <p>You frame me as elliptical;</p>
-            <p>While the veins in my arms scream in a spiral.</p>
-            <p>Your telescope tries;</p>
-            <p>But your angle lies.</p>
-        </div>
-        
-        <div class="verse-stanza">
-            <p>Fueled by passion, you bound to commit,</p>
-            <p>You pace with your pen and I pace in my orbit.</p>
-            <p>As I move away from my fellas, you take note</p>
-            <p>And verdict it as your final quote.</p>
-        </div>
-        
-        <div class="verse-stanza">
-            <p>Your ink screams in blue to its final extent;</p>
-            <p>Too far from me to ever know my present.</p>
-            <p>In aftermath; it turns out to be one of your illusions,</p>
-            <p>A forever relic to my past allusions.</p>
-        </div>
-    </div>
-    
-    <div class="poem-nav-row">
-        <button class="prev-poem button-nav" data-target="poem-1">← Previous</button>
-        <button class="next-poem button-nav" data-target="poem-3">Next Poem →</button>
-    </div>
-</div>
-
-<!-- Poem 3: Were you my Jupiter? -->
-<div id="poem-3" class="poem hidden">
-    <h2 class="section-title">Could've been the Jupiter to my Earth</h2>
-    
-    <div class="simple-poem-content">
-        <div class="verse-stanza">
-            <p>With the bill of my deferred dreams due</p>
-            <p>Knocked on a door carved to refuse</p>
-        </div>
-        
-        <div class="verse-stanza">
-            <p>Though with bricks laid to drown my screams</p>
-            <p>You lit up a path from your window — burning bright</p>
-            <p>When on the floor I cried, waiting for a guiding light</p>
-        </div>
-		
-        <div class="verse-stanza">
-            <p>Did you protect me from the hail storm of meteors?</p>
-            <p>Did you do it for me?</p>
-            <p>Or was it for the rest three?</p>
-            <p>Or was it for the ones that orbit around you?</p>
-		</div>
-
-		<div class="verse-stanza">
-            <p>Can you see me while you are surrounded by the <em>nighty fives</em>?</p>
-            <p>Hello?</p>
-            <p>Where'd I go (4 u)?</p>
-        </div>
-		
-        <div class="verse-stanza">
-           <p>Passing right by you the meteor hit me hard</p>
-            <p>Leaving me eternally scarred</p> 
-			<p>Scar turned into scars</p>
-            <p>But we were so afar</p>
-		</div>
-		
-		<div class="verse-stanza">
-			<p>I won't confess that I waited for your shield</p>
-            <p>but would the debris of wax tears of my candle lie?</p>
-        </div>
-		
-		<div class="verse-stanza">
-            <p>Wondering if it really was the light from your lantern being refracted</p>
-            <p>or a reflection from the broken pieces of mirror in your room.</p>
-            <p>Maybe it was a mirage of illusions as my hope was being crushed</p>
-            <p>and swallowed by the blackholes in my mind.</p>
-        </div>
-        
-        <div class="verse-stanza">
-			<p>Yet at the last flicker of my candle I implored</p>
-            <p>Would you care if you saw my bruises?</p>
-            <p>Or would it just blend with the other ninety fives?</p>
-			<p></p>
-            <p>Though I wish you would, but I think it would</p>
-        </div>
-    </div>
-    
-    <div class="poem-nav-row">
-        <button class="prev-poem button-nav" data-target="poem-2">← Previous</button>
-        <button class="next-poem button-nav" data-target="poem-4">Next Poem →</button>
-    </div>
-</div>
-
-<!-- Poem 4: Critical to Escape -->
-<div id="poem-4" class="poem hidden">
-    <h2 class="section-title">Critical to Escape</h2>
-    
-    <div class="simple-poem-content">
-        <div class="verse-stanza">
-            <p>Was tied by your gravitational pull to be the Peter Pan of the cohort</p>
-            <p>Oh did I catapult by more than 5 km/s?</p>
-            <p>Was I at fault for leaving your orbit and the rest stranded?</p>
-        </div>
-        
-        <div class="verse-stanza">
-            <p>Yearned to see the apricity while being covered in your dust storms</p>
-            <p>If we were on Mars, then why so blue?</p>
-            <p>So selfish of me to plummet your views on how I should stay</p>
-            <p>cause of what you inculcated in me and the rest</p>
-        </div>
-        
-        <div class="verse-stanza">
-            <p>But I don't know what I gained or how I grew;</p>
-            <p>The only thing that grew was my fraught to leave</p>
-            <p>and the only thing that syncopated was our existence.</p>
-        </div>
-        
-        <div class="verse-stanza">
-            <p>The rabbit from those old tales</p>
-            <p>except I refuse to rest my potential and let the tortoise win.</p>
-            <p>Propelled myself far enough to never look back</p>
-            <p>On the crater that was supposed to make me greater</p>
-        </div>
-        
-        <div class="verse-stanza">
-            <p>A sense of relief hit the ice in my veins</p>
-            <p>as I finally became the bolter;</p>
-            <p>Now away from your gravity all clean and bolder</p>
-        </div>
-    </div>
-    
-    <div class="poem-nav-row">
-        <button class="prev-poem button-nav" data-target="poem-3">← Previous</button>
-        <button class="next-poem button-nav" data-target="poem-5">Next Poem →</button>
-    </div>
-</div>
-
-<div id="poem-5" class="poem hidden">
-    <h2 class="section-title">The Star That Got A Way</h2>
-    
-    <div class="simple-poem-content">	
-        <div class="letter-header">
-  <p><strong>From:</strong> therunawaystar@binarystars.com</p>
-  <p><strong>To:</strong> thecompanionstar@binarystars.com</p>
-</div>
-
-<div class="verse-stanza">
-  <p>My dear friend,</p>
-</div>
-
-<div class="verse-stanza">
-  <p>You were fretting over your sweat</p>
-  <p>When I was the one in flames</p>
-</div>
-
-<div class="verse-stanza">
-  <p>The weight of my buried emotions was crunching my soul</p>
-  <p>And I know it's better to express than to suppress</p>
-  <p>But did you take heed when I told you I was maimed too?</p>
-</div>
-
-<div class="verse-stanza">
-  <p>Is there a way to palliate the gash of my sorrow being forsaken</p>
-  <p>Or expunging thee is the only road to be taken?</p>
-</div>
-
-<div class="verse-stanza">
-  <p>I have a way, I will drift away</p>
-  <p>Away like that one star from the binary star system</p>
-</div>
-
-<div class="verse-stanza">
-  <p>I know you'll crave my presence snarling in my absence</p>
-  <p>Memories will flare through your nerves</p>
-  <p>Of the times when I was the one in your orbit when there was none</p>
-</div>
-
-<div class="verse-stanza">
-  <p>Now you have one, two, too many of 'em</p>
-  <p>I will be close enough to witness</p>
-  <p>But not close enough to experience</p>
-</div>
-
-<div class="verse-stanza">
-  <p>Lost more than half of the weight</p>
-  <p>The gravitational binding between us has weakened</p>
-  <p>Weakened enough to let me eject</p>
-  <p>The external perturbations have stirred something in me</p>
-  <p>Stirred enough that I finally chose to flee</p>
-</div>
-
-<div class="verse-stanza">
-  <p>The natal kick has me petrified as I catapult all alone</p>
-  <p>Nevertheless, I'm finally gone</p>
-  <p>Yet a part of me still lingers;</p>
-  <p>Quietly anxious by the flames you can get on</p>
-</div>
-
-<div class="verse-stanza">
-  <p>Loved you to the moon and back — it's facts</p>
-  <p>But not when the mutuality lacks</p>
-</div>
-
-<div class="verse-stanza">
-  <p>I had a way, I drifted away</p>
-</div>
-
-<div class="verse-stanza">
-  <p>Cosmically yours,</p>
-  <p>The runaway star</p>
-</div>
- </div>
-    
-    <div class="poem-nav-row">
-        <button class="prev-poem button-nav" data-target="poem-4">← Previous</button>
-        <button class="next-poem button-nav" data-target="poem-list">Back to Archive →</button>
-    </div>
-</div>		
+<!-- Intro -->
+<article id="intro" class="section intro" data-title="Intro">
+	<div class="intro-text">
+		<h2 tabindex="-1">The far, and the humanly close</h2>
+		<p class="lead">I’m Pawana, a physics student. I read galaxies for research, and write poems about them for everything else.</p>
+		<p>Some days it is Seyfert galaxies: can a label drawn from a spectrum really be only about the angle we see it from? Other days it is the astronauts, and how we care for the ones we send beyond earth.</p>
+		<p>There are already footprints on the Moon, so I don’t see the sky as a limit. I would like us to keep walking, or as I say it, to take stardust to the stars.</p>
+		<ul class="paths">
+			<li><a href="#research-work-and-projects"><i class="lens lens-research"></i>My research</a></li>
+			<li><a href="#poem"><i class="lens lens-poems"></i>My poems</a></li>
+			<li><a href="#contact"><i class="lens lens-hello"></i>Say hello</a></li>
+		</ul>
+	</div>
 </article>
 
-<!-- NEW: Add this OUTSIDE all articles, before the closing </div> of #main -->
-<!-- Pluto Confirmation Modal -->
-<div id="pluto-modal" class="pluto-modal hidden">
-    <div class="modal-content">
-        <div class="thought-bubble">
-            <p class="modal-text">Do you want to explore the Pluto(s) of my solar system?</p>
-            <div class="modal-buttons">
-                <button id="pluto-yes" class="button-nav">Yes, take me there</button>
-                <button id="pluto-no" class="button-nav">Maybe later</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- NEW: Dwarf Stars Page (Full Screen Overlay) -->
-<div id="dwarf-stars" class="dwarf-stars-page hidden">
-    <button class="close-dwarf-stars">✕</button>
-    
-    <div class="dwarf-header">
-        <h2 class="section-title">Dwarf Stars</h2>
-        <p class="dwarf-subtitle">
-            Like Pluto, reclassified but never diminished similarly these fragments drift at the edge of my solar system. <br>
-            Click each glowing star to uncover the words that never made it into poems.
-        </p>
-    </div>
-    
-    <div class="starfield">
-        
-        <!-- Example Stars - Add Your Own Using This Template -->
-        <div class="star-wrapper" style="top: 20%; left: 15%;">
-            <div class="graphic-star size-s color-blue"></div>
-            <div class="star-tooltip">Quote 1</div>
-        </div>
-        
-        <div class="star-wrapper" style="top: 35%; left: 65%;">
-            <div class="graphic-star size-m color-yellow"></div>
-            <div class="star-tooltip">Quote 2</div>
-        </div>
-        
-        <div class="star-wrapper" style="top: 55%; left: 30%;">
-            <div class="graphic-star size-l color-red"></div>
-            <div class="star-tooltip">Quote 3</div>
-        </div>
-
-        <div class="star-wrapper" style="top: 25%; left: 80%;">
-            <div class="graphic-star size-s color-white pulsar"></div>
-            <div class="star-tooltip">Quote 4</div>
-        </div>
-
-        <div class="star-wrapper" style="top: 70%; left: 55%;">
-            <div class="graphic-star size-m color-blue"></div>
-            <div class="star-tooltip">Quote 5</div>
-        </div>
-
-        <div class="star-wrapper" style="top: 45%; left: 20%;">
-            <div class="graphic-star size-s color-yellow"></div>
-            <div class="star-tooltip">Quote 6</div>
-        </div>
-
-        <div class="star-wrapper" style="top: 80%; left: 75%;">
-            <div class="graphic-star size-m color-red"></div>
-            <div class="star-tooltip">Quote 7</div>
-        </div>
-
-        <div class="star-wrapper" style="top: 15%; left: 45%;">
-            <div class="graphic-star size-l color-white"></div>
-            <div class="star-tooltip">Quote 8</div>
-        </div>
-
-        <!-- Add more stars by copying the .star-wrapper block above -->
-        
-    </div>
-
-    <!-- Shooting Stars -->
-    <div class="shooting-star-container">
-        <div class="shooting-star"></div>
-        <div class="shooting-star"></div>
-        <div class="shooting-star"></div>
-    </div>
-</div>
-
-						<!-- Cosmic vault -->
-						    <article id="cosmic-vault" class="panel-main">
-    <h2 class="section-title">Cosmic Vault</h2>
-    
-    <div style="text-align: center; padding: 2rem 0;">
-        <div class="lock-container" style="font-size: 4rem; color: #ff3b9d; margin-bottom: 1rem;">
-            <i class="fas fa-user-lock"></i>
-        </div>
-        
-        <h3 style="color: #fff; margin-bottom: 0.5rem;">Access Denied</h3>
-        <p style="opacity: 0.7; max-width: 400px; margin: 0 auto;"> 
-            Clearance is currently pending for future updates.
-        </p>
-        
-        <div style="background: rgba(255,255,255,0.1); height: 4px; width: 200px; margin: 2rem auto; border-radius: 2px; overflow: hidden;">
-            <div style="background: #ff3b9d; height: 100%; width: 65%; box-shadow: 0 0 10px #ff3b9d;"></div>
-        </div>
-        
-        <p style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;">
-            System Status: <span style="color: #ff3b9d;">Constructing</span>
-        </p>
-    </div>
+<!-- CV -->
+<article id="CV" class="section cv" data-title="CV">
+	<header class="section-head">
+		<h2 tabindex="-1">CV</h2>
+		<p>Second-year physics student in Mumbai, working on galaxies, planets and the people we send to space.</p>
+		<p><a class="button" href="#contact" data-note="cv">Ask me for the full CV</a></p>
+	</header>
+	<div class="cv-body">
+		<section class="cv-group">
+			<h3>Education</h3>
+			<ul>
+				<li>
+					<p class="when">2025 to now</p>
+					<div><p class="what">B.Sc. Physics, minor in Mathematics</p><p>B.K. Birla College of Arts, Science and Commerce, Kalyan. CGPA 9.74 out of 10 after three semesters.</p></div>
+				</li>
+			</ul>
+		</section>
+		<section class="cv-group">
+			<h3>Research and leadership</h3>
+			<ul>
+				<li>
+					<p class="when">Nov 2026</p>
+					<div><p class="what">Team lead, NASA Space Apps Challenge</p><p>Led Team Selenites on the SPHEREx challenge, and built the interface and sky viewer of <a href="#ashesha">Ashesha</a>.</p></div>
+				</li>
+				<li>
+					<p class="when">Aug 2026 to now</p>
+					<div><p class="what">Project administrator, space policy team paper</p><p>A comparative study of <a href="#satellite-policy">close-approach satellite activity</a>.</p></div>
+				</li>
+				<li>
+					<p class="when">Jul 2026 to now</p>
+					<div><p class="what">Reading the craters of the lunar south pole</p><p>Undergraduate research project. Manuscript in preparation.</p></div>
+				</li>
+				<li>
+					<p class="when">May to Sep 2026</p>
+					<div><p class="what">Teaching assistant, SHE ORBITS Space Exploration Summer School</p><p>Taught black holes, massive-star evolution, AGN and celestial coordinates, and supervised two student teams on galaxy morphology and exoplanet detection.</p></div>
+				</li>
+				<li>
+					<p class="when">2025 to now</p>
+					<div><p class="what">Research team lead and program director, Project Prova</p><p>Leading a misinformation-verification platform and running its internship program.</p></div>
+				</li>
+			</ul>
+		</section>
+		<section class="cv-group">
+			<h3>Publications</h3>
+			<ul>
+				<li>
+					<p class="when">2026</p>
+					<div><p class="what"><a href="https://doi.org/10.5281/zenodo.22261143" target="_blank" rel="noopener">Understanding the Cosmochemistry behind the Elemental Abundance of Seyfert Galaxies: A Review</a></p><p>The Journal of Rising Scientists (Research Girl), 1(1), A17.</p></div>
+				</li>
+			</ul>
+		</section>
+		<section class="cv-group">
+			<h3>Talks</h3>
+			<ul>
+				<li>
+					<p class="when">Feb 2026</p>
+					<div><p class="what">How Black Holes Decide the Fate of Galaxies</p><p>Oral talk, ICRAP-2026, VSSUT.</p></div>
+				</li>
+				<li>
+					<p class="when">Nov 2025</p>
+					<div><p class="what"><a href="https://www.researchgate.net/publication/397880685_Space_Habitat_Event_2025_Book_of_Abstracts" target="_blank" rel="noopener">Colour Psychology in Space Dynamics</a></p><p>Space Habitat Event 2025, Habitat Marte.</p></div>
+				</li>
+			</ul>
+		</section>
+		<section class="cv-group">
+			<h3>Awards and selected programs</h3>
+			<ul>
+				<li>
+					<p class="when">2026</p>
+					<div><p class="what">ICTS Summer School for Women in Physics, Bengaluru</p><p>One of 60 selected nationwide.</p></div>
+				</li>
+				<li>
+					<p class="when">2026</p>
+					<div><p class="what">SHE ORBITS Spring School in Space Science</p><p>Led Team Aurora to second place.</p></div>
+				</li>
+				<li>
+					<p class="when">2025</p>
+					<div><p class="what">IAAC Silver Honour</p><p>International Astronomy and Astrophysics Competition, top 10% worldwide.</p></div>
+				</li>
+				<li>
+					<p class="when">2025</p>
+					<div><p class="what">National Space Week Quiz, Nehru Science Centre</p><p>Third prize.</p></div>
+				</li>
+				<li>
+					<p class="when">2025</p>
+					<div><p class="what">Virtual analog astronaut</p><p>Habitat Marte Mission 217, Brazil, and MMAARS Level 1, grade A+.</p></div>
+				</li>
+			</ul>
+		</section>
+		<section class="cv-group">
+			<h3>Skills</h3>
+			<ul>
+				<li>
+					<p class="when">Research</p>
+					<div><p class="plain">Systematic literature review, scientific writing, remote sensing (NASA ARSET)</p></div>
+				</li>
+				<li>
+					<p class="when">Computing</p>
+					<div><p class="plain">Python with NumPy, pandas and Matplotlib (basic), C++ (basic), LaTeX</p></div>
+				</li>
+				<li>
+					<p class="when">Languages</p>
+					<div><p class="plain">English, Hindi, Marathi and Tulu, and basic Russian</p></div>
+				</li>
+			</ul>
+		</section>
+	</div>
 </article>
-						   
-									
-						<!-- Contact -->
-							<article id="contact" class="panel-main">
-								<h2 class="section-title">Contact</h2>
-								<form method="post" action="https://formspree.io/f/xpwlkknk">
-									<div class="fields">
-										<div class="field half">
-											<label for="name">Name</label>
-											<input type="text" name="name" id="name" />
-										</div>
-										<div class="field half">
-											<label for="email">Email</label>
-											<input type="text" name="email" id="email" />
-										</div>
-										<div class="field">
-											<label for="message or suggestions">Message or suggestions</label>
-											<textarea name="message or suggestions" id="message or suggestions" rows="4"></textarea>
-										</div>
-									</div>
-									<ul class="actions">
-										<li><input type="submit" value="Send Message" class="primary" /></li>
-										<li><input type="reset" value="Reset" /></li>
-									</ul>
-								</form>
-								<ul class="icons">
-                                    <li><a href="mailto:teampawana@gmail.com?subject=Hello%20Pawana" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-                                    <li><a href="https://www.linkedin.com/in/pawana-shettigar-182087374" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-									<li><a href="https://github.com/PawanaShettigar" rel="me" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-									<li><a href="https://orcid.org/0009-0002-8161-0048" rel="me" class="icon brands fa-orcid"><span class="label">ORCID</span></a></li>
-								</ul>
-							</article>
 
-						
-					</div>
+<!-- Research: one long read. The photograph on the left belongs to the part being read (assets/js/explore.js changes it) -->
+<article id="research-work-and-projects" class="section research" data-title="Research">
+	<div class="stage"></div>
+	<p class="credit stage-credit" aria-hidden="true"></p>
+	<header class="research-head">
+		<h2 tabindex="-1">Research work and projects</h2>
+		<p class="lead">I am interested in active galaxies: what their centres are made of, and how much of what we call them depends on where we look from.</p>
+		<ul class="works">
+			<li><a href="#seyfert-galaxies"><i class="lens" style="--view: url(/images/research/seyfert-galaxies.webp) 50% 50%  / cover"></i><span>Seyfert galaxies<small>Review, published</small></span></a></li>
+			<li><a href="#lagrange-points"><i class="lens" style="--view: url(/images/research/lagrange-points.webp) 8% 50% / cover"></i><span>Lagrange points<small>Paper, submitted</small></span></a></li>
+			<li><a href="#lunar-craters"><i class="lens" style="--view: url(/images/research/lunar-craters.webp) 72% 50% / cover"></i><span>Lunar south pole craters<small>Paper, in preparation</small></span></a></li>
+			<li><a href="#satellite-policy"><i class="lens" style="--view: url(/images/research/satellite-policy.webp) 50% 55% / cover"></i><span>Close-approach satellites<small>Paper, in progress</small></span></a></li>
+			<li><a href="#colour-mind-space"><i class="lens" style="--view: url(/images/research/colour-mind-space.webp) 50% 50%  / cover"></i><span>Colour, Mind &amp; Space<small>Review, in progress</small></span></a></li>
+			<li><a href="#ashesha"><i class="lens" style="--view: url(/images/research/ashesha.webp) 50% 50%  / cover"></i><span>Ashesha<small>NASA Space Apps project</small></span></a></li>
+			<li><a href="#prova"><i class="lens" style="--view: url(/images/research/prova.webp) 30% 70% / cover"></i><span>Project Prova<small>Project, prototype online</small></span></a></li>
+			<li><a href="#lames"><i class="lens" style="--view: url(/images/research/lames.webp) 62% 50% / cover"></i><span>LAMES<small>Project, early ideas</small></span></a></li>
+		</ul>
+		<p class="go"><a class="button" href="#contact" data-note="research">Write to me about research</a> <a class="plain" href="#CV">See my CV</a></p>
+	</header>
+
+	<section class="story" id="seyfert-galaxies" data-name="Seyfert galaxies" data-alt="A spiral galaxy with a bright centre and pink star-forming clouds along its arms" data-at="50% 50%" aria-labelledby="seyfert-galaxies-title">
+		<p class="story-status">Published in 2026</p>
+		<h3 id="seyfert-galaxies-title" tabindex="-1">Understanding the Cosmochemistry behind the Elemental Abundance of Seyfert Galaxies: A Review</h3>
+		<p>What is the centre of an active galaxy made of, and what does that tell us about how galaxies evolve? This review brings together what optical, ultraviolet and infrared spectra have measured so far, with the help of photoionisation models.</p>
+		<p>Oxygen is the best traced element. Nitrogen, neon and sulphur are still poorly known, and there is no agreed way yet to calibrate metallicity so close to an accreting black hole.</p>
+		<dl class="facts">
+			<div><dt>Journal</dt><dd>The Journal of Rising Scientists, 1(1), A17</dd></div>
+			<div><dt>My part</dt><dd>Sole author</dd></div>
+			<div><dt>Talk</dt><dd>How Black Holes Decide the Fate of Galaxies, ICRAP-2026</dd></div>
+		</dl>
+		<p class="go"><a class="button" href="https://doi.org/10.5281/zenodo.22261143" target="_blank" rel="noopener">Read the review<span class="visually-hidden"> (opens in a new tab)</span></a> <button class="plain cite" type="button" data-cite="Shettigar, P. (2026). Understanding the cosmochemistry behind the elemental abundance of Seyfert galaxies: A review. The Journal of Rising Scientists, 1(1), A17. https://doi.org/10.5281/zenodo.22261143">Copy the citation</button></p>
+		<p class="onward"><a class="next next-down" href="#lagrange-points"><span>Next</span>Lagrange points</a></p>
+		<p class="credit">Messier 77, one of the nearest and brightest Seyfert galaxies<br>Photo: NASA, ESA and A. van der Hoeven</p>
+	</section>
+	<section class="story" id="lagrange-points" data-name="Lagrange points" data-alt="The James Webb Space Telescope, still folded, floating away above the edge of the Earth" data-at="12% 50%" aria-labelledby="lagrange-points-title">
+		<p class="story-status">Submitted for publication</p>
+		<h3 id="lagrange-points-title" tabindex="-1">Strategic Deployment at Lagrange Points: Optimising Station-Keeping Dynamics for Deep-Space Observatories</h3>
+		<p>A group paper on how an observatory far from Earth is kept in its place, written during the SHE ORBITS Spring School in Space Science.</p>
+		<dl class="facts">
+			<div><dt>Team</dt><dd>Team Aurora, second place at the school</dd></div>
+			<div><dt>My part</dt><dd>Team lead</dd></div>
+			<div><dt>Field</dt><dd>Orbital dynamics, mission design</dd></div>
+		</dl>
+		<p class="onward"><a class="next next-down" href="#lunar-craters"><span>Next</span>Lunar south pole craters</a></p>
+		<p class="credit">The last look at the James Webb Space Telescope as it left for the Lagrange point L2<br>Photo: Arianespace, ESA, NASA, CSA, CNES (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>)</p>
+	</section>
+	<section class="story" id="lunar-craters" data-name="Lunar south pole craters" data-alt="A round crater half in shadow, in a landscape of black hollows and bright ridges" data-at="72% 50%; filter: sepia(0.3)" aria-labelledby="lunar-craters-title">
+		<p class="story-status">Manuscript in preparation</p>
+		<h3 id="lunar-craters-title" tabindex="-1">Reading the Craters of the Lunar South Pole</h3>
+		<p>A data-driven look at the cratered surface near the Moon’s south pole. The details will follow once it is published.</p>
+		<dl class="facts">
+			<div><dt>Kind</dt><dd>Undergraduate research project</dd></div>
+			<div><dt>Field</dt><dd>Planetary science</dd></div>
+			<div><dt>Tools</dt><dd>Python</dd></div>
+		</dl>
+		<p class="onward"><a class="next next-down" href="#satellite-policy"><span>Next</span>Close-approach satellites</a></p>
+		<p class="credit">Shackleton crater, at the south pole of the Moon<br>Photo: NASA/KARI/Arizona State University</p>
+	</section>
+	<section class="story" id="satellite-policy" data-name="Close-approach satellites" data-alt="A spacecraft seen nose-on from another one close by, against black space" data-at="50% 50%" aria-labelledby="satellite-policy-title">
+		<p class="story-status">Writing in progress</p>
+		<h3 id="satellite-policy-title" tabindex="-1">Governing Close-Approach Satellite Activity: A Comparative Policy Study</h3>
+		<p>How well do space law and policy keep pace with new kinds of on-orbit activity? The details will follow once it is published.</p>
+		<dl class="facts">
+			<div><dt>Team</dt><dd>Interdisciplinary</dd></div>
+			<div><dt>My part</dt><dd>Project administrator</dd></div>
+			<div><dt>Field</dt><dd>Space law, space policy</dd></div>
+		</dl>
+		<p class="onward"><a class="next next-down" href="#colour-mind-space"><span>Next</span>Colour, Mind &amp; Space</a></p>
+		<p class="credit">Gemini 7 seen from Gemini 6 in December 1965, the first time two crewed spacecraft met in orbit<br>Photo: NASA</p>
+	</section>
+	<section class="story" id="colour-mind-space" data-name="Colour, Mind &amp; Space" data-alt="Seven windows of a space station module, filled with the pink light of a desert on Earth" data-at="50% 50%" aria-labelledby="colour-mind-space-title">
+		<p class="story-status">Writing in progress</p>
+		<h3 id="colour-mind-space-title" tabindex="-1">Colour, Mind &amp; Space</h3>
+		<p>A systematic review of how colour affects the psychological well-being of astronauts, and of people on analog missions in space habitats.</p>
+		<dl class="facts">
+			<div><dt>Method</dt><dd>Systematic literature review</dd></div>
+			<div><dt>Talk</dt><dd><a href="https://www.researchgate.net/publication/397880685_Space_Habitat_Event_2025_Book_of_Abstracts" target="_blank" rel="noopener">Colour Psychology in Space Dynamics</a>, Space Habitat Event 2025</dd></div>
+			<div><dt>Field</dt><dd>Human factors, space psychology</dd></div>
+		</dl>
+		<p class="onward"><a class="next next-down" href="#ashesha"><span>Next</span>Ashesha</a></p>
+		<p class="credit">One of the first views through the Cupola, the window astronauts on the space station go to for Earth<br>Photo: NASA</p>
+	</section>
+	<section class="story" id="ashesha" data-name="Ashesha" data-alt="A comet with a short, fading tail among coloured stars" data-at="50% 46%" aria-labelledby="ashesha-title">
+		<p class="story-status">Project, submitted to NASA Space Apps 2026</p>
+		<h3 id="ashesha-title" tabindex="-1">Ashesha: Follow a Comet Through SPHEREx</h3>
+		<p>An accessible web viewer that plays NASA’s SPHEREx survey back like a flipbook, built so that blind, low-vision and colour-blind visitors can follow the interstellar comet 3I/ATLAS too.</p>
+		<dl class="facts">
+			<div><dt>Team</dt><dd>Team Selenites</dd></div>
+			<div><dt>My part</dt><dd>Team lead. I designed the interface and built the sky viewer</dd></div>
+			<div><dt>Data</dt><dd>SPHEREx</dd></div>
+		</dl>
+		<p class="go"><a class="button" href="https://team-selenites.github.io/ashesha/" target="_blank" rel="noopener">Visit Ashesha<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+		<p class="onward"><a class="next next-down" href="#prova"><span>Next</span>Project Prova</a></p>
+		<p class="credit">Comet 3I/ATLAS from Gemini South, August 2025<br>Photo: International Gemini Observatory/NOIRLab/NSF/AURA/Shadow the Scientist (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</p>
+	</section>
+	<section class="story" id="prova" data-name="Project Prova" data-alt="City lights spread across the night side of the Earth, under a thin golden line of air" data-at="50% 62%" aria-labelledby="prova-title">
+		<p class="story-status">Project, prototype online</p>
+		<h3 id="prova-title" tabindex="-1">Project Prova: Pause, Prove and Protect</h3>
+		<p>Prova helps Gen Z pause, verify and think, breaking the scroll-and-share cycle of blind consumption.</p>
+		<dl class="facts">
+			<div><dt>My part</dt><dd>Research team lead and program director</dd></div>
+			<div><dt>Field</dt><dd>Misinformation, proposal writing</dd></div>
+		</dl>
+		<p class="go"><a class="button" href="https://pro-va.vercel.app/" target="_blank" rel="noopener">View the prototype<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+		<p class="onward"><a class="next next-down" href="#lames"><span>Next</span>LAMES</a></p>
+		<p class="credit">Night lights of South Africa from the space station: every light, people with something to share<br>Photo: NASA</p>
+	</section>
+	<section class="story" id="lames" data-name="LAMES" data-alt="An astronaut beside a split boulder on the Moon, with the rover waiting further off" data-at="79% 50%" aria-labelledby="lames-title">
+		<p class="story-status">Project, early ideas</p>
+		<h3 id="lames-title" tabindex="-1">LAMES: Lunar and Mars Escort System</h3>
+		<p>A personal research initiative towards an “escort” support system for astronauts on the Moon and Mars.</p>
+		<dl class="facts">
+			<div><dt>Field</dt><dd>System design</dd></div>
+		</dl>
+		<p class="credit">Harrison Schmitt and the rover at the Taurus-Littrow valley, Apollo 17, December 1972<br>Photo: NASA/Eugene Cernan</p>
+	</section>
+	<section class="research-end">
+		<h3>Is your work close to any of this?</h3>
+		<p>I would love to hear about it, and to learn from you.</p>
+		<p class="go"><a class="button" href="#contact" data-note="research">Write to me about research</a></p>
+	</section>
+</article>
+
+<!-- Poems: five windows with a film each (made in ElevenLabs for these poems). Opening one puts its film on the left and the poem on the right.
+     The words are plain text here: change them freely. How the film moves with each stanza is in assets/js/explore.js -->
+<article id="poem" class="section poems" data-title="Poems">
+	<header class="poems-head">
+		<h2 tabindex="-1">The Gravity of Cosmic Emotions</h2>
+		<p>This is where I pour my feelings and “let-go” of any bitterness by interconnecting my emotions “metaphorically” with space &lt;3</p>
+	</header>
+	<div class="windows">
+		<a class="window" href="#poem-1" style="--shift: 0%">
+			<span class="film"><video data-src="images/poems/cage.mp4" poster="images/poems/cage.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">Thought I finally seized the edge</span>
+			<span class="window-name window-name-large" aria-hidden="true">Thought I finally seized the edge</span>
+			<span class="window-name window-name-spine" aria-hidden="true">Thought I finally seized the edge</span>
+		</a>
+		<a class="window" href="#poem-2" style="--shift: 0%">
+			<span class="film"><video data-src="images/poems/galaxy.mp4" poster="images/poems/galaxy.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">The Whispers of the Galaxies</span>
+			<span class="window-name window-name-large" aria-hidden="true">The Whispers of the Galaxies</span>
+			<span class="window-name window-name-spine" aria-hidden="true">The Whispers of the Galaxies</span>
+		</a>
+		<a class="window" href="#poem-3" style="--shift: -3%">
+			<span class="film"><video data-src="images/poems/window.mp4" poster="images/poems/window.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">Could’ve been the Jupiter to my Earth</span>
+			<span class="window-name window-name-large" aria-hidden="true">Could’ve been the Jupiter to my Earth</span>
+			<span class="window-name window-name-spine" aria-hidden="true">Could’ve been the Jupiter to my Earth</span>
+		</a>
+		<a class="window" href="#poem-4" style="--shift: -2%">
+			<span class="film"><video data-src="images/poems/mars.mp4" poster="images/poems/mars.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">Critical to Escape</span>
+			<span class="window-name window-name-large" aria-hidden="true">Critical to Escape</span>
+			<span class="window-name window-name-spine" aria-hidden="true">Critical to Escape</span>
+		</a>
+		<a class="window" href="#poem-5" style="--shift: 4%">
+			<span class="film"><video data-src="images/poems/stars.mp4" poster="images/poems/stars.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">The Star That Got A Way</span>
+			<span class="window-name window-name-large" aria-hidden="true">The Star That Got A Way</span>
+			<span class="window-name window-name-spine" aria-hidden="true">The Star That Got A Way</span>
+		</a>
+	</div>
+
+	<section class="poem" id="poem-1" aria-labelledby="poem-1-title">
+		<p class="back"><a href="#poem">All poems</a></p>
+		<h3 id="poem-1-title" tabindex="-1">Thought I finally seized the edge</h3>
+		<p class="stanza">
+			<span>In a cage, with key in the pocket wearing an attire with no pockets</span>
+			<span>They own the keys, they own the cage, they sit on their thrones with their rusty lockets</span>
+		</p>
+		<p class="stanza">
+			<span>Ohh! Privilege of their sanctimonious greed</span>
+			<span>I can sense their witty smile; As I shed the tears of ordeal</span>
+			<span>Clawing through their bluest flames for the key</span>
+			<span>With my hopes dying in their cold decree</span>
+		</p>
+		<p class="stanza">
+			<span>Gazed at me with their sympathetic eyes</span>
+			<span>And gave the key as a frozen prize</span>
+		</p>
+		<p class="stanza">
+			<span>My heart whispered “<em>That’s a trick</em>”</span>
+			<span>Crept towards the lock with the freedom in my hands</span>
+			<span>only to realize the lock was my <em>biometric</em></span>
+		</p>
+		<p class="onward"><a class="next" href="#poem-2"><span>Next poem</span>The Whispers of the Galaxies</a></p>
+	</section>
+	<section class="poem" id="poem-2" aria-labelledby="poem-2-title">
+		<p class="back"><a href="#poem">All poems</a></p>
+		<h3 id="poem-2-title" tabindex="-1">The Whispers of the Galaxies</h3>
+		<p class="stanza">
+			<span>You hear my silent roar,</span>
+			<span>As the cosmic sinkhole within me gnaws at my core.</span>
+		</p>
+		<p class="stanza">
+			<span>I’m the galaxy;</span>
+			<span>You ruminate to feed your space fantasy.</span>
+		</p>
+		<p class="stanza">
+			<span>You frame me as elliptical;</span>
+			<span>While the veins in my arms scream in a spiral.</span>
+			<span>Your telescope tries;</span>
+			<span>But your angle lies.</span>
+		</p>
+		<p class="stanza">
+			<span>Fueled by passion, you bound to commit,</span>
+			<span>You pace with your pen and I pace in my orbit.</span>
+			<span>As I move away from my fellas, you take note</span>
+			<span>And verdict it as your final quote.</span>
+		</p>
+		<p class="stanza">
+			<span>Your ink screams in blue to its final extent;</span>
+			<span>Too far from me to ever know my present.</span>
+			<span>In aftermath; it turns out to be one of your illusions,</span>
+			<span>A forever relic to my past allusions.</span>
+		</p>
+		<p class="onward"><a class="next" href="#poem-3"><span>Next poem</span>Could’ve been the Jupiter to my Earth</a></p>
+	</section>
+	<section class="poem" id="poem-3" aria-labelledby="poem-3-title">
+		<p class="back"><a href="#poem">All poems</a></p>
+		<h3 id="poem-3-title" tabindex="-1">Could’ve been the Jupiter to my Earth</h3>
+		<p class="stanza">
+			<span>With the bill of my deferred dreams due</span>
+			<span>Knocked on a door carved to refuse</span>
+		</p>
+		<p class="stanza">
+			<span>Though with bricks laid to drown my screams</span>
+			<span>You lit up a path from your window, burning bright</span>
+			<span>When on the floor I cried, waiting for a guiding light</span>
+		</p>
+		<p class="stanza">
+			<span>Did you protect me from the hail storm of meteors?</span>
+			<span>Did you do it for me?</span>
+			<span>Or was it for the rest three?</span>
+			<span>Or was it for the ones that orbit around you?</span>
+		</p>
+		<p class="stanza">
+			<span>Can you see me while you are surrounded by the <em>nighty fives</em>?</span>
+			<span>Hello?</span>
+			<span>Where’d I go (4 u)?</span>
+		</p>
+		<p class="stanza">
+			<span>Passing right by you the meteor hit me hard</span>
+			<span>Leaving me eternally scarred</span>
+			<span>Scar turned into scars</span>
+			<span>But we were so afar</span>
+		</p>
+		<p class="stanza">
+			<span>I won’t confess that I waited for your shield</span>
+			<span>but would the debris of wax tears of my candle lie?</span>
+		</p>
+		<p class="stanza">
+			<span>Wondering if it really was the light from your lantern being refracted</span>
+			<span>or a reflection from the broken pieces of mirror in your room.</span>
+			<span>Maybe it was a mirage of illusions as my hope was being crushed</span>
+			<span>and swallowed by the blackholes in my mind.</span>
+		</p>
+		<p class="stanza">
+			<span>Yet at the last flicker of my candle I implored</span>
+			<span>Would you care if you saw my bruises?</span>
+			<span>Or would it just blend with the other ninety fives?</span>
+			<span>Though I wish you would, but I think it would</span>
+		</p>
+		<p class="onward"><a class="next" href="#poem-4"><span>Next poem</span>Critical to Escape</a></p>
+	</section>
+	<section class="poem" id="poem-4" aria-labelledby="poem-4-title">
+		<p class="back"><a href="#poem">All poems</a></p>
+		<h3 id="poem-4-title" tabindex="-1">Critical to Escape</h3>
+		<p class="stanza">
+			<span><em>“Stay for them, Stay for them”</em>, I implored</span>
+			<span>As I was being tied by your gravitational pull to be the Peter Pan of the cohort</span>
+		</p>
+		<p class="stanza">
+			<span>Must I really escape your orbit, while the rest remain stranded?</span>
+		</p>
+		<p class="stanza">
+			<span>Questioned the moon if it ever howls back at the wolves</span>
+			<span>But I yearned to see the apricity while being covered in your dust storms</span>
+			<span>If we were on Mars, then why so blue?</span>
+			<span>So selfish of me to plummet your views on how I should stay</span>
+			<span>cause of what you inculcated in me and the rest</span>
+		</p>
+		<p class="stanza">
+			<span>But I don’t know what I gained or how I grew;</span>
+			<span>The only thing that grew was my fraught to leave</span>
+			<span>and the only thing that syncopated was our existence.</span>
+		</p>
+		<p class="stanza">
+			<span>The rabbit from those old tales</span>
+			<span>except I refuse to rest my potential and let the tortoise win.</span>
+			<span>Propelled myself far enough to never look back</span>
+			<span>At the crater that was supposed to make me greater</span>
+		</p>
+		<p class="stanza">
+			<span>So tell me, was I at fault for leaving your orbit and the rest stranded?</span>
+		</p>
+		<p class="stanza">
+			<span>A sense of relief hit the ice in my veins</span>
+			<span>as I finally became the bolter;</span>
+			<span>Now away from your gravity all clean and bolder</span>
+		</p>
+		<p class="onward"><a class="next" href="#poem-5"><span>Next poem</span>The Star That Got A Way</a></p>
+	</section>
+	<section class="poem" id="poem-5" aria-labelledby="poem-5-title">
+		<p class="back"><a href="#poem">All poems</a></p>
+		<h3 id="poem-5-title" tabindex="-1">The Star That Got A Way</h3>
+		<div class="letter-head">
+			<p>From: therunawaystar@binarystars.com</p>
+			<p>To: thecompanionstar@binarystars.com</p>
+		</div>
+		<p class="stanza">
+			<span>My dear friend,</span>
+		</p>
+		<p class="stanza">
+			<span>You were fretting over your sweat</span>
+			<span>When I was the one in flames</span>
+		</p>
+		<p class="stanza">
+			<span>The weight of my buried emotions was crunching my soul</span>
+			<span>And I know it’s better to express than to suppress</span>
+			<span>But did you take heed when I told you I was maimed too?</span>
+		</p>
+		<p class="stanza">
+			<span>Is there a way to palliate the gash of my sorrow being forsaken</span>
+			<span>Or expunging thee is the only road to be taken?</span>
+		</p>
+		<p class="stanza">
+			<span>I have a way, I will drift away</span>
+			<span>Away like that one star from the binary star system</span>
+		</p>
+		<p class="stanza">
+			<span>I know you’ll crave my presence snarling in my absence</span>
+			<span>Memories will flare through your nerves</span>
+			<span>Of the times when I was the one in your orbit when there was none</span>
+		</p>
+		<p class="stanza">
+			<span>Now you have one, two, too many of 'em</span>
+			<span>I will be close enough to witness</span>
+			<span>But not close enough to experience</span>
+		</p>
+		<p class="stanza">
+			<span>Lost more than half of the weight</span>
+			<span>The gravitational binding between us has weakened</span>
+			<span>Weakened enough to let me eject</span>
+			<span>The external perturbations have stirred something in me</span>
+			<span>Stirred enough that I finally chose to flee</span>
+		</p>
+		<p class="stanza">
+			<span>The natal kick has me petrified as I catapult all alone</span>
+			<span>Nevertheless, I’m finally gone</span>
+			<span>Yet a part of me still lingers;</span>
+			<span>Quietly anxious by the flames you can get on</span>
+		</p>
+		<p class="stanza">
+			<span>Loved you to the moon and back, it’s facts</span>
+			<span>But not when the mutuality lacks</span>
+		</p>
+		<p class="stanza">
+			<span>I had a way, I drifted away</span>
+		</p>
+		<p class="stanza">
+			<span>Cosmically yours,</span>
+			<span>The runaway star</span>
+		</p>
+		<p class="onward"><a class="next" href="#poem-1"><span>Next poem</span>Thought I finally seized the edge</a></p>
+	</section>
+</article>
+
+<!-- Cosmic vault: opens once someone has found every light (assets/js/explore.js keeps count in their own browser) -->
+<article id="cosmic-vault" class="section vault" data-title="Cosmic Vault">
+	<canvas class="black-hole" aria-hidden="true"></canvas>
+	<ul class="orbit" aria-label="The lights of this site"></ul>
+	<div class="vault-text">
+		<h2 tabindex="-1">Cosmic Vault</h2>
+		<p class="lead vault-lead">Nothing gets out until you have seen everything.</p>
+		<p class="vault-how">Thirteen lights are scattered across this site: eight projects and five poems. Visit a project, or read a poem to its last line, and its light falls in here.</p>
+		<p class="vault-count" role="status"></p>
+		<p class="vault-go"><a class="button" href="#poem"></a></p>
+	</div>
+	<div class="constellation" hidden>
+		<canvas></canvas>
+		<div class="constellation-text">
+			<h3 tabindex="-1">The constellation you drew</h3>
+			<p>Each star is something you visited, joined in the order you found them. Hardly anyone explores in the same order, so this one is most likely only yours.</p>
+			<p><button class="button constellation-save" type="button">Save it as a picture</button></p>
+			<p><button class="plain constellation-again" type="button">Let the lights go and start again</button></p>
+		</div>
+	</div>
+</article>
+
+<!-- Contact: three small questions, one at a time, answered in Saturn's light. The form goes to Formspree, which sends it on by email -->
+<article id="contact" class="section contact" data-title="Contact">
+	<div class="ring-lights" aria-hidden="true"></div>
+	<div class="hello-side">
+		<form class="hello" method="post" action="https://formspree.io/f/xpwlkknk" novalidate>
+			<h2 class="visually-hidden" tabindex="-1">Write to me</h2>
+			<input type="hidden" name="_subject" value="Message from the website">
+			<p class="hello-note" hidden></p>
+			<div class="ask is-current">
+				<label for="name">Hello!<br>What should I call you?</label>
+				<p class="answer"><i class="spark"></i><input type="text" name="name" id="name" placeholder="Your name" autocomplete="name" required data-missing="A name or a nickname, whatever you like to be called."></p>
+			</div>
+			<div class="ask">
+				<label for="email"><span class="greeting">Nice to meet you<span class="who"></span>.</span> <span class="greeting">Where can I write back?</span></label>
+				<p class="answer"><i class="spark"></i><input type="email" name="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required data-missing="I need an email address to answer you, like name@example.com."></p>
+			</div>
+			<div class="ask">
+				<label for="message">And what would<br>you like to tell me?</label>
+				<p class="answer"><i class="spark"></i><textarea name="message or suggestions" id="message" placeholder="Your message" rows="1" required data-missing="Even one line is enough."></textarea></p>
+			</div>
+			<div class="ask sent">
+				<p class="goodbye" tabindex="-1"><span class="greeting">Thank you<span class="who"></span>!</span> <span class="greeting">It is on its way to me.</span></p>
+			</div>
+			<p class="hello-go"><button class="button" type="submit">Next</button> <button class="plain" type="button" hidden>Back</button></p>
+			<p class="hello-status" role="status"></p>
+		</form>
+		<div class="elsewhere">
+			<p>Or find me here</p>
+			<ul>
+				<li><a class="icon solid fa-envelope" href="mailto:teampawana@gmail.com?subject=Hello%20Pawana">Email</a></li>
+				<li><a class="icon brands fa-linkedin" href="https://www.linkedin.com/in/pawana-shettigar-182087374" target="_blank" rel="noopener">LinkedIn</a></li>
+				<li><a class="icon brands fa-github" href="https://github.com/PawanaShettigar" target="_blank" rel="noopener">GitHub</a></li>
+				<li><a class="icon brands fa-orcid" href="https://orcid.org/0009-0002-8161-0048" target="_blank" rel="noopener">ORCID</a></li>
+			</ul>
+		</div>
+	</div>
+</article>
+
+</main>
 
 				<!-- Footer -->
 <footer id="footer">
@@ -785,114 +648,21 @@
 				<div class="bg-planet" aria-hidden="true"></div>
 				<canvas class="bg-planet-gl" aria-hidden="true"></canvas>
 				<!-- Astronaut loop. Started by the script below so reduced motion and data saver are respected. -->
-				<video id="bg-video" muted loop playsinline preload="none" poster="images/astronaut-bg.jpg" aria-hidden="true" tabindex="-1">
-					<source src="images/astronaut-bg.mp4" type="video/mp4" />
-				</video>
+				<div id="bg-video" aria-hidden="true">
+					<video id="bg-film" muted loop playsinline preload="none" poster="images/astronaut-bg.jpg" tabindex="-1">
+						<source src="images/astronaut-bg.mp4" type="video/mp4" />
+					</video>
+				</div>
 			</div>
 			<button type="button" id="bg-video-toggle" class="bg-video-toggle" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden>
 				<span class="icon solid fa-pause" aria-hidden="true"></span>
 			</button>
 
 		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-		
-<script>
-document.body.classList.add('restore-loading');
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    // =========================================
-    // SAVE MAIN ARTICLE SECTION
-    // =========================================
-    document.querySelectorAll('nav a').forEach(link => {
-
-        link.addEventListener('click', function () {
-
-            const target = this.getAttribute('href');
-
-            sessionStorage.setItem('lastSection', target);
-
-        });
-
-    });
-
-    // =========================================
-    // SAVE ACTIVE POEM SCREEN
-    // =========================================
-    document.querySelectorAll('[data-target]').forEach(button => {
-
-        button.addEventListener('click', function () {
-
-            const target = this.getAttribute('data-target');
-
-            if (target.startsWith('poem')) {
-
-                sessionStorage.setItem('activePoemScreen', target);
-                sessionStorage.setItem('lastSection', '#poem');
-
-            }
-
-        });
-
-    });
-
-    // =========================================
-    // RESTORE LAST SECTION
-    // =========================================
-    const lastSection = sessionStorage.getItem('lastSection');
-
-    if (lastSection && !window.location.hash) {
-
-        window.location.hash = lastSection;
-
-    }
-
-    // =========================================
-    // RESTORE POEM SCREEN
-    // =========================================
-    const activePoemScreen = sessionStorage.getItem('activePoemScreen');
-
-    if (activePoemScreen) {
-
-        setTimeout(() => {
-
-            document.querySelectorAll(
-                '.poem, .poem-list, .poem-welcome'
-            ).forEach(el => {
-
-                el.classList.remove('active');
-                el.classList.add('hidden');
-
-            });
-
-            const targetElement =
-                document.getElementById(activePoemScreen);
-
-            if (targetElement) {
-
-                targetElement.classList.remove('hidden');
-                targetElement.classList.add('active');
-
-            }
-
-            // Reveal page AFTER restoration
-            document.body.classList.remove('restore-loading');
-
-        }, 50);
-
-    } else {
-
-        document.body.classList.remove('restore-loading');
-
-    }
-
-});
-</script>
+			<script src="assets/js/black-hole.js?v=1"></script>
+			<script src="assets/js/explore.js?v=1"></script>
+			<script src="assets/js/sections.js?v=1"></script>
+			<script src="assets/js/astronaut.js?v=1"></script>
 
 <script>
 // =========================================
@@ -902,7 +672,7 @@ document.addEventListener("DOMContentLoaded", function () {
 // =========================================
 (function () {
 
-    const video = document.getElementById('bg-video');
+    const video = document.getElementById('bg-film');
     const toggle = document.getElementById('bg-video-toggle');
 
     if (!video || !toggle) return;
@@ -983,7 +753,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false });
     if (!gl) return;
 
-    const wide = window.matchMedia('(min-aspect-ratio: 4/3)');
+    const wide = window.matchMedia('(min-aspect-ratio: 6/5)');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
@@ -1147,7 +917,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const lis = Array.prototype.slice.call(ul.children);
     const names = lis.map(function (li) { return li.querySelector('a'); });
-    const wide = window.matchMedia('(min-aspect-ratio: 4/3)');
+    const wide = window.matchMedia('(min-aspect-ratio: 6/5)');
 
     // ---------- The open sky ----------
 
@@ -1393,6 +1163,7 @@ document.addEventListener("DOMContentLoaded", function () {
         uniform vec4 holes[6];
         uniform vec2 sky[${ROWS}];
         uniform vec3 hover;
+        uniform float born;                     // the opening: 0 scattered, 1 a galaxy
         varying vec4 colour;
         varying float radius, box;
 
@@ -1410,6 +1181,12 @@ document.addEventListener("DOMContentLoaded", function () {
                 float th = p.z + t * 0.012 / (0.15 + p.y);
                 f = p.y * vec2(cos(th), -sin(th));
             }
+            // while the page opens, the whole galaxy is there at once and turns gently into place
+            float come = 1.0 - (1.0 - born) * (1.0 - born) * (1.0 - born);
+            float turn = 0.4 * (1.0 - come), c0 = cos(turn), s0 = sin(turn);
+            f = mat2(c0, -s0, s0, c0) * f * (1.0 + 0.1 * (1.0 - come));
+            a *= min(1.0, born * 5.0);
+
             vec2 at = vec2(gal.w + gal.x * f.x + gal.y * f.y, spiral.w + gal.z * f.y);
 
             // only in the open sky, fading towards its edges
@@ -1447,16 +1224,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // One pair of canvases for the life of the page: a faint haze, and the dust above it
     function startDust() {
-        const layer = function () {
+        const layer = function (name) {
             const c = document.createElement('canvas');
-            c.className = 'galaxy-canvas';
+            c.className = 'galaxy-canvas ' + name;
             c.setAttribute('aria-hidden', 'true');
             nav.insertBefore(c, nav.firstChild);
             return c;
         };
-        dust = { canvas: layer(), haze: layer(), gl: null, key: '', count: 0, t: 0, last: null, lastDraw: 0, drawn: false, hover: null };
-        dust.canvas.addEventListener('webglcontextlost', function (ev) { ev.preventDefault(); dust.gl = null; });
-        dust.canvas.addEventListener('webglcontextrestored', function () { compileDust(); dust.key = ''; schedule(); });
+        dust = { canvas: layer('is-dust'), haze: layer('is-haze'), gl: null, key: '', count: 0, t: 0, last: null, lastDraw: 0, drawn: false, hover: null, born: 0 };
+        watchDust();
         compileDust();
         names.forEach(function (a, i) {
             const on = function () { dust.hover = i; dust.drawn = false; };
@@ -1465,6 +1241,14 @@ document.addEventListener("DOMContentLoaded", function () {
             a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
         });
         requestAnimationFrame(dustFrame);
+        // assets/js/sections.js says when the page opens, and whether it does so quickly
+        document.addEventListener('opening', function (ev) {
+            dust.opening = true;
+            if (ev.detail.quick || document.body.classList.contains('motion-paused')) dust.born = 1;
+            dust.drawn = false;
+        });
+        // the page may have opened already, on a section or over a slow connection: then the galaxy is simply there
+        if (!document.body.classList.contains('is-preload')) { dust.opening = true; dust.born = 1; }
     }
 
     function compileDust() {
@@ -1492,8 +1276,37 @@ document.addEventListener("DOMContentLoaded", function () {
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         dust.at = {};
-        ['t', 'dpr', 'size', 'gal', 'spiral', 'ends', 'holes', 'sky', 'hover'].forEach(function (n) { dust.at[n] = gl.getUniformLocation(pr, n); });
+        ['t', 'dpr', 'size', 'gal', 'spiral', 'ends', 'holes', 'sky', 'hover', 'born'].forEach(function (n) { dust.at[n] = gl.getUniformLocation(pr, n); });
         dust.gl = gl;
+    }
+
+    // The browser can take the graphics away, for example when many tabs are open. If it does not give them
+    // back, the dust is drawn again on a new canvas.
+    function watchDust() {
+        const canvas = dust.canvas;
+        canvas.addEventListener('webglcontextlost', function (ev) {
+            ev.preventDefault();
+            dust.gl = null;
+            dust.count = 0;                       // nothing to draw until the specks are laid out again
+            const renew = function () {
+                if (dust.gl || dust.canvas !== canvas) return;
+                if (document.hidden) { document.addEventListener('visibilitychange', renew, { once: true }); return; }
+                const fresh = canvas.cloneNode(false);
+                canvas.replaceWith(fresh);
+                dust.canvas = fresh;
+                watchDust();
+                compileDust();
+                dust.key = '';
+                schedule();
+            };
+            setTimeout(renew, 1500);
+        });
+        canvas.addEventListener('webglcontextrestored', function () {
+            if (dust.canvas !== canvas) return;
+            compileDust();
+            dust.key = '';
+            schedule();
+        });
     }
 
     function gauss() { let s = 0; for (let i = 0; i < 4; i++) s += Math.random(); return (s - 2) / 0.58; }
@@ -1620,6 +1433,7 @@ document.addEventListener("DOMContentLoaded", function () {
         dust.drawn = true;
         if (!gl || !dust.count) return;
         gl.uniform1f(dust.at.t, dust.t);
+        gl.uniform1f(dust.at.born, dust.born);
         gl.uniform3f(dust.at.hover, h ? h[0] : 0, h ? h[1] : 0, h ? 1 : 0);
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.POINTS, 0, dust.count);
@@ -1633,10 +1447,13 @@ document.addEventListener("DOMContentLoaded", function () {
             document.body.classList.contains('is-article-visible');
         if (still) {
             dust.last = null;
+            // paused, or a section opened, during the opening: the galaxy is complete, never half there
+            if (dust.opening && dust.born < 1) { dust.born = 1; dust.drawn = false; }
             if (!dust.drawn) drawDust();
             return;
         }
-        if (now - dust.lastDraw < 30 && dust.drawn) return;
+        if (now - dust.lastDraw < (dust.born < 1 ? 14 : 30) && dust.drawn) return;
+        if (dust.opening && dust.born < 1) dust.born = Math.min(1, dust.born + (dust.last === null ? 0 : Math.min(0.05, (now - dust.last) / 2400)));
         if (dust.last !== null) dust.t += Math.min(0.1, (now - dust.last) / 1000);
         dust.last = now;
         dust.lastDraw = now;
@@ -1686,9 +1503,15 @@ document.addEventListener("DOMContentLoaded", function () {
             document.fonts.load(cs.fontStyle + ' ' + cs.fontWeight + ' 48px ' + cs.fontFamily).then(schedule, schedule);
         });
     }
-    window.addEventListener('load', function () { schedule(); setTimeout(schedule, 1400); setTimeout(schedule, 2600); });
-    // the name block slides into place as the page opens; fit it again once that movement ends
-    content.querySelector('.inner').addEventListener('transitionend', schedule);
+    // the page opens once the typefaces are in, everything is in its place and Saturn can be shown
+    window.sceneReady = Promise.all([h1, tag, names[0]].map(function (el) {
+        const cs = getComputedStyle(el);
+        return document.fonts && document.fonts.load ? document.fonts.load(cs.fontStyle + ' ' + cs.fontWeight + ' 48px ' + cs.fontFamily).catch(function () {}) : null;
+    }).concat([new Promise(function (done) { const i = new Image(); i.onload = i.onerror = done; i.src = 'images/astronaut-bg.jpg'; })])).then(function () {
+        schedule();
+        return new Promise(function (done) { requestAnimationFrame(function () { requestAnimationFrame(done); }); });
+    });
+    window.addEventListener('load', function () { schedule(); setTimeout(schedule, 1400); });
     // the header also grows back to full size when a section closes: measure again once it has
     header.addEventListener('transitionend', function (ev) { if (ev.target === header) schedule(); });
     // when the opening reveal ends or a section closes, the header settles again: re-check then

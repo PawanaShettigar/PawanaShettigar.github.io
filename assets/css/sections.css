@@ -1,0 +1,2018 @@
+/* ==========================================================================
+   THE SECTIONS: Intro, CV, Research, Poems, Vault, Contact
+   Opening one moves the camera: Saturn slides aside, the astronaut stays or
+   drifts off, and the words sit straight in the sky, without cards.
+   Type: Fraunces speaks, Jost explains. Colours are Saturn's own.
+   ========================================================================== */
+
+:root {
+    --sky: #1c1a1f;
+    --sky-deep: #17151a;
+    --moon: #fff6f1;     /* headings, names */
+    --dust: #e4d3cd;     /* reading text */
+    --blush: #e9bcb2;    /* links, lit things */
+    --clay: #c39a92;     /* quiet text, 6.9:1 on the sky */
+    --ember: #8b605e;    /* faint lines */
+    --lit: linear-gradient(98deg, #f0b4a4 0%, #f9d9cd 40%, #fffaf6 100%);   /* the light on Pawana's name */
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --side: clamp(1.25rem, 6vw, 6rem);
+}
+
+/* ---------- The opening ---------- */
+
+/* One movement, once per visit: Saturn and the astronaut drift in, the dust gathers into the galaxy,
+   Saturn's light reaches the name, and the sections appear along the arms from the centre outwards.
+   Everything can be clicked from the start. */
+
+html {
+    background: #1c1a1f;
+}
+
+/* Until it starts, everything already stands in its place, unseen, so nothing jumps */
+body.is-preload #bg:before {
+    background-color: transparent;
+}
+
+body.is-preload #bg:after,
+body.is-preload .bg-planet,
+body.is-preload .bg-planet-gl,
+body.is-preload #bg-video {
+    opacity: 0;
+}
+
+body.is-preload #header {
+    filter: none;
+}
+
+body.is-preload #header .content .inner {
+    max-height: 40rem;
+    padding: 0 1rem;
+    opacity: 1;
+}
+
+body #header .content .inner {
+    transition: none;
+}
+
+body.is-opening .bg-planet,
+body.is-opening .bg-planet-gl {
+    animation: from-left 3s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+
+body.is-opening #bg-video {
+    animation: from-right 3.2s cubic-bezier(0.22, 0.8, 0.24, 1) 0.25s both;
+}
+
+body.is-opening #bg:after {
+    animation: appear 2.4s ease both;
+}
+
+@keyframes from-left {
+    from { opacity: 0; transform: translateX(-9vw); }
+}
+
+@keyframes from-right {
+    from { opacity: 0; transform: translateX(7vw); }
+}
+
+@keyframes appear {
+    from { opacity: 0; }
+}
+
+body.is-opening #header .content h1 {
+    -webkit-mask: linear-gradient(105deg, #000 36%, transparent 60%) 0 0 / 300% 100% no-repeat;
+    mask: linear-gradient(105deg, #000 36%, transparent 60%) 0 0 / 300% 100% no-repeat;
+    animation: light-arrives 2.3s cubic-bezier(0.4, 0.1, 0.3, 1) 0.7s both;
+}
+
+@keyframes light-arrives {
+    from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+}
+
+body.is-opening #header .content p.typewriter:not(.tagline-wrap) {
+    animation: typing 2.3s steps(52, end) 2.1s both, blink-caret 0.75s step-end infinite, appear 0.4s ease 1.6s both;
+}
+
+body.is-opening #header .content p.tagline-wrap {
+    animation: appear 1.4s ease 2s both;
+}
+
+/* after the first time, the line is simply there */
+body.is-back #header .content p.typewriter {
+    animation: none;
+    border-right-color: transparent;
+}
+
+body.is-opening #header nav ul li a {
+    animation: on-the-arm 1.1s var(--ease) both;
+}
+
+@keyframes on-the-arm {
+    from { opacity: 0; transform: translateY(0.45em); }
+}
+
+body.is-opening #header nav ul li:nth-child(3) a { animation-delay: 2.1s; }
+body.is-opening #header nav ul li:nth-child(4) a { animation-delay: 2.25s; }
+body.is-opening #header nav ul li:nth-child(2) a { animation-delay: 2.5s; }
+body.is-opening #header nav ul li:nth-child(5) a { animation-delay: 2.65s; }
+body.is-opening #header nav ul li:nth-child(1) a { animation-delay: 2.9s; }
+body.is-opening #header nav ul li:nth-child(6) a { animation-delay: 3.05s; }
+
+body.is-opening #header nav ul li a:focus-visible {
+    animation: none;
+}
+
+body.is-opening #footer,
+body.is-opening .bg-video-toggle {
+    animation: appear 1.3s ease 3.5s both;
+}
+
+/* the whole galaxy is there from the start */
+body #header nav .galaxy-canvas {
+    transition: opacity 0.8s ease;
+}
+
+body.is-opening #header nav .is-haze {
+    animation: appear 0.6s ease both;
+}
+
+/* the film, and the copy of it in which the astronaut looks around */
+#bg-video video,
+#bg-video canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: var(--lean, none);
+    transform-origin: 78% 45%;
+}
+
+/* ---------- The camera ---------- */
+
+@media (min-aspect-ratio: 6/5) {
+    .bg-planet,
+    .bg-planet-gl,
+    #bg-video {
+        transition: transform 1.1s var(--ease), opacity 0.8s ease;
+    }
+
+    body.is-article-visible .bg-planet,
+    body.is-article-visible .bg-planet-gl {
+        transform: translateX(-46vw);
+        opacity: 0.55;
+    }
+
+    body.is-article-visible #bg-video {
+        transform: translateX(9vw);
+        opacity: 0;
+    }
+
+    /* Intro: the astronaut stays, and Saturn's edge still lights the left */
+    body.is-article-visible[data-section="intro"] .bg-planet,
+    body.is-article-visible[data-section="intro"] .bg-planet-gl {
+        transform: translateX(-31vw);
+        opacity: 1;
+    }
+
+    body.is-article-visible[data-section="intro"] #bg-video {
+        transform: scale(1.17);
+        transform-origin: 100% 8%;
+        opacity: 1;
+    }
+
+    /* Contact: Saturn stays where it was, the letter is written in its light */
+    body.is-article-visible[data-section="contact"] .bg-planet,
+    body.is-article-visible[data-section="contact"] .bg-planet-gl {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+/* One picture fills narrow screens: it dims so the words can sit on it */
+#bg:before {
+    transition: background-color 0.6s ease;
+}
+
+@media (max-aspect-ratio: 6/5) {
+    body.is-article-visible #bg:before {
+        background-color: rgba(23, 21, 26, 0.86);
+    }
+}
+
+/* the poems and the projects bring their own sky */
+body.is-article-visible[data-section="poem"] #bg-video,
+body.is-article-visible[data-section="poem"] .bg-planet,
+body.is-article-visible[data-section="poem"] .bg-planet-gl,
+body.is-article-visible[data-section="research-work-and-projects"] #bg-video,
+body.is-article-visible[data-section="research-work-and-projects"] .bg-planet,
+body.is-article-visible[data-section="research-work-and-projects"] .bg-planet-gl {
+    opacity: 0 !important;
+}
+
+@media (max-aspect-ratio: 6/5) {
+    body.is-article-visible[data-section="poem"] #bg:before,
+    body.is-article-visible[data-section="research-work-and-projects"] #bg:before {
+        background-color: #1b191e;
+    }
+}
+
+/* Contact on narrow screens: Saturn above, the questions below, like the poems and their films */
+@media (max-aspect-ratio: 6/5) {
+    body.is-article-visible[data-section="contact"] #bg:before {
+        background-color: rgba(23, 21, 26, 0.25);
+    }
+
+    body.is-article-visible[data-section="contact"] #bg:after,
+    body.is-article-visible[data-section="contact"] #bg-video {
+        opacity: 0;
+    }
+
+    body.is-article-visible[data-section="contact"] .bg-planet {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        width: 100%;
+        height: 37vh;
+        background: url("../../images/astronaut-bg.jpg") 0 100% / auto 150% no-repeat;
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 34%, #000 74%, transparent);
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 34%, #000 74%, transparent);
+        animation: appear 1s ease both;
+    }
+}
+
+/* Behind long text the stars go quiet, so none sits on a letter */
+@media (min-aspect-ratio: 6/5) {
+    body.is-article-visible[data-section="CV"] #bg:before,
+    body.is-article-visible[data-section="research-work-and-projects"] #bg:before,
+    body.is-article-visible[data-section="poem"] #bg:before {
+        background-color: rgba(26, 24, 29, 0.72);
+    }
+}
+
+/* ---------- The bar from section to section ---------- */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem var(--side) 1.75rem;
+    font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.05rem;
+    transition: opacity 0.35s ease;
+}
+
+/* something for the words to pass under, once there are words passing */
+.topbar:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(26, 24, 29, 0.97) 45%, rgba(26, 24, 29, 0));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.topbar.is-over:before {
+    opacity: 1;
+}
+
+@media (min-width: 60rem) {
+    body[data-section="poem"] .topbar:before,
+    body[data-section="research-work-and-projects"] .topbar:before {
+        left: 40%;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 18%);
+        mask-image: linear-gradient(to right, transparent, #000 18%);
+    }
+}
+
+.topbar[hidden] {
+    display: none;
+}
+
+body:not(.in-section) .topbar,
+body.is-reading .topbar:not(:focus-within) {
+    opacity: 0;
+}
+
+body.is-reading .topbar:not(:focus-within) {
+    pointer-events: none;
+    transition-duration: 0.8s;
+}
+
+.topbar a {
+    color: var(--dust);
+    border: 0;
+    letter-spacing: 0.01em;
+    transition: color 0.2s ease;
+}
+
+.topbar a:hover {
+    color: #ffc2dc;
+}
+
+.topbar .topbar-name {
+    margin-right: auto;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--moon);
+    white-space: nowrap;
+}
+
+.topbar ul {
+    display: flex;
+    gap: clamp(1rem, 2.2vw, 2.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.topbar li {
+    padding: 0;
+}
+
+.topbar li a {
+    position: relative;
+    display: block;
+    padding: 0.6rem 0;
+}
+
+/* a speck of dust under the section you are in */
+.topbar li a:after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0.15rem;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: var(--blush);
+    transform: scale(0);
+    transition: transform 0.35s var(--ease);
+}
+
+.topbar a[aria-current] {
+    color: var(--moon);
+}
+
+.topbar a[aria-current]:after {
+    transform: scale(1);
+}
+
+.topbar-home {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.6rem;
+}
+
+.topbar-home svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+
+/* ---------- Every section ---------- */
+
+#main[hidden] {
+    display: none;
+}
+
+#main {
+    position: relative;
+    z-index: 3;
+}
+
+body.in-section #wrapper {
+    display: block;
+    padding: 0;
+}
+
+body.in-section {
+    margin: 0;
+}
+
+.section {
+    display: none;
+    position: relative;
+    min-height: 100vh;
+    padding: clamp(6.5rem, 15vh, 9rem) var(--side) 6rem;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--dust);
+}
+
+.section.is-shown {
+    display: block;
+}
+
+.section.is-open {
+    opacity: 1;
+}
+
+.section h2,
+.section h3,
+.section p,
+.section ul,
+.section ol,
+.section li,
+.section figure {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.section p {
+    text-wrap: pretty;
+}
+
+.section p + p {
+    margin-top: 1em;
+}
+
+.section h2 {
+    max-width: 14em;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.5rem, 4.6vw, 4.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.005em;
+    color: var(--moon);
+    text-wrap: balance;
+}
+
+.section h2:focus,
+.section h3:focus,
+.section .project-title:focus {
+    outline: none;
+}
+
+.section .lead {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(1.35rem, 1.75vw, 1.6rem);
+    line-height: 1.45;
+    color: var(--moon);
+}
+
+.section a:not(.button) {
+    color: var(--moon);
+    text-decoration: underline 1px rgba(233, 188, 178, 0.5);
+    text-underline-offset: 0.26em;
+    border: 0;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.section a:not(.button):hover {
+    color: #ffc2dc;
+    text-decoration: underline 1px #ffc2dc;
+}
+
+/* Buttons carry the same light as Pawana's name */
+.section .button {
+    display: inline-block;
+    width: auto;
+    height: auto;
+    padding: 0.8rem 1.5rem 0.85rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--lit);
+    box-shadow: none;
+    font: 500 1.05rem/1.3 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    text-decoration: none;
+    white-space: nowrap;
+    color: #2a1f22 !important;
+    cursor: pointer;
+    transition: transform 0.25s var(--ease), filter 0.25s ease;
+}
+
+.section .button:hover {
+    filter: brightness(1.06) saturate(1.15);
+    transform: translateY(-2px);
+}
+
+.section .button:active {
+    transform: translateY(0) scale(0.985);
+}
+
+.section .button[disabled] {
+    opacity: 0.6;
+    cursor: default;
+    transform: none;
+}
+
+.section :focus-visible,
+.topbar :focus-visible {
+    outline: 2px solid #ffc2dc;
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    align-items: end;
+    column-gap: 4rem;
+    row-gap: 1.25rem;
+    margin-bottom: clamp(2.5rem, 6vh, 4.5rem);
+}
+
+/* the way back: an arrowhead and the words */
+.section .back a:not(.button) {
+    color: var(--dust);
+    text-decoration: none;
+}
+.back a:before {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin: 0 0.5em 0.1em 0.15em;
+    border: solid var(--blush);
+    border-width: 0 0 1.5px 1.5px;
+    transform: rotate(45deg);
+    transition: transform 0.35s var(--ease);
+}
+.back a:hover:before {
+    transform: translateX(-0.25em) rotate(45deg);
+}
+
+/* ---------- Intro ---------- */
+
+.intro.is-shown {
+    display: flex;
+    align-items: center;
+    padding-top: 5.5rem;
+    padding-bottom: 0;
+}
+
+.intro-text {
+    position: relative;
+    z-index: 1;
+    max-width: clamp(30rem, 44vw, 50rem);
+    margin-left: clamp(0rem, 11vw, 15rem);
+    font-size: clamp(1.1rem, min(1.28vw, 2.5vh), 1.45rem);
+    padding-bottom: 5vh;
+}
+
+.intro-text h2 {
+    margin-bottom: 1.5rem;
+}
+
+
+/* three ways on, each through a small round window */
+.paths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem clamp(1.4rem, 2.2vw, 2.6rem);
+    margin-top: 1.8rem !important;
+}
+
+.section .paths a:not(.button) {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.3rem;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.lens {
+    position: relative;
+    flex: none;
+    width: 3.7rem;
+    height: 3.7rem;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.lens:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--view);
+    transition: transform 1.1s var(--ease);
+}
+
+.paths a:hover .lens:before,
+.paths a:focus-visible .lens:before {
+    transform: scale(1.28);
+}
+
+.lens-research { --view: url("../../images/research/seyfert-galaxies.webp") 50% 46% / auto 210% no-repeat; }
+.lens-poems { --view: url("../../images/poems/window.webp") 51% 38% / auto 250% no-repeat; }
+.lens-hello { --view: url("../../images/astronaut-bg.jpg") 8% 40% / auto 230% no-repeat; }
+
+@media (min-aspect-ratio: 6/5) and (min-width: 46rem) {
+    .section .paths {
+        flex-wrap: nowrap;
+        width: max-content;
+    }
+}
+
+/* ---------- There is more below ---------- */
+.scroll-hint {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    margin: 0;
+    padding: 5.5rem var(--side) 1.1rem;
+    background: linear-gradient(to top, #1b191e 32%, rgba(27, 25, 30, 0));
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.45s ease, visibility 0s 0.45s;
+}
+
+.scroll-hint.is-on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.9s ease;
+}
+
+.scroll-hint button,
+.scroll-hint button:hover,
+.scroll-hint button:active {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    width: auto;
+    height: auto;
+    padding: 0.5rem 0;
+    border: 0;
+    border-radius: 3px;
+    background: none !important;
+    box-shadow: none;
+    font: 400 1.15rem/1.4 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--blush) !important;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.scroll-hint button:hover {
+    color: #ffc2dc !important;
+}
+
+.scroll-hint button:focus-visible {
+    outline: 2px solid #ffc2dc;
+    outline-offset: 4px;
+}
+
+.scroll-hint button:before {
+    content: '';
+    width: 0.7rem;
+    height: 0.7rem;
+    margin: -0.4rem 0.2rem 0 0.25rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    animation: downwards 1.9s ease-in-out infinite;
+}
+
+@keyframes downwards {
+    50% { transform: translateY(0.45rem) rotate(45deg); }
+}
+
+@media (min-width: 60rem) and (min-aspect-ratio: 1/1) {
+    body[data-section="poem"] .scroll-hint { left: 44vw; padding-left: 0; }
+    body[data-section="research-work-and-projects"] .scroll-hint { left: 47vw; padding-left: 0; }
+}
+
+/* ---------- CV ---------- */
+
+.cv .section-head {
+    align-items: start;
+}
+
+.cv .section-head p + p {
+    margin-top: 0;
+}
+
+.cv .section-head h2 {
+    grid-row: span 2;
+}
+
+.cv-group {
+    display: grid;
+    grid-template-columns: 19rem minmax(0, 1fr);
+    column-gap: clamp(3rem, 8vw, 8rem);
+    padding: 2.25rem 0 2.5rem;
+    border-top: 1px solid rgba(233, 188, 178, 0.2);
+}
+
+.cv-group h3 {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    color: var(--blush);
+}
+
+.cv-group li {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    column-gap: 2rem;
+}
+
+.cv-group li + li {
+    margin-top: 1.5rem;
+}
+
+.cv-group .when {
+    color: var(--clay);
+}
+
+.cv-group .what {
+    font-weight: 500;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    color: var(--moon);
+}
+
+.cv-group .what + p {
+    margin-top: 0.2rem;
+    max-width: 62ch;
+}
+
+/* ---------- Research: one long read, its photograph on the left ---------- */
+.research.is-shown {
+    min-height: 100vh;
+    padding: 0 var(--side) 0 47vw;
+    font-size: clamp(1.12rem, 1.3vw, 1.4rem);
+    background: linear-gradient(rgba(28, 26, 31, 0.62), rgba(28, 26, 31, 0.62)) fixed, url("../../images/stars.png") 0 0 / 480px 480px fixed, linear-gradient(to bottom, #211f24, #19181d) fixed;
+    isolation: isolate;
+}
+
+.stage {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 43vw;
+    height: 100vh;
+    pointer-events: none;
+    /* the black of space in a photograph becomes this sky */
+    mix-blend-mode: screen;
+    clip-path: inset(0 1.5% 0 0);
+    -webkit-mask-image: linear-gradient(to right, #000 58%, transparent 98%), linear-gradient(to bottom, transparent 1%, #000 16%, #000 76%, transparent 97%);
+    mask-image: linear-gradient(to right, #000 58%, transparent 98%), linear-gradient(to bottom, transparent 1%, #000 16%, #000 76%, transparent 97%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+.stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.09);
+    transition: opacity 1.1s ease, transform 2.2s var(--ease);
+}
+
+.stage img.is-on {
+    opacity: 1;
+    transform: none;
+}
+
+/* the first paper is about the very centre of the galaxy on the first page */
+.stage.is-near img.is-on {
+    transform: scale(1.45);
+    transform-origin: 30% 46%;
+}
+
+.research > :not(.stage):not(.stage-credit) {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: 46rem;
+    transition: opacity 0.34s ease;
+}
+
+.research.is-turning > :not(.stage):not(.stage-credit) {
+    opacity: 0;
+}
+
+.research-head {
+    min-height: 100vh;
+    padding: 5.6rem 0 4.2rem;
+}
+
+.section .research-head h2,
+.research-head h2 {
+    max-width: none;
+    font-size: clamp(2.2rem, min(3.2vw, 6.6vh), 4rem);
+}
+
+.research-head .lead {
+    margin-top: 1rem;
+    font-size: clamp(1.25rem, min(1.6vw, 3.3vh), 1.7rem);
+}
+
+/* every work through its own small round window; pointing at one also shows it large on the left */
+.works {
+    display: grid;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    gap: clamp(0.6rem, 1.7vh, 1.1rem) clamp(1.5rem, 3.4vw, 4rem);
+    margin-top: clamp(1.1rem, 3vh, 2rem) !important;
+}
+
+.section .works a:not(.button) {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.works small {
+    display: block;
+    margin-top: 0.1rem;
+    font: 400 1rem/1.35 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--clay);
+}
+
+.works .lens {
+    width: clamp(3rem, 7.4vh, 4.4rem);
+    height: clamp(3rem, 7.4vh, 4.4rem);
+}
+
+.works .lens:before {
+    transform: scale(1.15);
+}
+
+.works a:hover .lens:before,
+.works a:focus-visible .lens:before {
+    transform: scale(1.5);
+}
+
+@media (min-width: 60.01rem) and (max-width: 84rem) and (min-aspect-ratio: 1/1) {
+    .works {
+        grid-auto-columns: minmax(0, 1fr);
+        column-gap: 1.1rem;
+    }
+
+    .section .works a:not(.button) {
+        gap: 0.75rem;
+        font-size: 1.08rem;
+    }
+
+    .works small {
+        font-size: 0.95rem;
+    }
+
+    .works .lens {
+        flex: none;
+        width: 2.9rem;
+        height: 2.9rem;
+    }
+}
+
+/* the browser's own jump to #poem-4 must not move the page: a poem opens at its top */
+.poem {
+    scroll-margin-top: 100vh;
+}
+
+/* the credit stands under the photograph it belongs to */
+.section .stage-credit {
+    position: fixed;
+    left: var(--side);
+    bottom: 1.3rem;
+    z-index: 1;
+    width: 33vw;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #cfaaa2;
+    text-shadow: 0 0 8px #1b191e, 0 0 3px #1b191e;
+}
+
+.section .next-down:after {
+    border-width: 0 2px 2px 0;
+    bottom: 0.75rem;
+}
+
+.section .next-down:hover:after,
+.section .next-down:focus-visible:after {
+    transform: translateY(0.4rem) rotate(45deg);
+}
+
+.section .story .onward {
+    margin-top: 1.9rem;
+}
+
+.section .story .next:not(.button) {
+    font-size: 1.4rem;
+}
+
+@media (min-width: 60.01rem) and (min-aspect-ratio: 1/1) {
+    .story .credit {
+        display: none;
+    }
+}
+
+.section .lead + p {
+    margin-top: 1.1rem;
+}
+
+.story {
+    min-height: 100vh;
+    padding: 6.5rem 0 4rem;
+}
+
+.story-status {
+    color: var(--blush);
+}
+
+.story h3,
+.research-end h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.8rem, min(2.75vw, 5.4vh), 3rem);
+    line-height: 1.15;
+    color: var(--moon);
+    text-wrap: balance;
+}
+
+.section .story h3 {
+    margin: 0.4rem 0 1.2rem;
+}
+
+.facts {
+    display: grid;
+    gap: 0.4rem;
+    margin: 1.5rem 0 0;
+}
+
+.facts div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+}
+
+.facts dt,
+.facts dd {
+    margin: 0;
+    padding: 0;
+}
+
+.facts dt {
+    font-weight: 400;
+    color: var(--clay);
+}
+
+.facts dd {
+    color: var(--moon);
+}
+
+.section .go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.75rem;
+}
+
+.section .research .go,
+.research .go {
+    margin-top: 1.7rem !important;
+}
+
+.section .story .credit {
+    margin-top: 2rem;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--clay);
+}
+
+.section .credit a:not(.button) {
+    color: inherit;
+}
+
+.research-end {
+    min-height: 80vh;
+    padding: 4rem 0 8rem;
+}
+
+.research-end h3 + p {
+    margin-top: 1rem !important;
+}
+
+@keyframes arrive {
+    from { opacity: 0; transform: translateY(1.1rem); }
+}
+
+/* Onwards, to the next poem */
+.section .next:not(.button) {
+    position: relative;
+    display: inline-block;
+    padding-right: 2.6rem;
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 1.6rem;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.next span {
+    display: block;
+    font: 400 1rem 'Jost', sans-serif;
+    color: var(--clay);
+}
+
+.next:after {
+    content: '';
+    position: absolute;
+    right: 0.4rem;
+    bottom: 0.62rem;
+    width: 0.62rem;
+    height: 0.62rem;
+    border: solid var(--blush);
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    transition: transform 0.4s var(--ease);
+}
+
+.next:hover:after,
+.next:focus-visible:after {
+    transform: translateX(0.5rem) rotate(45deg);
+}
+
+/* ---------- Poems: five windows ---------- */
+
+.poems.is-shown {
+    min-height: 100vh;
+    padding: 0;
+}
+
+.poems-head {
+    position: fixed;
+    top: clamp(4.6rem, 11.5vh, 7rem);
+    left: var(--side);
+    right: var(--side);
+    display: grid;
+    grid-template-columns: auto minmax(0, 33rem);
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 3rem;
+    transition: opacity 0.4s ease;
+}
+
+.poems-head h2 {
+    max-width: none;
+    font-size: clamp(2rem, 3.1vw, 3.2rem);
+}
+
+.windows {
+    --top: calc(clamp(4.6rem, 11.5vh, 7rem) + 5.4rem);
+    position: fixed;
+    left: 0;
+    top: var(--top);
+    width: 100vw;
+    height: calc(100vh - var(--top));
+    display: flex;
+}
+
+.section .window {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    container-type: size;
+    text-decoration: none;
+    /* each picture melts into the dark before the next one begins */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent);
+}
+
+.windows {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3.5rem);
+    mask-image: linear-gradient(to bottom, transparent, #000 3.5rem);
+}
+
+.film {
+    position: absolute;
+    left: calc(50% + var(--shift) * 1);
+    top: 50%;
+    width: max(100cqw, 177.8cqh);
+    height: max(100cqh, 56.25cqw);
+    transform: translate(-50%, -50%);
+    opacity: calc(0.66 + 0.34 * var(--g, 0));
+}
+
+.film video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.window:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    height: 55%;
+    background: linear-gradient(to top, rgba(23, 21, 26, 0.86), rgba(23, 21, 26, 0));
+}
+
+/* three sizes of every title, so nothing jumps while a window grows: squeezed it stands upright, like a book's spine */
+.window-name {
+    position: absolute;
+    left: 2rem;
+    bottom: 4.4rem;
+    z-index: 2;
+    width: min(13rem, calc(100cqw - 3rem));
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    color: var(--moon);
+    opacity: calc(1 - 2.4 * var(--g, 0));
+    transition: opacity 0.25s ease;
+}
+
+.window-name-spine {
+    left: 50%;
+    width: auto;
+    font-size: 1.3rem;
+    line-height: 1;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+    opacity: 0;
+}
+
+@container (max-width: 10rem) {
+    .window-name:not(.window-name-large) {
+        opacity: 0;
+    }
+
+    .window-name.window-name-spine {
+        opacity: 0.85;
+    }
+}
+
+.window-name-large {
+    transition: none;
+    width: min(30rem, 42vw);
+    font-size: clamp(2.2rem, 3.4vw, 3.6rem);
+    line-height: 1.08;
+    opacity: calc(2.2 * var(--g, 0) - 1.1);
+    transform: translateY(calc((1 - var(--g, 0)) * 1.5rem));
+}
+
+.section .window:hover,
+.section .window:focus-visible {
+    text-decoration: none;
+}
+
+.section .window:focus-visible {
+    outline-offset: -8px;
+}
+
+/* ---------- A poem: its film on the left, the words on the right ---------- */
+
+.windows,
+.is-poem .window {
+    transition: none;
+}
+
+.is-poem .poems-head {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.is-poem .windows {
+    top: 0;
+    width: 41vw;
+    height: 100vh;
+    animation: settle 1s var(--ease);
+    -webkit-mask-image: linear-gradient(to right, #000 58%, rgba(0, 0, 0, 0.82) 70%, rgba(0, 0, 0, 0.4) 83%, rgba(0, 0, 0, 0.12) 92%, transparent);
+    mask-image: linear-gradient(to right, #000 58%, rgba(0, 0, 0, 0.82) 70%, rgba(0, 0, 0, 0.4) 83%, rgba(0, 0, 0, 0.12) 92%, transparent);
+    pointer-events: none;
+}
+
+@keyframes settle {
+    from { top: var(--top); width: 100vw; height: calc(100vh - var(--top)); }
+}
+
+.is-poem .window {
+    transition: flex-grow 0.9s var(--ease), margin 0.9s var(--ease);
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.is-poem .window:before,
+.is-poem .window-name {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* From one poem to the next the new film dissolves over the old one */
+.is-layered .window {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: none;
+}
+
+.section.is-layered .window {
+    position: absolute;
+}
+
+.is-layered .window.is-under {
+    opacity: 1;
+}
+
+.is-layered .window.is-open {
+    z-index: 1;
+    opacity: 1;
+    animation: dissolve 1.5s cubic-bezier(0.45, 0, 0.4, 1);
+}
+
+@keyframes dissolve {
+    from { opacity: 0; }
+}
+
+.is-poem .film video {
+    transition: transform 4.5s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.poem {
+    display: none;
+}
+
+.poem.is-current {
+    display: block;
+    position: relative;
+    z-index: 1;
+    margin-left: 44vw;
+    padding: clamp(6rem, 15vh, 9rem) var(--side) 12vh 0;
+    animation: arrive 1.1s var(--ease) 0.3s both;
+}
+
+.poem .back {
+    margin-bottom: 3.5vh;
+}
+
+.poem h3 {
+    margin-bottom: clamp(2rem, 6vh, 4rem);
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.6rem, 4.7vw, 5rem);
+    line-height: 1.07;
+    color: var(--moon);
+    text-wrap: balance;
+}
+
+.poem .stanza {
+    margin: 0 0 clamp(1.6rem, 4.4vh, 2.7rem);
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(1.45rem, 2.1vw, 2.35rem);
+    line-height: 1.46;
+    color: var(--moon);
+}
+
+.stanza span {
+    display: block;
+    text-wrap: pretty;
+}
+
+/* how bright a stanza is comes from where it stands on the screen (read() in explore.js) */
+.stanza {
+    opacity: calc(0.4 + 0.6 * var(--lit, 0));
+    transition: opacity 0.3s ease-out;
+}
+
+.letter-head {
+    margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.letter-head p {
+    color: var(--clay);
+}
+
+.section .letter-head p + p {
+    margin-top: 0.15rem;
+}
+
+.section .poem .onward {
+    margin-top: clamp(2.5rem, 8vh, 5rem);
+}
+
+/* ---------- The lights ---------- */
+
+.topbar .lights {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-right: 0.25rem;
+    color: var(--blush);
+    white-space: nowrap;
+}
+
+.topbar .lights[hidden] {
+    display: none;
+}
+
+.lights i,
+.flying-light {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fff6f1;
+    box-shadow: 0 0 10px 3px rgba(255, 214, 200, 0.55);
+}
+
+.lights.is-new i {
+    animation: land 1.1s var(--ease);
+}
+
+@keyframes land {
+    0% { transform: scale(1); }
+    25% { transform: scale(2.4); box-shadow: 0 0 22px 9px rgba(255, 214, 200, 0.75); }
+    100% { transform: scale(1); }
+}
+
+.flying-light {
+    position: fixed;
+    left: -4.5px;
+    top: -4.5px;
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* ---------- Vault ---------- */
+
+.vault {
+    overflow: hidden;
+    background: var(--sky-deep);
+}
+
+.vault.is-shown {
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 9vh;
+}
+
+.black-hole {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity 1.2s ease;
+}
+
+.vault-text {
+    position: relative;
+    z-index: 2;
+    max-width: 27rem;
+    transition: opacity 0.5s ease;
+}
+
+.vault-text .lead {
+    margin-top: 1rem;
+}
+
+.vault-count {
+    color: var(--blush);
+}
+
+.section .vault-go {
+    margin-top: 1.5rem;
+}
+
+.section .orbit {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.orbit li {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+}
+
+.section .orbit a {
+    position: absolute;
+    left: -1.4rem;
+    top: -1.4rem;
+    width: 2.8rem;
+    height: 2.8rem;
+    pointer-events: auto;
+    text-decoration: none;
+}
+
+/* a light still out there is an empty ring; a found one shines */
+.orbit a:before {
+    content: '';
+    position: absolute;
+    inset: calc(50% - 6px);
+    border: 1.5px solid #d9a79b;
+    border-radius: 50%;
+    background: rgba(23, 21, 26, 0.75);
+    transition: transform 0.35s var(--ease);
+}
+
+.orbit a.is-found:before {
+    border: 0;
+    background: #fff6f1;
+    box-shadow: 0 0 14px 4px rgba(255, 214, 200, 0.55);
+}
+
+.orbit a:hover:before,
+.orbit a:focus-visible:before {
+    transform: scale(1.7);
+}
+
+.orbit span {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: max-content;
+    max-width: 13rem;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--moon);
+    text-shadow: 0 0 10px #17151a, 0 0 4px #17151a;
+    opacity: 0;
+    transform: translateX(-50%) translateY(-0.4rem);
+    transition: opacity 0.25s ease, transform 0.35s var(--ease);
+}
+
+.orbit a:hover span,
+.orbit a:focus-visible span {
+    opacity: 1;
+    transform: translateX(-50%);
+}
+
+.is-unlocked .vault-text,
+.is-unlocked .orbit {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.is-unlocked .black-hole {
+    opacity: 0;
+}
+
+.constellation {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--side);
+}
+
+.constellation[hidden] {
+    display: none;
+}
+
+.constellation canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.constellation-text {
+    position: relative;
+    max-width: 23rem;
+}
+
+.constellation h3 {
+    margin-bottom: 1rem;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+    line-height: 1.1;
+    color: var(--moon);
+    text-wrap: balance;
+}
+
+@media (max-width: 60rem), (max-aspect-ratio: 1/1) {
+    .constellation {
+        align-items: flex-end;
+        padding-bottom: 5rem;
+    }
+}
+
+.section .plain,
+.section a.plain:not(.button) {
+    height: auto;
+    padding: 0.3rem 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font: 400 1.15rem 'Jost', sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--dust) !important;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.section .plain:hover {
+    color: #ffc2dc !important;
+}
+
+/* ---------- Contact: three questions, answered in Saturn's light ---------- */
+
+.contact.is-shown {
+    display: flex;
+    justify-content: flex-end;
+    overflow: hidden;
+    padding-top: clamp(6.5rem, 22vh, 14rem);
+    padding-bottom: 2.75rem;
+}
+
+.hello-side {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+    width: min(100%, 45vw);
+    max-width: 50rem;
+}
+
+.hello {
+    margin: 0;
+}
+
+.section .hello-note {
+    max-width: 30rem;
+    margin: -4.7rem 0 1.4rem;
+    color: var(--blush);
+}
+
+.hello-note[hidden] {
+    display: none;
+}
+
+.ask {
+    display: none;
+}
+
+.ask.is-current {
+    display: block;
+}
+
+.ask.is-current > * {
+    animation: arrive 0.7s var(--ease) both;
+}
+
+.ask.is-current > .answer {
+    animation-delay: 0.14s;
+}
+
+/* the question is the headline */
+.ask label,
+.section .goodbye {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(2.1rem, min(3.6vw, 7.2vh), 4rem);
+    line-height: 1.14;
+    letter-spacing: -0.005em;
+    text-transform: none;
+    color: var(--moon);
+}
+
+.greeting {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.goodbye:focus {
+    outline: none;
+}
+
+.sent.is-current + .hello-go {
+    padding-left: 0 !important;
+}
+
+/* the answer is written straight into the sky, next to a small light */
+.section .answer {
+    position: relative;
+    margin-top: clamp(1.6rem, 5vh, 3rem);
+    padding-left: 1.9rem;
+}
+
+.spark {
+    position: absolute;
+    left: 0.15rem;
+    top: calc(0.7 * var(--type) - 4.5px);
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #fff6f1;
+    box-shadow: 0 0 10px 3px rgba(255, 214, 200, 0.5);
+    opacity: 0.55;
+    transition: opacity 0.3s ease;
+}
+
+.answer:focus-within .spark {
+    opacity: 1;
+    animation: breathe 2.8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    50% { box-shadow: 0 0 16px 6px rgba(255, 214, 200, 0.62); }
+}
+
+.answer {
+    --type: clamp(1.7rem, min(2.6vw, 5vh), 2.9rem);
+}
+
+.hello .answer input,
+.hello .answer textarea {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0 0 0.15em;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    /* from the side where Saturn is, like the name on the first page */
+    background: linear-gradient(100deg, #f2b09e, #fbd3c4 9rem, #fff6f1 20rem);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    box-shadow: none;
+    font: italic 500 var(--type)/1.4 'Fraunces', Georgia, serif;
+    letter-spacing: 0;
+    color: var(--moon);
+    caret-color: #ffc2b0;
+}
+
+.hello .answer ::placeholder {
+    -webkit-text-fill-color: #8d8180;
+    color: #8d8180;
+    opacity: 1;
+}
+
+.hello .answer textarea {
+    --type: clamp(1.4rem, min(1.95vw, 3.8vh), 2.2rem);
+    resize: none;
+    overflow: hidden;
+    field-sizing: content;
+}
+
+.answer:has(textarea) {
+    --type: clamp(1.4rem, min(1.95vw, 3.8vh), 2.2rem);
+}
+
+/* an address filled in by the browser keeps the sky behind it */
+.hello .answer input:-webkit-autofill {
+    -webkit-text-fill-color: var(--moon);
+    transition: background-color 99999s;
+}
+
+.hello-go {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    margin-top: clamp(1.4rem, 4vh, 2.25rem) !important;
+    padding-left: 1.9rem !important;
+}
+
+.hello-go [hidden] {
+    display: none;
+}
+
+.hello-status {
+    min-height: 1.6em;
+    margin-top: 0.9rem !important;
+    padding-left: 1.9rem !important;
+    color: var(--blush);
+}
+
+.elsewhere p {
+    color: var(--clay);
+}
+
+.elsewhere ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 2.1rem;
+    margin-top: 0.35rem !important;
+    font-size: 1.2rem;
+}
+
+.section .elsewhere a:not(.button) {
+    display: inline-block;
+    padding: 0.35rem 0;
+    text-decoration: none;
+}
+
+.section .elsewhere a:not(.button):hover {
+    text-decoration: none;
+}
+
+.elsewhere .icon:before {
+    display: inline-block;
+    margin-right: 0.55rem;
+    color: var(--blush);
+    transition: transform 0.35s var(--ease), color 0.2s ease;
+}
+
+.elsewhere .icon:hover:before {
+    color: #ffc2dc;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 32rem) {
+    .elsewhere ul {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: start;
+        column-gap: 2.75rem;
+    }
+}
+
+/* every answer becomes a light on Saturn's ring */
+.ring-lights {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ring-lights span {
+    position: absolute;
+    left: -5px;
+    top: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fffaf6;
+    box-shadow: 0 0 6px 2px rgba(255, 240, 232, 0.9), 0 0 26px 9px rgba(255, 206, 190, 0.5);
+}
+
+/* ---------- Narrower screens ---------- */
+
+@media (max-width: 60rem), (max-aspect-ratio: 6/5) {
+    .hello-side {
+        width: 100%;
+    }
+}
+
+@media (max-aspect-ratio: 6/5) {
+    .section .hello-note {
+        margin: -1rem 0 1.2rem;
+    }
+
+    .contact.is-shown {
+        justify-content: flex-start;
+        padding-top: 39vh;
+    }
+
+    .ask label,
+    .section .goodbye {
+        font-size: clamp(1.9rem, 5.2vw, 3.4rem);
+    }
+}
+
+@media (max-width: 60rem) {
+    .section-head {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .intro-text {
+        margin-left: 0;
+    }
+
+    .cv-group {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.25rem;
+    }
+
+    .cv-group h3 {
+        position: static;
+    }
+}
+
+/* Phones and upright tablets: the sky becomes a path to walk along, the windows lie on top of each other,
+   and an open picture stays above while its words pass below */
+@media (max-width: 60rem), (max-aspect-ratio: 1/1) {
+    .research.is-shown {
+        padding: 0 var(--side);
+    }
+
+    /* the words pass behind the photograph */
+    .stage {
+        z-index: 2;
+        width: 100vw;
+        height: 36vh;
+        background: #1c1a1f;
+        mix-blend-mode: normal;
+        clip-path: none;
+        -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
+        mask-image: linear-gradient(to bottom, #000 78%, transparent);
+    }
+
+    .research-head,
+    .story,
+    .research-end {
+        min-height: 0;
+        padding: 38vh 0 0;
+    }
+
+    .section .stage-credit {
+        display: none;
+    }
+
+    .works {
+        grid-template-rows: none;
+        grid-auto-flow: row;
+    }
+
+    .story,
+    .research-end {
+        padding-top: 13vh;
+    }
+
+    .research-end {
+        padding-bottom: 34vh;
+    }
+
+    .poems-head {
+        position: static;
+        display: block;
+        padding: 5.2rem var(--side) 0;
+    }
+
+    .poems-head p {
+        margin-top: 0.6rem;
+        font-size: 1.05rem;
+        line-height: 1.45;
+    }
+
+    .windows {
+        --top: 17.5rem;
+        flex-direction: column;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .section .window {
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+    }
+
+    .window:before {
+        height: 100%;
+        background: linear-gradient(to right, rgba(23, 21, 26, 0.75), rgba(23, 21, 26, 0.05) 80%);
+    }
+
+    .window-name {
+        left: var(--side);
+        bottom: 1.1rem;
+        width: calc(100vw - 2 * var(--side));
+        font-size: 1.25rem;
+    }
+
+    .window-name.window-name-spine {
+        display: none;
+    }
+
+    .window-name-large {
+        width: calc(100vw - 2 * var(--side));
+        font-size: 1.9rem;
+    }
+
+    .is-poem .poems-head {
+        display: none;
+    }
+
+    .is-poem .windows {
+        z-index: 2;
+        flex-direction: row;
+        width: 100vw;
+        height: 38vh;
+        animation: none;
+        -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+        mask-image: linear-gradient(to bottom, #000 72%, transparent);
+    }
+
+    .poem.is-current {
+        margin-left: 0;
+        padding: 39vh var(--side) 20vh;
+    }
+}
+
+@media (max-width: 46rem) {
+    .section {
+        padding-top: 6rem;
+    }
+
+    .topbar {
+        padding-top: 0.6rem;
+    }
+
+    /* on phones the galaxy is the menu: the cross leads back to it */
+    .topbar ul {
+        display: none;
+    }
+
+    .cv-group li {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cv-group .when {
+        margin-bottom: 0.1rem;
+    }
+
+    .section .paths {
+        flex-direction: column;
+    }
+
+    .vault-text {
+        max-width: 20rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section,
+    .section *,
+    .section *:before,
+    .topbar,
+    .topbar *:after,
+    .bg-planet,
+    .bg-planet-gl,
+    #bg-video {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+}
+
+/* on phones the pause button steps down, out of the way of the cross */
+@media (max-width: 60rem), (max-aspect-ratio: 6/5) {
+    body.in-section .bg-video-toggle {
+        top: auto;
+        bottom: 1rem;
+    }
+}
+
+

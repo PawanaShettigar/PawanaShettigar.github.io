@@ -1,0 +1,568 @@
+// =========================================
+// EXPLORE
+// Poems are five windows that swell under your hand, Research is one long read whose
+// photograph changes with the words, and every poem and project you visit is a light for the Vault.
+// sections.js opens and closes the sections and calls Explore.enter and leave.
+// =========================================
+window.Explore = (function () {
+
+    const body = document.body;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const small = window.matchMedia('(max-width: 60rem), (max-aspect-ratio: 1/1)');
+    const $ = function (s, r) { return (r || document).querySelector(s); };
+    const $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    const still = function () { return reduce.matches || body.classList.contains('motion-paused'); };
+    const clamp = function (x, a, b) { return Math.min(b, Math.max(a, x)); };
+    const smooth = function (x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+
+    // Where the hand is. Until it has moved, nothing is pointed at.
+    const hand = { x: window.innerWidth / 2, y: window.innerHeight / 2, on: false };
+    const feel = function (ev) { hand.x = ev.clientX; hand.y = ev.clientY; hand.on = true; };
+    window.addEventListener('pointermove', feel, { passive: true });
+    window.addEventListener('pointerdown', feel, { passive: true });
+    document.documentElement.addEventListener('mouseleave', function () { hand.on = false; });
+
+    // One loop, for whatever is on the screen
+    let step = null, last = null, running = false;
+    function run(f) {
+        step = f;
+        last = null;
+        if (!running && f) { running = true; requestAnimationFrame(frame); }
+    }
+    function frame(now) {
+        if (!step) { running = false; return; }
+        requestAnimationFrame(frame);
+        const dt = last === null ? 0.016 : Math.min(0.05, (now - last) / 1000);
+        last = now;
+        step(dt, now / 1000);
+    }
+
+    // ---------- The lights ----------
+
+    const ALL = $$('.story, .poem').map(function (el) { return el.id; });
+    const counter = $('.lights');
+    const label = function (id) { const el = document.getElementById(id); return el.dataset.name || $('h3', el).textContent.trim(); };
+    let found = [];
+    try { found = (JSON.parse(localStorage.getItem('lights')) || []).filter(function (id) { return ALL.indexOf(id) >= 0; }); } catch (e) {}
+    let waiting = null;
+
+    function count() {
+        counter.hidden = !found.length;
+        counter.innerHTML = '<i></i>' + found.length + ' of ' + ALL.length;
+        counter.setAttribute('aria-label', found.length + ' of ' + ALL.length + ' lights found. Go to the vault');
+    }
+    count();
+
+    // A new light leaves from the picture and flies to the counter
+    function light(id, from) {
+        if (found.indexOf(id) >= 0) return;
+        found.push(id);
+        try { localStorage.setItem('lights', JSON.stringify(found)); } catch (e) {}
+        const land = function () { count(); counter.classList.remove('is-new'); void counter.offsetWidth; counter.classList.add('is-new'); };
+        body.classList.remove('is-reading');
+        if (found.length === 1) { counter.hidden = false; counter.innerHTML = '<i></i>0 of ' + ALL.length; }
+        const to = $('i', counter).getBoundingClientRect(), a = from.getBoundingClientRect(), s = document.createElement('span');
+        if (reduce.matches || !s.animate || !to.width) { land(); return; }
+        s.className = 'flying-light';
+        body.appendChild(s);
+        const at = function (x, y, k) { return 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')'; };
+        const x = a.left + a.width * 0.5, y = a.top + a.height * 0.45, X = to.left + to.width / 2, Y = to.top + to.height / 2;
+        s.animate([
+            { transform: at(x, y, 0), opacity: 0 },
+            { transform: at(x, y, 1.6), opacity: 1, offset: 0.25, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' },
+            { transform: at(x * 0.35 + X * 0.65, Math.min(y, Y) + 30, 1.1), opacity: 1, offset: 0.72, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
+            { transform: at(X, Y, 0.5), opacity: 1 }
+        ], { duration: 1900, fill: 'both' }).onfinish = function () { s.remove(); land(); };
+    }
+    // ---------- Poems ----------
+
+    const poems = $('.poems'), wall = $('.windows'), windows = $$('.window');
+    const POEMS = windows.map(function (w) { return w.getAttribute('href').slice(1); });
+    const film = function (i) { return $('video', windows[i]); };
+    const swell = windows.map(function () { return 0; });
+    let playing = -1, pointed = -1, reading = null;
+
+    // What the camera looks at while a stanza is being read: across, down, how close
+    const SHOTS = {
+        // the cage, the bluest flames, the frozen prize, the biometric lock
+        'poem-1': [[0.5, 0.5, 1], [0.5, 0.82, 1.3], [0.58, 0.42, 1.35], [0.47, 0.56, 1.45]],
+        // the core, the galaxy, the ellipse, moving away, the telescope
+        'poem-2': [[0.4, 0.36, 1.45], [0.46, 0.5, 1], [0.36, 0.4, 1.25], [0.55, 0.5, 1.1], [0.5, 0.66, 1.4]],
+        // the wall, your window, meteors, the ninety fives, so afar, wax tears, the light, the last flicker
+        'poem-3': [[0.5, 0.5, 1], [0.46, 0.66, 1.3], [0.47, 0.4, 1.3], [0.58, 0.38, 1.35], [0.5, 0.5, 1.05], [0.46, 0.74, 1.45], [0.55, 0.45, 1.2], [0.46, 0.72, 1.45]],
+        // your gravity, the question, the dust storms, how I grew, the crater, the other question, the bolter
+        'poem-4': [[0.5, 0.7, 1.2], [0.5, 0.5, 1], [0.36, 0.45, 1.25], [0.52, 0.5, 1.1], [0.52, 0.64, 1.35], [0.5, 0.5, 1.05], [0.54, 0.34, 1.25]],
+        // two stars; the one in flames; crunching; forsaken; drift away; flare; too many of 'em; eject; gone; the moon and back; drifted; the runaway star
+        'poem-5': [[0.42, 0.5, 1], [0.3, 0.6, 1.3], [0.3, 0.6, 1.4], [0.5, 0.48, 1.3], [0.5, 0.5, 1.05], [0.4, 0.55, 1.2], [0.3, 0.6, 1.2], [0.5, 0.46, 1.35], [0.68, 0.38, 1.3], [0.5, 0.5, 1.05], [0.68, 0.36, 1.35], [0.7, 0.34, 1.5]]
+    };
+
+    function load(i) {
+        const v = film(i);
+        if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); v.preload = 'auto'; }
+        return v;
+    }
+    // one film runs at a time
+    function play(i) {
+        if (still()) i = -1;
+        if (i === playing) return;
+        if (playing >= 0) film(playing).pause();
+        playing = i;
+        if (i < 0) return;
+        const p = load(i).play();
+        if (p && p.catch) p.catch(function () { if (playing === i) playing = -1; });
+    }
+
+    // The windows swell towards the hand, the nearest one most, and that one comes alive
+    function wallStep(dt, now) {
+        const r = wall.getBoundingClientRect(), tall = small.matches, base = (tall ? r.height : r.width) / windows.length;
+        const inside = hand.on && hand.y > r.top && hand.y < r.bottom, p = tall ? hand.y : hand.x;
+        const focus = windows.findIndex(function (w) { return w === document.activeElement && w.matches(':focus-visible'); });
+        const boxes = windows.map(function (w) { const b = w.getBoundingClientRect(); return tall ? [b.top, b.bottom] : [b.left, b.right]; });
+        let best = -1, most = 0.5;
+        windows.forEach(function (w, i) {
+            let want = 0;
+            if (inside) want = Math.exp(-Math.pow(Math.max(0, boxes[i][0] - p, p - boxes[i][1]) / base / 0.42, 2));
+            else if (focus >= 0) want = i === focus ? 1 : 0;
+            // before anyone has touched them they breathe in turn, as an invitation
+            else if (!still()) want = 0.3 * Math.pow(Math.max(0, Math.cos((now * 0.17 - i / windows.length) * Math.PI * 2)), 4);
+            swell[i] += (want - swell[i]) * (reduce.matches ? 1 : 1 - Math.exp(-dt * (want > swell[i] ? 7 : 5)));
+            if (swell[i] > most) { most = swell[i]; best = i; }
+        });
+        windows.forEach(function (w, i) {
+            w.style.flexGrow = (1 + (tall ? 1.9 : 2.9) * Math.pow(swell[i], 1.4)).toFixed(3);
+            w.style.setProperty('--g', swell[i].toFixed(3));
+        });
+        if (best !== pointed) { pointed = best; windows.forEach(function (w, i) { w.classList.toggle('is-near', i === best); }); }
+        play(best);
+    }
+
+    // The light belongs to the place on the screen, not to a clock: whatever stands in the middle is bright, and it dims
+    // only as far as it has been scrolled away. The film leans towards the stanza in the very middle.
+    function read() {
+        if (!reading) return;
+        const h = window.innerHeight, y = window.scrollY, range = Math.max(0, document.documentElement.scrollHeight - h), list = reading.stanzas, last = list.length - 1;
+        const from = h * (small.matches ? 0.42 : 0.24), to = h * (small.matches ? 0.78 : 0.64), soft = h * 0.2, middle = (from + to) / 2;
+        let best = 0, near = Infinity;
+        list.forEach(function (s, i) {
+            const r = s.getBoundingClientRect();
+            let lit = 1 - Math.max(0, r.top - to, from - r.bottom) / soft;
+            // the first and the last one are bright at the two ends of the page, wherever they stand
+            if (i === 0) lit = Math.max(lit, 1 - y / (h * 0.25));
+            if (i === last) lit = Math.max(lit, 1 - (range - y) / (h * 0.2));
+            s.style.setProperty('--lit', smooth(lit).toFixed(3));
+            // a stanza keeps the film until the next one is clearly nearer
+            const d = Math.max(0, r.top - middle, middle - r.bottom) - (i === reading.at ? h * 0.05 : 0);
+            if (d < near) { near = d; best = i; }
+        });
+        if (y < 20) best = 0;
+        if (y > 40 && range - y < 30) best = last;
+        if (best === reading.at) return;
+        reading.at = best;
+        // the film is wider than its half of the screen, so it can also pan
+        const shot = SHOTS[reading.id][best] || [0.5, 0.5, 1], z = shot[2], v = film(reading.i), pad = (1 - Math.min(1, wall.offsetWidth / v.offsetWidth)) * 50;
+        const move = function (f, far) { return clamp((0.5 - f) * 100 * z, -far, far).toFixed(1) + '%'; };
+        v.style.transform = 'translate(' + move(shot[0], (z - 1) * 50 + pad) + ',' + move(shot[1], (z - 1) * 50) + ') scale(' + z + ')';
+        if (best === list.length - 1) { clearTimeout(waiting); waiting = setTimeout(light, range < 60 ? 9000 : 1400, reading.id, windows[reading.i]); }
+    }
+    window.addEventListener('scroll', read, { passive: true });
+    window.addEventListener('resize', read);
+
+    // While someone reads, the bar leaves them alone with the poem; scrolling up or reaching for the top brings it back
+    let lastY = 0;
+    window.addEventListener('scroll', function () {
+        const y = window.scrollY;
+        if (Math.abs(y - lastY) < 8) return;
+        body.classList.toggle('is-reading', !!reading && y > lastY && y > 80);
+        lastY = y;
+    }, { passive: true });
+    window.addEventListener('mousemove', function (ev) { if (ev.clientY < 70) body.classList.remove('is-reading'); }, { passive: true });
+
+    // From one poem to the next: the new film dissolves over the old one while the words leave
+    let under = 0, leaving = null;
+    function dissolve(id) {
+        const i = POEMS.indexOf(id), old = windows.findIndex(function (w) { return w.classList.contains('is-open'); }), v = load(i), first = SHOTS[id][0];
+        clearTimeout(waiting);
+        clearTimeout(under);
+        reading = null;
+        body.classList.remove('is-reading');
+        poems.classList.add('is-layered', 'is-turning');
+        const words = $('.poem.is-current');
+        if (words && words.animate && !reduce.matches && !leaving) leaving = words.animate([{}, { opacity: 0, transform: 'translateY(-1.1rem)' }], { duration: 500, easing: 'cubic-bezier(0.4, 0, 0.7, 0.6)', fill: 'forwards' });
+        windows.forEach(function (w, k) {
+            w.classList.toggle('is-under', k === old);
+            w.classList.toggle('is-open', k === i);
+            w.style.setProperty('--g', k === i || k === old ? 1 : 0);
+        });
+        // it starts a little closer than it will stay
+        v.style.transition = 'none';
+        v.style.transform = 'scale(' + first[2] * 1.12 + ')';
+        void v.offsetWidth;
+        v.style.transition = '';
+        if (!still()) { const p = v.play(); if (p && p.catch) p.catch(function () {}); playing = i; }
+        under = setTimeout(function () {
+            windows.forEach(function (w, k) { if (k === i) return; w.classList.remove('is-under'); film(k).pause(); film(k).style.transform = ''; w.style.setProperty('--g', 0); });
+        }, 1700);
+    }
+
+    function openPoem(id) {
+        const i = POEMS.indexOf(id), was = reading, turned = i >= 0 && poems.classList.contains('is-turning');
+        clearTimeout(waiting);
+        poems.classList.remove('is-turning');
+        if (leaving) { leaving.cancel(); leaving = null; }
+        if (turned) {
+            $$('.poem').forEach(function (p) { p.classList.toggle('is-current', p.id === id); });
+            windows.forEach(function (w, k) { w.style.flexGrow = k === i ? 1 : 0; swell[k] = k === i ? 1 : 0; });
+            begin(id, i);
+            return document.getElementById(id);
+        }
+        clearTimeout(under);
+        poems.classList.remove('is-layered');
+        reading = null;
+        pointed = -1;
+        body.classList.remove('is-reading');
+        poems.classList.toggle('is-poem', i >= 0);
+        $$('.poem').forEach(function (p) { p.classList.toggle('is-current', p.id === id); });
+        windows.forEach(function (w, k) {
+            w.classList.remove('is-near', 'is-under');
+            w.classList.toggle('is-open', k === i);
+            w.tabIndex = i >= 0 ? -1 : 0;
+            film(k).style.transform = '';
+            if (i < 0) { w.removeAttribute('aria-hidden'); return; }
+            w.setAttribute('aria-hidden', 'true');
+            w.style.flexGrow = k === i ? 1 : 0;
+            w.style.setProperty('--g', k === i ? 1 : 0);
+            swell[k] = k === i ? 1 : 0;
+        });
+        if (i < 0) {
+            run(wallStep);
+            if (was && !small.matches && !reduce.matches && wall.animate) wall.animate([{ top: 0, width: '41vw', height: '100vh' }, {}], { duration: 900, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+            // have all five ready, so pointing at one starts it at once
+            setTimeout(function () { if (poems.classList.contains('is-shown')) windows.forEach(function (w, k) { load(k); }); }, 1500);
+            return null;
+        }
+        run(null);
+        play(i);
+        begin(id, i);
+        return document.getElementById(id);
+    }
+    function begin(id, i) {
+        reading = { id: id, i: i, stanzas: $$('#' + id + ' .stanza'), at: null };
+        setTimeout(read, 60);
+        // the film after this one is ready before it is asked for
+        setTimeout(function () { if (reading && reading.id === id) { const k = (i + 1) % POEMS.length; load(k).load(); } }, 2500);
+    }
+
+    // ---------- Research ----------
+
+    const research = $('.research'), stage = $('.stage'), stories = $$('.story');
+    const parts = [$('.research-head')].concat(stories, $('.research-end'));
+    const photos = {};
+    let part = null, told = 0, peek = null;
+
+    // The photograph of a part. The first page and the last one look at the galaxy of the first paper from further away.
+    function photo(p) {
+        const s = stories.indexOf(p) >= 0 ? p : stories[0], id = s.id;
+        if (!photos[id]) {
+            const img = photos[id] = new Image();
+            img.alt = '';
+            img.style.cssText = 'object-position: ' + s.dataset.at;
+            img.src = 'images/research/' + id + '.webp';
+            stage.appendChild(img);
+            void img.offsetWidth;
+        }
+        return photos[id];
+    }
+    const credit = $('.stage-credit');
+    function show(img, story) {
+        Object.keys(photos).forEach(function (k) { photos[k].classList.toggle('is-on', photos[k] === img); });
+        stage.classList.toggle('is-near', story === stories[0] && !peek);
+        credit.innerHTML = $('.credit', story || stories[0]).innerHTML;
+    }
+    // on the first page, pointing at a work shows its photograph
+    $$('.works a').forEach(function (a) {
+        const s = document.getElementById(a.hash.slice(1));
+        const on = function () { if (small.matches || research.classList.contains('is-turning')) return; peek = s; show(photo(s), s); };
+        const off = function () { if (peek !== s) return; peek = null; if (part) show(photo(part), stories.indexOf(part) >= 0 ? part : null); follow(); };
+        a.addEventListener('mouseenter', on);
+        a.addEventListener('focus', on);
+        a.addEventListener('mouseleave', off);
+        a.addEventListener('blur', off);
+    });
+    // which part is being read
+    function follow() {
+        if (peek) return;
+        if (!research.classList.contains('is-shown') || research.classList.contains('is-turning')) return;
+        const line = window.innerHeight * (small.matches ? 0.72 : 0.55);
+        let now = parts[0];
+        parts.forEach(function (p) { if (p.getBoundingClientRect().top <= line) now = p; });
+        if (now === part) return;
+        part = now;
+        const img = photo(part), i = parts.indexOf(part), story = stories.indexOf(part) >= 0 ? part : null;
+        show(img, story);
+        clearTimeout(waiting);
+        clearTimeout(told);
+        // once someone stays, the address says where they are, and its light is theirs
+        told = setTimeout(function () {
+            if (!research.classList.contains('is-open')) return;
+            history.replaceState(null, '', '#' + (story || research).id);
+            window.nameSection(research, story);
+            if (parts[i + 1]) photo(parts[i + 1]);
+        }, 350);
+        if (story) waiting = setTimeout(light, 2600, story.id, stage);
+    }
+    window.addEventListener('scroll', follow, { passive: true });
+    window.addEventListener('resize', follow);
+
+    let settle = function () {};
+    function openStory(item) {
+        peek = null;
+        research.classList.remove('is-turning');
+        const place = function () { return item ? Math.round(item.getBoundingClientRect().top + window.scrollY - (small.matches ? window.innerHeight * 0.26 : 0)) : 0; }, top = place();
+        window.scrollTo(0, top);
+        // the words above may still change size once the page is open and its letters have arrived
+        settle = function () { if (research.classList.contains('is-shown') && Math.abs(window.scrollY - top) < 3) window.scrollTo(0, place()); };
+        if (document.fonts) document.fonts.ready.then(settle);
+        part = null;
+        follow();
+        run(stageStep);
+        return item;
+    }
+    // the photograph leans a little towards the hand, and drifts as the words pass
+    const lean = { x: 0, y: 0, s: 0 };
+    function stageStep(dt) {
+        if (still() || small.matches) { stage.style.transform = ''; return; }
+        const k = 1 - Math.exp(-dt * 2.2), r = part ? part.getBoundingClientRect() : { top: 0, height: 1 };
+        lean.x += ((hand.on ? hand.x / window.innerWidth - 0.5 : 0) - lean.x) * k;
+        lean.y += ((hand.on ? hand.y / window.innerHeight - 0.5 : 0) - lean.y) * k;
+        lean.s += (clamp(r.top / window.innerHeight, -0.6, 0.6) - lean.s) * k;
+        stage.style.transform = 'translate3d(' + (-lean.x * 22).toFixed(1) + 'px,' + (-lean.y * 16 + lean.s * 26).toFixed(1) + 'px,0) scale(1.08)';
+    }
+    // A link to another part of the same page: the words step aside instead of rushing past
+    document.addEventListener('click', function (ev) {
+        const a = ev.target.closest('a[href^="#"]');
+        if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || !research.classList.contains('is-open')) return;
+        const to = document.getElementById(a.hash.slice(1));
+        if (!to || !research.contains(to)) return;
+        ev.preventDefault();
+        history.pushState(null, '', a.hash);
+        window.dispatchEvent(new Event('hashchange'));
+    });
+    $$('.cite').forEach(function (b) {
+        const words = b.textContent;
+        b.addEventListener('click', function () {
+            const done = function (t) { b.textContent = t; setTimeout(function () { b.textContent = words; }, 2600); };
+            navigator.clipboard.writeText(b.dataset.cite).then(function () { done('Copied'); }, function () { done('Could not copy it'); });
+        });
+    });
+
+    // The arrow keys turn to the next poem
+    document.addEventListener('keydown', function (ev) {
+        if (ev.altKey || ev.ctrlKey || ev.metaKey || !reading || /^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
+        const way = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+        if (way) { ev.preventDefault(); location.hash = '#' + POEMS[(reading.i + way + POEMS.length) % POEMS.length]; }
+    });
+
+    // ---------- The vault ----------
+
+    const vault = $('.vault'), orbit = $('.orbit'), box = $('.constellation'), go = $('.vault-go a');
+    const dots = ALL.map(function (id) {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#' + id;
+        a.innerHTML = '<span></span>';
+        $('span', a).textContent = label(id);
+        li.appendChild(a);
+        orbit.appendChild(li);
+        return { li: li, a: a, id: id };
+    });
+
+    function fillVault() {
+        const left = ALL.filter(function (id) { return found.indexOf(id) < 0; });
+        dots.forEach(function (d) {
+            const has = found.indexOf(d.id) >= 0;
+            d.a.classList.toggle('is-found', has);
+            d.a.setAttribute('aria-label', label(d.id) + (has ? ', found' : ', not found yet'));
+        });
+        $('.vault-lead').textContent = left.length ? 'Nothing gets out until you have seen everything.' : 'You found every light.';
+        $('.vault-how').hidden = !left.length;
+        $('.vault-count').textContent = !found.length ? 'None found yet.' : left.length ? 'You have found ' + found.length + ', so ' + left.length + (left.length === 1 ? ' is' : ' are') + ' still out there.' : 'The vault can open now.';
+        go.textContent = !left.length ? 'Open the vault' : found.length ? 'Take me to one I haven’t seen' : 'Find the first one';
+        go.href = left.length ? '#' + left[Math.floor(Math.random() * left.length)] : '#cosmic-vault';
+    }
+    // the lights circle the hole in the plane of its disc; the ones passing behind it go dark
+    function orbitStep(dt, now) {
+        const w = window.innerWidth, h = window.innerHeight, p = window.BlackHole.place(w, h), zoom = p.zoom, words = $('.vault-text').getBoundingClientRect();
+        const cx = w / 2 + p.x * w, cy = h / 2 - p.y * h, t = still() ? 0 : now * 0.035, c = Math.cos(0.2), s = Math.sin(0.2);
+        dots.forEach(function (d, i) {
+            const a = i / dots.length * Math.PI * 2 + t, R = (0.5 + 0.075 * (i % 3)) * h * zoom, x = R * Math.cos(a), y = R * 0.2 * Math.sin(a), behind = Math.sin(a) < 0 && Math.abs(x) < 0.23 * h * zoom;
+            const X = cx + x * c - y * s, Y = cy + x * s + y * c, over = X < words.right + 24 && Y > words.top - 24 && Y < words.bottom + 24;
+            d.li.style.transform = 'translate(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px) scale(' + (0.85 + 0.25 * Math.sin(a)).toFixed(3) + ')';
+            d.li.style.opacity = over ? 0 : behind ? 0.12 : 0.55 + 0.225 * (Math.sin(a) + 1);
+            d.li.style.visibility = over ? 'hidden' : '';
+        });
+    }
+    function closeVault() { vault.classList.remove('is-unlocked'); box.hidden = true; }
+    go.addEventListener('click', function (ev) {
+        if (found.length < ALL.length) return;
+        ev.preventDefault();
+        vault.classList.add('is-unlocked');
+        box.hidden = false;
+        $('h3', box).focus({ preventScroll: true });
+        const start = performance.now();
+        const grow = function (now) {
+            if (box.hidden) return;
+            const p = reduce.matches ? 1 : clamp((now - start) / 5200, 0, 1);
+            draw(p);
+            if (p < 1) requestAnimationFrame(grow);
+        };
+        grow(start);
+    });
+
+    // Every visited place is a star. Where it lands (both ways from 0 to 1) depends on what was found, and in which order.
+    function stars() {
+        let seed = found.reduce(function (s, id, i) { return (s * 31 + ALL.indexOf(id) * 7 + i + 3) % 2147483646; }, 17) + 1;
+        const rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }, pts = [];
+        // every star has a height of its own, so no name lies over another
+        const rows = found.map(function (id, i) { return (i + 0.5) / found.length; });
+        found.forEach(function () {
+            let best = null, score = -Infinity;
+            // of two dozen places, the one with room around it that is not too far from the last star
+            for (let k = 0; k < 24; k++) {
+                const p = [rnd(), rows[Math.floor(rnd() * rows.length)]], prev = pts[pts.length - 1];
+                const room = pts.reduce(function (m, q) { return Math.min(m, Math.hypot((p[0] - q[0]) * 0.8, (p[1] - q[1]) * 1.3)); }, 0.24);
+                const good = room - (prev ? 0.22 * Math.hypot(p[0] - prev[0], p[1] - prev[1]) : 0);
+                if (good > score) { score = good; best = p; }
+            }
+            rows.splice(rows.indexOf(best[1]), 1);
+            pts.push(best);
+        });
+        return pts;
+    }
+    // into the box at x, y, w by h; p is how far the drawing has come, k the size of things
+    function paint(g, x, y, w, h, p, k) {
+        const pts = stars().map(function (q) { return [x + q[0] * w, y + q[1] * h]; }), at = p * (pts.length + 0.6);
+        pts.forEach(function (q, i) {
+            const on = smooth(at - i), poem = found[i].indexOf('poem') === 0, r = (poem ? 4.4 : 3.2) * k * on, a = pts[i - 1];
+            if (!on) return;
+            if (a) {
+                g.strokeStyle = 'rgba(233,188,178,' + 0.5 * on + ')';
+                g.lineWidth = 1.2 * k;
+                g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(a[0] + (q[0] - a[0]) * on, a[1] + (q[1] - a[1]) * on); g.stroke();
+            }
+            const halo = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], r * 4);
+            halo.addColorStop(0, 'rgba(255,214,200,0.5)');
+            halo.addColorStop(1, 'rgba(255,214,200,0)');
+            g.fillStyle = halo;
+            g.beginPath(); g.arc(q[0], q[1], r * 4, 0, Math.PI * 2); g.fill();
+            g.fillStyle = poem ? '#ffe3d8' : '#fff6f1';
+            g.beginPath(); g.arc(q[0], q[1], r, 0, Math.PI * 2); g.fill();
+            if (k < 1) return;                 // on a phone the stars speak for themselves
+            g.globalAlpha = on;
+            g.fillStyle = '#d9b3aa';
+            g.font = 15 * k + 'px Jost, sans-serif';
+            const left = q[0] + 20 * k + g.measureText(label(found[i])).width > x + w;
+            g.textAlign = left ? 'right' : 'left';
+            g.fillText(label(found[i]), q[0] + (left ? -13 : 13) * k, q[1] + 5 * k);
+            g.globalAlpha = 1;
+        });
+    }
+    function draw(p) {
+        const c = $('canvas', box), d = Math.min(2, window.devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight, g = c.getContext('2d');
+        const words = $('.constellation-text').getBoundingClientRect(), beside = w > 700 && w > h * 0.9, x = beside ? words.right + 50 : 0.1 * w;
+        c.width = w * d;
+        c.height = h * d;
+        g.scale(d, d);
+        if (beside) paint(g, x, 0.17 * h, w * 0.94 - x, 0.68 * h, p, 1);
+        else paint(g, x, 0.14 * h, 0.8 * w, words.top - 0.14 * h - 30, p, 0.8);
+    }
+    window.addEventListener('resize', function () { if (!box.hidden) draw(1); });
+    $('.constellation-save').addEventListener('click', function () {
+        const c = document.createElement('canvas'), w = c.width = 1600, h = c.height = 1000, g = c.getContext('2d');
+        g.fillStyle = '#1c1a1f';
+        g.fillRect(0, 0, w, h);
+        for (let i = 0; i < 420; i++) {
+            g.fillStyle = 'rgba(255,246,241,' + (Math.random() * 0.35).toFixed(3) + ')';
+            g.beginPath(); g.arc(Math.random() * w, Math.random() * h, Math.random() * 1.5, 0, 7); g.fill();
+        }
+        paint(g, 130, 240, w - 260, h - 400, 1, 1.5);
+        g.textAlign = 'left';
+        g.fillStyle = '#fff6f1';
+        g.font = '600 46px Fraunces, serif';
+        g.fillText('The constellation I drew', 70, 100);
+        g.fillStyle = '#c39a92';
+        g.font = '24px Jost, sans-serif';
+        g.fillText('in the sky of Pawana Shettigar, ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 70, 140);
+        g.fillText('pawanashettigar.github.io', 70, h - 60);
+        c.toBlob(function (b) {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(b);
+            a.download = 'my-constellation.png';
+            a.click();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+        });
+    });
+    $('.constellation-again').addEventListener('click', function () {
+        found = [];
+        try { localStorage.removeItem('lights'); } catch (e) {}
+        count();
+        closeVault();
+        fillVault();
+        $('h2', vault).focus({ preventScroll: true });
+    });
+
+    // ---------- There is more below ----------
+
+    const hint = $('.scroll-hint'), more = $('button', hint);
+    let soon = 0;
+    function tell() {
+        const open = $('.section.is-open'), far = document.documentElement.scrollHeight - window.innerHeight;
+        const words = !open || far < 120 || window.scrollY > 24 ? '' : open === research ? 'Scroll to read them one by one' : open === poems ? (reading ? 'Scroll to read the poem' : '') : open.id === 'CV' ? 'Scroll to read on' : '';
+        clearTimeout(soon);
+        if (!words) { hint.classList.remove('is-on'); return; }
+        soon = setTimeout(function () { hint.hidden = false; more.textContent = words; void hint.offsetWidth; hint.classList.add('is-on'); }, 700);
+    }
+    more.addEventListener('click', function () {
+        const go = open => window.scrollBy({ top: open, behavior: still() ? 'auto' : 'smooth' });
+        go(research.classList.contains('is-open') ? stories[0].getBoundingClientRect().top - (small.matches ? window.innerHeight * 0.26 : 0) : window.innerHeight * 0.55);
+    });
+    window.addEventListener('scroll', tell, { passive: true });
+    window.addEventListener('resize', tell);
+
+    // ---------- What sections.js calls ----------
+
+    // another poem or project in the open section is about to be shown: how long the words need to leave
+    function turn(section, item) {
+        if (section === poems && item && poems.classList.contains('is-poem') && !(reading && reading.id === item.id)) { dissolve(item.id); return 520; }
+        if (section === research) { clearTimeout(told); clearTimeout(waiting); research.classList.add('is-turning'); return 360; }
+        return 0;
+    }
+    // a section has just been shown, or another poem or project in it was chosen: returns what is open now
+    function enter(section, item) {
+        if (section === poems) return openPoem(item && item.id);
+        if (section === research) return openStory(item);
+        if (section === vault) { closeVault(); fillVault(); run(orbitStep); }
+        return null;
+    }
+    function leave() {
+        run(null);
+        clearTimeout(waiting);
+        play(-1);
+        clearTimeout(told);
+        clearTimeout(under);
+        clearTimeout(soon);
+        hint.classList.remove('is-on');
+        settle = function () {};
+        reading = part = null;
+        poems.classList.remove('is-poem', 'is-layered', 'is-turning');
+        research.classList.remove('is-turning');
+        if (leaving) { leaving.cancel(); leaving = null; }
+        windows.forEach(function (w, k) { w.classList.remove('is-under'); film(k).pause(); });
+        body.classList.remove('is-reading');
+    }
+    // the pause button stops the films too
+    new MutationObserver(function () {
+        if (!poems.classList.contains('is-shown')) return;
+        if (still()) play(-1); else if (reading) play(reading.i);
+    }).observe(body, { attributes: true, attributeFilter: ['class'] });
+
+    return { enter: enter, turn: turn, leave: leave, settled: function () { settle(); read(); tell(); } };
+})();
