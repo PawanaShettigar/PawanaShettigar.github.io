@@ -114,6 +114,14 @@ window.Explore = (function () {
 
     // The windows swell towards the hand, the nearest one most, and that one comes alive
     function wallStep(dt, now) {
+        // on a phone the list simply scrolls, and the film nearest the middle of the screen plays
+        if (small.matches) {
+            let near = 0, d = Infinity;
+            windows.forEach(function (w, i) { const b = w.getBoundingClientRect(), m = Math.abs((b.top + b.bottom) / 2 - window.innerHeight * 0.52); if (m < d) { d = m; near = i; } });
+            if (near !== pointed) { pointed = near; windows.forEach(function (w, i) { w.classList.toggle('is-near', i === near); w.style.setProperty('--g', i === near ? 1 : 0); }); }
+            play(near);
+            return;
+        }
         const r = wall.getBoundingClientRect(), tall = small.matches, base = (tall ? r.height : r.width) / windows.length;
         const inside = hand.on && hand.y > r.top && hand.y < r.bottom, p = tall ? hand.y : hand.x;
         const focus = windows.findIndex(function (w) { return w === document.activeElement && w.matches(':focus-visible'); });
@@ -141,7 +149,7 @@ window.Explore = (function () {
     function read() {
         if (!reading) return;
         const h = window.innerHeight, y = window.scrollY, range = Math.max(0, document.documentElement.scrollHeight - h), list = reading.stanzas, last = list.length - 1;
-        const from = h * (small.matches ? 0.42 : 0.24), to = h * (small.matches ? 0.78 : 0.64), soft = h * 0.2, middle = (from + to) / 2;
+        const from = h * (small.matches ? 0.2 : 0.24), to = h * (small.matches ? 0.72 : 0.64), soft = h * 0.2, middle = (from + to) / 2;
         let best = 0, near = Infinity;
         list.forEach(function (s, i) {
             const r = s.getBoundingClientRect();
@@ -166,6 +174,16 @@ window.Explore = (function () {
     }
     window.addEventListener('scroll', read, { passive: true });
     window.addEventListener('resize', read);
+
+    // On a phone the picture starts above the words and then steps back behind them, so the whole screen is for reading
+    const homeFilm = document.getElementById('bg-video');
+    function stepBack() {
+        const intro = body.dataset.section === 'intro' && body.classList.contains('is-article-visible'), k = small.matches ? clamp(window.scrollY / (window.innerHeight * 0.3), 0, 1) : 0;
+        wall.style.opacity = small.matches && poems.classList.contains('is-poem') ? (1 - 0.86 * k).toFixed(3) : '';
+        homeFilm.style.opacity = small.matches && intro ? (1 - 0.88 * k).toFixed(3) : '';
+        body.classList.toggle('is-down', small.matches && window.scrollY > 60);
+    }
+    window.addEventListener('scroll', stepBack, { passive: true });
 
     // While someone reads, the bar leaves them alone with the poem; scrolling up or reaching for the top brings it back
     let lastY = 0;
@@ -237,7 +255,7 @@ window.Explore = (function () {
             run(wallStep);
             if (was && !small.matches && !reduce.matches && wall.animate) wall.animate([{ top: 0, width: '41vw', height: '100vh' }, {}], { duration: 900, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
             // have all five ready, so pointing at one starts it at once
-            setTimeout(function () { if (poems.classList.contains('is-shown')) windows.forEach(function (w, k) { load(k); }); }, 1500);
+            if (!small.matches) setTimeout(function () { if (poems.classList.contains('is-shown')) windows.forEach(function (w, k) { load(k); }); }, 1500);
             return null;
         }
         run(null);
@@ -272,6 +290,19 @@ window.Explore = (function () {
         }
         return photos[id];
     }
+    // on a phone every part carries its own photograph, above its words
+    function pictures() {
+        if (!small.matches || $('.story-photo')) return;
+        parts.slice(0, -1).forEach(function (p) {
+            const s = stories.indexOf(p) >= 0 ? p : stories[0], img = new Image();
+            img.className = 'story-photo';
+            img.alt = p === s ? s.dataset.alt : '';
+            img.loading = p === parts[0] ? 'eager' : 'lazy';
+            img.style.cssText = 'object-position: ' + s.dataset.at;
+            img.src = 'images/research/' + s.id + '.webp';
+            p.insertBefore(img, p.firstChild);
+        });
+    }
     const credit = $('.stage-credit');
     function show(img, story) {
         Object.keys(photos).forEach(function (k) { photos[k].classList.toggle('is-on', photos[k] === img); });
@@ -292,13 +323,13 @@ window.Explore = (function () {
     function follow() {
         if (peek) return;
         if (!research.classList.contains('is-shown') || research.classList.contains('is-turning')) return;
-        const line = window.innerHeight * (small.matches ? 0.72 : 0.55);
+        const line = window.innerHeight * 0.55;
         let now = parts[0];
         parts.forEach(function (p) { if (p.getBoundingClientRect().top <= line) now = p; });
         if (now === part) return;
         part = now;
-        const img = photo(part), i = parts.indexOf(part), story = stories.indexOf(part) >= 0 ? part : null;
-        show(img, story);
+        const i = parts.indexOf(part), story = stories.indexOf(part) >= 0 ? part : null;
+        if (!small.matches) show(photo(part), story);
         clearTimeout(waiting);
         clearTimeout(told);
         // once someone stays, the address says where they are, and its light is theirs
@@ -306,18 +337,20 @@ window.Explore = (function () {
             if (!research.classList.contains('is-open')) return;
             history.replaceState(null, '', '#' + (story || research).id);
             window.nameSection(research, story);
-            if (parts[i + 1]) photo(parts[i + 1]);
+            if (parts[i + 1] && !small.matches) photo(parts[i + 1]);
         }, 350);
-        if (story) waiting = setTimeout(light, 2600, story.id, stage);
+        if (story) waiting = setTimeout(light, 2600, story.id, small.matches ? $('.story-photo', story) || story : stage);
     }
     window.addEventListener('scroll', follow, { passive: true });
     window.addEventListener('resize', follow);
+    small.addEventListener('change', function () { stepBack(); if (research.classList.contains('is-shown')) { pictures(); part = null; follow(); } });
 
     let settle = function () {};
     function openStory(item) {
         peek = null;
         research.classList.remove('is-turning');
-        const place = function () { return item ? Math.round(item.getBoundingClientRect().top + window.scrollY - (small.matches ? window.innerHeight * 0.26 : 0)) : 0; }, top = place();
+        pictures();
+        const place = function () { return item ? Math.round(item.getBoundingClientRect().top + window.scrollY) : 0; }, top = place();
         window.scrollTo(0, top);
         // the words above may still change size once the page is open and its letters have arrived
         settle = function () { if (research.classList.contains('is-shown') && Math.abs(window.scrollY - top) < 3) window.scrollTo(0, place()); };
@@ -522,7 +555,7 @@ window.Explore = (function () {
     }
     more.addEventListener('click', function () {
         const go = open => window.scrollBy({ top: open, behavior: still() ? 'auto' : 'smooth' });
-        go(research.classList.contains('is-open') ? stories[0].getBoundingClientRect().top - (small.matches ? window.innerHeight * 0.26 : 0) : window.innerHeight * 0.55);
+        go(research.classList.contains('is-open') ? stories[0].getBoundingClientRect().top : window.innerHeight * 0.55);
     });
     window.addEventListener('scroll', tell, { passive: true });
     window.addEventListener('resize', tell);
@@ -556,7 +589,8 @@ window.Explore = (function () {
         research.classList.remove('is-turning');
         if (leaving) { leaving.cancel(); leaving = null; }
         windows.forEach(function (w, k) { w.classList.remove('is-under'); film(k).pause(); });
-        body.classList.remove('is-reading');
+        body.classList.remove('is-reading', 'is-down');
+        wall.style.opacity = homeFilm.style.opacity = '';
     }
     // the pause button stops the films too
     new MutationObserver(function () {
@@ -564,5 +598,5 @@ window.Explore = (function () {
         if (still()) play(-1); else if (reading) play(reading.i);
     }).observe(body, { attributes: true, attributeFilter: ['class'] });
 
-    return { enter: enter, turn: turn, leave: leave, settled: function () { settle(); read(); tell(); } };
+    return { enter: enter, turn: turn, leave: leave, settled: function () { settle(); read(); tell(); stepBack(); } };
 })();

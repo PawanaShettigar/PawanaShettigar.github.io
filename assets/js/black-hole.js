@@ -104,7 +104,7 @@ window.BlackHole = (function () {
         let stop = false, last = null, drawn = 0, shape = '';
         const draw = function () {
             const w = canvas.clientWidth, h = canvas.clientHeight;
-            const scale = Math.min(1, Math.sqrt(520000 / (w * h)));          // never more pixels than a small laptop can trace smoothly
+            const scale = Math.min(1, Math.sqrt((window.matchMedia('(pointer: coarse)').matches ? 150000 : 520000) / (w * h)));          // never more pixels than a small laptop, or a phone, can trace smoothly
             shape = w + 'x' + h;
             canvas.width = Math.round(w * scale);
             canvas.height = Math.round(h * scale);

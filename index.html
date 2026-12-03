@@ -10,8 +10,8 @@
 		<meta charset="utf-8"/>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#1c1a1f" />
-		<link rel="stylesheet" href="assets/css/main.css?v=sections" />
-		<link rel="stylesheet" href="assets/css/sections.css?v=1" />
+		<link rel="stylesheet" href="assets/css/main.css?v=sections2" />
+		<link rel="stylesheet" href="assets/css/sections.css?v=2" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,7 +85,7 @@
 <article id="CV" class="section cv" data-title="CV">
 	<header class="section-head">
 		<h2 tabindex="-1">CV</h2>
-		<p>Second-year physics student in Mumbai, working on galaxies, planets and the people we send to space.</p>
+		<p>Second-year physics student, working on galaxies, planets and the people we send to space.</p>
 		<p><a class="button" href="#contact" data-note="cv">Ask me for the full CV</a></p>
 	</header>
 	<div class="cv-body">
@@ -659,10 +659,10 @@
 			</button>
 
 		<!-- Scripts -->
-			<script src="assets/js/black-hole.js?v=1"></script>
-			<script src="assets/js/explore.js?v=1"></script>
-			<script src="assets/js/sections.js?v=1"></script>
-			<script src="assets/js/astronaut.js?v=1"></script>
+			<script src="assets/js/black-hole.js?v=2"></script>
+			<script src="assets/js/explore.js?v=2"></script>
+			<script src="assets/js/sections.js?v=2"></script>
+			<script src="assets/js/astronaut.js?v=2"></script>
 
 <script>
 // =========================================
@@ -930,6 +930,8 @@
 
     function openSky(y0, y1) {
         const vw = window.innerWidth, vh = window.innerHeight;
+        // upright screens: the scene is a film of its own at the top, and the sky below it is open from side to side
+        if (!wide.matches) return [12, vw - 12];
         const full = Math.max(vh, vw * OUTLINE.h / OUTLINE.w), aspect = OUTLINE.w / OUTLINE.h;
         const small = wide.matches ? Math.min(0.85 * vh, 0.5 * vw) : full;
         const fullLeft = (vw - full * aspect) / 2, smallLeft = wide.matches ? vw - small * aspect : fullLeft;
@@ -1137,7 +1139,7 @@
     function placeFooter() {
         [footIcons, footCopy].forEach(function (el) { el.style.removeProperty('--slide'); });
         const v = names[4].getBoundingClientRect(), c = names[5].getBoundingClientRect();
-        const target = (v.left + v.right + c.left + c.right) / 4;
+        const target = wide.matches ? (v.left + v.right + c.left + c.right) / 4 : window.innerWidth / 2;
         const links = footIcons.querySelectorAll('a');
         const rows = [[footIcons, inside(links[0], links[links.length - 1])], [footCopy, inside(footCopy.firstChild, footCopy.lastChild)]];
         rows.map(function (q) {
@@ -1494,7 +1496,15 @@
         });
     }
 
-    window.addEventListener('resize', schedule);
+    // on a phone the browser's own bars come and go, which is no reason to lay the sky out again
+    let seenW = window.innerWidth, seenH = window.innerHeight;
+    window.addEventListener('resize', function () {
+        const bars = !wide.matches && window.innerWidth === seenW && Math.abs(window.innerHeight - seenH) < 160;
+        if (bars) return;
+        seenW = window.innerWidth;
+        seenH = window.innerHeight;
+        schedule();
+    });
     // run once the typefaces are in, and again after the page's opening reveal has settled
     if (document.fonts && document.fonts.load) {
         document.fonts.ready.then(schedule);
