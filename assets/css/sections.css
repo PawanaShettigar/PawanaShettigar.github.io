@@ -2275,7 +2275,7 @@ body #footer .copyright .licence a:hover {
     color: #ffc2dc !important;
 }
 
-/* ---------- Phones, home screen: Saturn's rings above the name, the menu below in three level pairs ---------- */
+/* ---------- Phones, home screen: Saturn's rings above the name, the menu below on the galaxy's arms ---------- */
 /* Only the lower half of Saturn and its rings show, as a soft arc across the top (the astronaut waits in the Intro).
    The film is drawn larger and moved, so that part of it fills the width; the names are placed by the script. */
 @media (max-aspect-ratio: 6/5) {
@@ -2313,5 +2313,39 @@ body #footer .copyright .licence a:hover {
 @media (max-aspect-ratio: 6/5) and (min-width: 737px) {
     body #wrapper {
         padding-top: 46vw;
+    }
+}
+
+/* ---------- A phone held sideways, or any short wide window: the home screen still fits without scrolling ---------- */
+/* The footer's two lines sit closer, as they do on an upright phone; the script lets the menu be a little
+   shorter and its names a little smaller (the size they have on an upright phone) */
+@media (min-aspect-ratio: 6/5) and (max-height: 520px) {
+    body.has-scene-layout #wrapper {
+        padding-top: 0.75rem;
+        padding-bottom: 0.5rem;
+    }
+
+    /* the name and tagline start a little smaller, so they leave the menu more height */
+    body.has-scene-layout #header .content h1 {
+        font-size: var(--name-size, min(4.8rem, 11vh));
+    }
+
+    body.has-scene-layout #header .content p.typewriter {
+        line-height: 1.4;
+    }
+
+    body.has-scene-layout #footer {
+        margin-top: 0.4rem;
+    }
+
+    body.has-scene-layout #footer ul.icons {
+        margin: 0;
+    }
+
+    body.has-scene-layout #footer .copyright {
+        margin: 0.35rem auto 0;
+        font-size: 0.62rem;
+        line-height: 1.6;
+        letter-spacing: 0.03rem;
     }
 }

@@ -35,3 +35,44 @@
 		opacity: 1;
 		margin: 4rem 0 0 0;
 	}
+
+/* Sections, with scripts turned off: each menu name still opens its section (the browser shows the section
+   the address points to, or the one holding it, such as a single poem), and the browser's back button returns
+   to the home screen */
+
+	html body #main[hidden] {
+		display: block;
+	}
+
+	html body #main .section:target,
+	html body #main .section:has(:target) {
+		display: block;
+		opacity: 1;
+		margin: 0;
+	}
+
+	html body:has(#main :target) #header,
+	html body:has(#main :target) #footer {
+		display: none;
+	}
+
+	html body:has(#main :target) #wrapper {
+		display: block;
+		padding: 0;
+	}
+
+	/* a poem shows on its own, at the top of the page */
+	html body #main .section,
+	html body #main .poem {
+		scroll-margin-top: 0;
+	}
+
+	html body #main .poem:target {
+		display: block;
+		padding: clamp(6rem, 15svh, 9rem) var(--side) 6rem;
+	}
+
+	html body #main .section:has(.poem:target) .windows,
+	html body #main .section:has(.poem:target) .poems-head {
+		display: none;
+	}
