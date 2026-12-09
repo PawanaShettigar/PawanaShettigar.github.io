@@ -2260,3 +2260,58 @@ body.in-section {
         bottom: 0.9rem;
     }
 }
+
+/* ---------- The licence line: as easy to read as the line above it, a little smaller ---------- */
+body #footer .copyright .licence {
+    font-size: 0.9em;
+}
+
+body #footer .copyright .licence,
+body #footer .copyright .licence a {
+    color: rgba(243, 221, 230, 0.72) !important;
+}
+
+body #footer .copyright .licence a:hover {
+    color: #ffc2dc !important;
+}
+
+/* ---------- Phones, home screen: Saturn's rings above the name, the menu below in three level pairs ---------- */
+/* Only the lower half of Saturn and its rings show, as a soft arc across the top (the astronaut waits in the Intro).
+   The film is drawn larger and moved, so that part of it fills the width; the names are placed by the script. */
+@media (max-aspect-ratio: 6/5) {
+    body:not([data-section="intro"]) #bg-video {
+        height: 46vw;
+        -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, #000 55%, transparent 96%);
+        mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, #000 55%, transparent 96%);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+    }
+
+    body:not([data-section="intro"]) #bg-video video {
+        inset: auto;
+        top: -52vw;
+        left: 0;
+        width: 182.9vw;
+        height: 102.9vw;
+    }
+
+    body #wrapper {
+        padding-top: 40vw;
+    }
+
+    body #header nav {
+        margin-top: 1rem;
+    }
+
+    /* a little smaller than on a wide screen, so the galaxy around them has room */
+    body #header nav ul li a {
+        font-size: var(--menu-size, min(6vw, 1.75rem));
+    }
+}
+
+/* an upright tablet sets the name larger: it starts where Saturn's fade ends */
+@media (max-aspect-ratio: 6/5) and (min-width: 737px) {
+    body #wrapper {
+        padding-top: 46vw;
+    }
+}

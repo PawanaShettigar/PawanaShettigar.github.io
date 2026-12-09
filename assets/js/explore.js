@@ -96,6 +96,12 @@ window.Explore = (function () {
         'poem-5': [[0.42, 0.5, 1], [0.3, 0.6, 1.3], [0.3, 0.6, 1.4], [0.5, 0.48, 1.3], [0.5, 0.5, 1.05], [0.4, 0.55, 1.2], [0.3, 0.6, 1.2], [0.5, 0.46, 1.35], [0.68, 0.38, 1.3], [0.5, 0.5, 1.05], [0.68, 0.36, 1.35], [0.7, 0.34, 1.5]]
     };
 
+    // the poems' pictures wait until the home page has opened, so they never slow it down
+    function posters() {
+        $$('video[data-poster]').forEach(function (v) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); });
+    }
+    window.addEventListener('load', function () { setTimeout(posters, 2500); });
+
     function load(i) {
         const v = film(i);
         if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); v.preload = 'auto'; }
@@ -570,6 +576,7 @@ window.Explore = (function () {
     }
     // a section has just been shown, or another poem or project in it was chosen: returns what is open now
     function enter(section, item) {
+        posters();
         if (section === poems) return openPoem(item && item.id);
         if (section === research) return openStory(item);
         if (section === vault) { closeVault(); fillVault(); run(orbitStep); }

@@ -23,12 +23,14 @@
             vec2 p = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) / size * vec2(1280.0, 720.0);
             // the whole head moves a little, and the neck holds it
             vec2 d = (p - helmet) / R;
-            float f = (1.0 - smoothstep(0.95, 1.8, length(d))) * (1.0 - smoothstep(0.2, 0.9, dot(d, vec2(0.72, 0.69))));
+            // the arm that crosses in front of the visor's lower edge is not part of the head: it stays where it is
+            float arm = 1.0 - smoothstep(0.4, 0.62, d.y);
+            float f = (1.0 - smoothstep(0.95, 1.8, length(d))) * (1.0 - smoothstep(0.2, 0.9, dot(d, vec2(0.72, 0.69)))) * arm;
             p += vec2(-yaw * 14.0, nod * 10.0) * f;
             d = (p - helmet) / R;
             float r = length(d);
             if (r < 1.12) {
-                float collar = 1.0 - smoothstep(0.22, 0.62, dot(d, vec2(0.72, 0.69)));
+                float collar = (1.0 - smoothstep(0.22, 0.62, dot(d, vec2(0.72, 0.69)))) * arm;
                 // up and down: the helmet turns in its own outline
                 float a = nod * collar * (1.0 - smoothstep(0.97, 1.12, r)), c = cos(a), s = sin(a);
                 vec2 u = vec2(c * d.x + s * d.y, c * d.y - s * d.x);
@@ -99,9 +101,12 @@
         let nod = 0, yaw = 0, lx = 0, ly = 0;
         if (hand.on) {
             const dx = x - hand.x, dy = y - hand.y;                          // how far the cursor is to the left, and above
-            // it looks left and a little down by nature; from there up or down to the cursor
-            nod = clamp(Math.atan2(dy, Math.abs(dx) + 90) * 0.75 + 0.2, -0.34, 0.46);
-            yaw = clamp((170 - dx) / 900, -0.12, 0.16);
+            // it looks left and a little down by nature; from there up or down to the cursor. It only looks up a
+            // little: further back, the arm in front of the visor would turn with the helmet and look broken.
+            // A cursor behind him (to the right) is mostly let go: he cannot turn round that far.
+            const behind = clamp(-dx / 300, 0, 1);
+            nod = clamp(Math.atan2(dy, Math.abs(dx) + 90) * 0.75 + 0.2, -0.34, 0.27) * (1 - 0.55 * behind);
+            yaw = clamp((170 - dx) / 900, -0.12, 0.16) * (1 - 0.75 * behind);
             lx = clamp(0.5 - dx / r.width, 0, 1);
             ly = clamp(-dy / r.height, -0.5, 0.8);
         }
