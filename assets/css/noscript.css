@@ -76,3 +76,9 @@
 	html body #main .section:has(.poem:target) .poems-head {
 		display: none;
 	}
+
+	/* the message form asks its three questions at once, and sends them together */
+	html body #main .hello .ask:not(.sent) {
+		display: block;
+		margin-bottom: 2rem;
+	}

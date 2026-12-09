@@ -58,6 +58,7 @@
         // back to the galaxy
         if (!to) {
             if (!current) return;
+            const was = current.id;
             current.classList.remove('is-open');
             body.classList.remove('in-section');
             await wait(FADE);
@@ -75,6 +76,9 @@
             if (stale()) return;
             body.classList.remove('is-article-visible');
             body.removeAttribute('data-section');
+            // the keyboard comes back to the name that opened the section, not to the top of the page
+            const from = document.querySelector('#header nav a[href="#' + was + '"]');
+            if (from) from.focus({ preventScroll: true });
             return;
         }
 
@@ -286,7 +290,11 @@
             }).catch(function () {
                 next.textContent = 'Send it';
                 status.innerHTML = 'It did not go through. Please try again, or <a href="mailto:teampawana@gmail.com?subject=Hello%20Pawana">email me instead</a>.';
-            }).then(function () { next.disabled = false; });
+            }).then(function () {
+                next.disabled = false;
+                // a button that was switched off while sending loses the keyboard: give it back
+                if (document.activeElement === document.body || !document.activeElement) next.focus({ preventScroll: true });
+            });
         });
         // Ctrl or Cmd and Enter sends from the last box
         field(LAST).addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) form.requestSubmit(); });
