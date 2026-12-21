@@ -135,7 +135,7 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
         W = home.clientWidth; H = home.clientHeight; if (!W) return false;
         T = KX * H / W; pitch = Math.atan((1 - 2 * HORIZON) * T); measure();
         const cap = Math.min(CAP * H, WIDEST * W / Math.max.apply(null, wides));
-        const stand = function (i, y) { const px = cap * wides[i], sx = Math.max(px / 2 + W * 0.062, Math.min(W * 0.938 - px / 2, SIDE[i] * W)) / W, f = foot(sx, y), depth = f[1] * Math.cos(pitch) + EYE * Math.sin(pitch), tall = cap / H * 2 * T * depth * 1.03, h = tall * 0.934; return { sx: sx, y: y, px: px, x: f[0], z: f[1], w: tall * wides[i], tall: tall, top: Math.min(seen(f[0], h, f[1]), seen(f[0], h, f[1] + Math.cos(YAW[i]) * DEEP * tall)) }; };
+        const stand = function (i, y) { const px = cap * wides[i], sx = Math.max(px / 2 + W * (i === 2 ? 0.105 : 0.062), Math.min(W * 0.938 - px / 2, SIDE[i] * W)) / W, f = foot(sx, y), depth = f[1] * Math.cos(pitch) + EYE * Math.sin(pitch), tall = cap / H * 2 * T * depth * 1.03, h = tall * 0.934; return { sx: sx, y: y, px: px, x: f[0], z: f[1], w: tall * wides[i], tall: tall, top: Math.min(seen(f[0], h, f[1]), seen(f[0], h, f[1] + Math.cos(YAW[i]) * DEEP * tall)) }; };
         const row = function (gap) { let from = FIRST; return WORDS.map(function (_, i) { const g = i ? gap * (1 + GROW * (i - 1)) : 0; let y = from + g + cap / H, q = stand(i, y); for (let k = 0; k < 8; k++) { y += from + g - q.top; q = stand(i, y); } from = y; return q; }); };
         let lo = 0, hi = 0.14; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (row(m)[5].y > LAST) hi = m; else lo = m; }
         world = row(lo); world.cap = cap; word4 = []; word2 = [];
@@ -187,11 +187,13 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
         WORDS.forEach(function (w, i) { x.fillText(w, x.measureText(w).actualBoundingBoxLeft + 8, RH * i + RH * 0.20 + RH * 0.60 * 0.955); });
         if (!atlas) atlas = tex(0, gl.LINEAR_MIPMAP_LINEAR); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, atlas); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
     }
-    // One walk, from where you stand to the horizon under the Earth. It keeps to the open side of every word
+    // One walk, from where you stand past every name, Contact first and Intro last, and on to the Earth.
+    // It passes three of them on the right and three on the left, near enough to visit and clear of the letters
     function prints() {
         const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = MW; c.height = MH; x.fillStyle = '#000'; x.fillRect(0, 0, MW, MH);
-        const free = [0.79, 0.86, 0.90, 0.92, 0.80, 0.93], pts = [[0.86, 1.30], [0.90, 1.10]];
-        world.slice().reverse().forEach(function (q, k) { const i = 5 - k; pts.push([Math.min(0.95, Math.max(free[i], q.sx + q.px / 2 / W + 0.07)), q.y - world.cap / H * 0.5]); }); pts.push([0.76, HORIZON + 0.022], [0.79, HORIZON + 0.010]);
+        const hand = [1, -1, -1, -1, 1, 1], off = [0.10, 0.075, 0.085, 0.105, 0.115, 0.095], more = Math.max(1, world.cap / W / 0.068), pts = [[0.80, 1.36], [0.875, 1.12]];
+        world.slice().reverse().forEach(function (q, k) { const i = 5 - k; pts.push([Math.min(0.93, Math.max(0.05, q.sx + hand[i] * (q.px / 2 / W + off[i] * more))), q.y - world.cap / H * (i === 2 ? 0.35 : 0.5)]); if (i === 2) pts.push([q.sx - q.px / 2 / W + 0.01, q.y - world.cap / H * 1.75]); });
+        pts.push([0.725, HORIZON + 0.040], [0.775, HORIZON + 0.016], [0.79, HORIZON + 0.010]);
         const way = pts.map(function (q) { return foot(q[0], q[1]); }), line = [];
         for (let i = 0; i < way.length - 1; i++) { const a = way[Math.max(0, i - 1)], b = way[i], d = way[i + 1], e = way[Math.min(way.length - 1, i + 2)]; for (let k = 0; k < 90; k++) { const t = k / 90, f = function (j) { return 0.5 * (2 * b[j] + (d[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * t * t + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * t * t * t); }; line.push([f(0), f(1)]); } }
         let gone = 0, next = 0, side = 1;
