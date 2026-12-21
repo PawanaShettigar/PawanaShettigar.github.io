@@ -13,7 +13,8 @@
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="icon" type="image/png" href="/images/icon-192.png" sizes="192x192" />
 		<link rel="apple-touch-icon" href="/images/icon-180.png" />
-		<meta name="theme-color" content="#1c1a1f" />
+		<meta name="theme-color" content="#1e0b11" media="(max-aspect-ratio: 6/5)" />
+		<meta name="theme-color" content="#201919" />
 		<link rel="canonical" href="https://pawanashettigar.github.io/" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Pawana Shettigar" />
@@ -43,16 +44,19 @@
 			]
 		}
 		</script>
-		<link rel="preload" as="image" href="images/astronaut-bg.jpg" fetchpriority="high" />
-		<link rel="stylesheet" href="assets/css/main.css?v=sections3" />
-		<link rel="stylesheet" href="assets/css/sections.css?v=4" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css?v=3" /></noscript>
+		<link rel="preload" as="image" href="images/astronaut-bg.jpg" fetchpriority="high" media="(min-aspect-ratio: 6/5)" />
+		<link rel="stylesheet" href="assets/css/main.css?v=sections4" />
+		<link rel="stylesheet" href="assets/css/sections.css?v=5" />
+		<link rel="stylesheet" href="assets/css/moon.css?v=1" media="(max-aspect-ratio: 6/5)" />
+		<script>document.documentElement.classList.add('js')</script>
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css?v=4" /></noscript>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Jost:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" media="(max-aspect-ratio: 6/5)">
 
 </head>
 	<body class="is-preload">
@@ -68,7 +72,7 @@
 				<li><a href="#contact">Contact</a></li>
 			</ul>
 			<a class="lights" href="#cosmic-vault" hidden></a>
-			<a class="topbar-home" href="#" aria-label="Back to the galaxy"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
+			<a class="topbar-home" href="#" aria-label="Back to the home page"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
 		</nav>
 		<!-- Tells people that there is more below, until they scroll -->
 		<p class="scroll-hint" hidden><button type="button"></button></p>
@@ -99,6 +103,21 @@
 						</nav>
 					</header>
 
+				<!-- Phones: the home page is a pink Moon with the names built on it (assets/js/moon.js, assets/css/moon.css). Computers show the header above instead -->
+				<div class="home">
+					<canvas aria-hidden="true"></canvas>
+					<p class="home-name" role="heading" aria-level="1"><span>Pawana</span> <span>Shettigar</span></p>
+					<p class="home-tag">Existing somewhere between space research and poetries</p>
+					<nav aria-label="Sections">
+						<a href="#intro" draggable="false">Intro</a>
+						<a href="#CV" draggable="false">CV</a>
+						<a href="#research-work-and-projects" draggable="false">Research</a>
+						<a href="#poem" draggable="false">Poems</a>
+						<a href="#cosmic-vault" draggable="false">Vault</a>
+						<a href="#contact" draggable="false">Contact</a>
+					</nav>
+				</div>
+
 <!-- Main: one article per section. The script in assets/js/sections.js opens them by their address (#intro, #poem-2, #ashesha ...) -->
 <main id="main" hidden>
 
@@ -122,7 +141,7 @@
 	<header class="section-head">
 		<h2 tabindex="-1">CV</h2>
 		<p>Second-year physics student, working on galaxies, planets and the people we send to space.</p>
-		<p><a class="button" href="#contact" data-note="cv">Ask me for the full CV</a></p>
+		<p><a class="button" href="#contact" data-note="cv">Request the full CV</a></p>
 	</header>
 	<div class="cv-body">
 		<section class="cv-group">
@@ -243,7 +262,7 @@
 			<li><a href="#prova"><i class="lens" style="--view: url(/images/research/prova.webp) 30% 70% / cover"></i><span>Project Prova<small>Misinformation project, prototype online</small></span></a></li>
 			<li><a href="#lames"><i class="lens" style="--view: url(/images/research/lames.webp) 62% 50% / cover"></i><span>LAMES<small>Astronaut support, early ideas</small></span></a></li>
 		</ul>
-		<p class="go"><a class="button" href="#contact" data-note="research">Write to me about research</a> <a class="plain" href="#CV">See my CV</a></p>
+		<p class="go"><a class="button" href="#contact" data-note="research">Get in touch about research</a> <a class="plain" href="#CV">See the CV</a></p>
 	</header>
 
 	<section class="story" id="seyfert-galaxies" data-name="Seyfert galaxies" data-alt="A spiral galaxy with a bright centre and pink star-forming clouds along its arms" data-at="50% 50%" aria-labelledby="seyfert-galaxies-title">
@@ -345,7 +364,7 @@
 	<section class="research-end">
 		<h3>Is your work close to any of this?</h3>
 		<p>I would love to hear about it, and to learn from you.</p>
-		<p class="go"><a class="button" href="#contact" data-note="research">Write to me about research</a></p>
+		<p class="go"><a class="button" href="#contact" data-note="research">Get in touch about research</a></p>
 	</section>
 </article>
 
@@ -616,45 +635,54 @@
 	</div>
 </article>
 
-<!-- Contact: three small questions, one at a time, answered in Saturn's light. The form goes to Formspree, which sends it on by email -->
+<!-- Contact: name, email and message together on one page. The form goes to Formspree, which sends it on by email -->
 <article id="contact" class="section contact" data-title="Contact">
 	<div class="ring-lights" aria-hidden="true"></div>
 	<div class="hello-side">
 		<form class="hello" method="post" action="https://formspree.io/f/xpwlkknk" novalidate>
-			<h2 class="visually-hidden" tabindex="-1">Write to me</h2>
+			<h2 tabindex="-1">Write to Pawana</h2>
 			<input type="hidden" name="_subject" value="Message from the website">
-			<p class="hello-note" hidden></p>
-			<div class="ask is-current">
-				<label for="name">Hello!<br>What should I call you?</label>
-				<p class="answer"><i class="spark"></i><input type="text" name="name" id="name" placeholder="Your name" autocomplete="name" required data-missing="A name or a nickname, whatever you like to be called."></p>
+			<div class="asks">
+				<div class="ask">
+					<label for="name">Your name<i class="spark"></i></label>
+					<input type="text" name="name" id="name" autocomplete="name" required aria-describedby="name-wrong" data-missing="Please add your name.">
+					<p class="wrong" id="name-wrong"></p>
+				</div>
+				<div class="ask">
+					<label for="email">Your email<i class="spark"></i></label>
+					<input type="email" name="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required aria-describedby="email-wrong" data-missing="Please add an email address for the reply, like name@example.com.">
+					<p class="wrong" id="email-wrong"></p>
+				</div>
+				<div class="ask ask-message">
+					<label for="message">Your message<i class="spark"></i></label>
+					<textarea name="message or suggestions" id="message" rows="5" required aria-describedby="message-wrong" data-missing="Please write a message. Even one line is enough."></textarea>
+					<p class="wrong" id="message-wrong"></p>
+				</div>
 			</div>
-			<div class="ask">
-				<label for="email"><span class="greeting">Nice to meet you<span class="who"></span>.</span> <span class="greeting">Where can I write back?</span></label>
-				<p class="answer"><i class="spark"></i><input type="email" name="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required data-missing="I need an email address to answer you, like name@example.com."></p>
+			<div class="sent" hidden>
+				<p class="goodbye" tabindex="-1">Thank you<span class="who"></span>!</p>
+				<p>Your message is on its way to Pawana.</p>
 			</div>
-			<div class="ask">
-				<label for="message">And what would<br>you like to tell me?</label>
-				<p class="answer"><i class="spark"></i><textarea name="message or suggestions" id="message" placeholder="Your message" rows="1" required data-missing="Even one line is enough."></textarea></p>
-			</div>
-			<div class="ask sent">
-				<p class="goodbye" tabindex="-1"><span class="greeting">Thank you<span class="who"></span>!</span> <span class="greeting">It is on its way to me.</span></p>
-			</div>
-			<p class="hello-go"><button class="button" type="submit">Next</button> <button class="plain" type="button" hidden>Back</button></p>
+			<p class="hello-go"><button class="button" type="submit">Send message</button> <button class="plain" type="button" hidden>Write another message</button></p>
 			<p class="hello-status" role="status"></p>
 		</form>
 		<div class="elsewhere">
-			<p>Or find me here</p>
+			<p>Or reach Pawana here</p>
 			<ul>
 				<li><a class="icon solid fa-envelope" href="mailto:teampawana@gmail.com?subject=Hello%20Pawana">Email</a></li>
 				<li><a class="icon brands fa-linkedin" href="https://www.linkedin.com/in/pawana-shettigar-182087374" target="_blank" rel="noopener">LinkedIn</a></li>
 				<li><a class="icon brands fa-github" href="https://github.com/PawanaShettigar" target="_blank" rel="noopener">GitHub</a></li>
 				<li><a class="icon brands fa-orcid" href="https://orcid.org/0009-0002-8161-0048" target="_blank" rel="noopener">ORCID</a></li>
 			</ul>
+			<p class="rights">&copy; 2026 Pawana Shettigar. All rights reserved.<br> <span class="licence"> Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener" style="border-bottom: none;">CC BY-NC-ND 4.0</a> </span></p>
 		</div>
 	</div>
 </article>
 
 </main>
+
+				<!-- Phones: every section ends on the ground again, and the ground leads home -->
+				<a class="ground" href="#"><span>Back to the Moon</span><canvas aria-hidden="true"></canvas></a>
 
 				<!-- Footer -->
 <footer id="footer">
@@ -695,9 +723,10 @@
 			</button>
 
 		<!-- Scripts -->
-			<script src="assets/js/black-hole.js?v=2"></script>
-			<script src="assets/js/explore.js?v=3"></script>
-			<script src="assets/js/sections.js?v=3"></script>
+			<script src="assets/js/black-hole.js?v=3"></script>
+			<script src="assets/js/explore.js?v=4"></script>
+			<script src="assets/js/moon.js?v=1"></script>
+			<script src="assets/js/sections.js?v=4"></script>
 			<script src="assets/js/astronaut.js?v=3"></script>
 			<script src="assets/js/depth.js?v=1"></script>
 
@@ -728,7 +757,13 @@
         ? savedChoice === '1'
         : (prefersReducedMotion || saveData);
 
-    function showState(paused) {
+    // On phones the film is only seen in the Intro: anywhere else it waits, without the button saying so
+    const upright = window.matchMedia('(max-aspect-ratio: 6/5)');
+    function inView() { return !upright.matches || document.body.getAttribute('data-section') === 'intro'; }
+    let paused = startPaused;
+
+    function showState(now) {
+        paused = now;
         const label = paused ? 'Play animations' : 'Pause animations';
         // Saturn and the galaxy in the menu follow the same switch
         document.body.classList.toggle('motion-paused', paused);
@@ -741,34 +776,36 @@
 
     // The button always shows what the video is really doing.
     video.addEventListener('play', function () { showState(false); });
-    video.addEventListener('pause', function () { showState(true); });
+    video.addEventListener('pause', function () { if (inView()) showState(true); });
 
     function play() {
         const attempt = video.play();
         // Some phones block autoplay (for example in low power mode): the button then offers Play.
-        if (attempt && attempt.catch) attempt.catch(function () { showState(video.paused); });
+        if (attempt && attempt.catch) attempt.catch(function () { if (inView()) showState(video.paused); });
     }
 
     function pause() {
         video.pause();
     }
 
-    showState(true);
-    toggle.hidden = false;
-
-    if (startPaused) {
-        pause();
-    } else {
-        play();
+    // It starts once the Intro stands still, so it never holds up the walk there
+    let soon = 0;
+    function sync() {
+        clearTimeout(soon);
+        if (paused || !inView()) pause();
+        else if (video.paused) soon = setTimeout(play, upright.matches ? 700 : 0);
     }
 
+    showState(startPaused);
+    toggle.hidden = false;
+    sync();
+    upright.addEventListener('change', sync);
+    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['data-section'] });
+
     toggle.addEventListener('click', function () {
-        const pausing = !video.paused;
-        if (pausing) {
-            pause();
-        } else {
-            play();
-        }
+        const pausing = !paused;
+        showState(pausing);
+        sync();
         try { localStorage.setItem(STORAGE_KEY, pausing ? '1' : '0'); } catch (e) {}
     });
 
@@ -886,7 +923,9 @@
         bg.classList.add('has-planet-gl');
         requestAnimationFrame(frame);
     };
-    img.src = 'images/astronaut-bg.jpg';
+    const fetchIt = function () { if (wide.matches && !img.src) img.src = 'images/astronaut-bg.jpg'; };
+    fetchIt();
+    wide.addEventListener('change', fetchIt);
 
     let t = 0;          // animation time in seconds, only advances while moving
     let lastNow = null;
@@ -1543,7 +1582,7 @@
     // about 30 pictures a second; none while paused, while a section is open, or if the visitor prefers less motion
     function dustFrame(now) {
         requestAnimationFrame(dustFrame);
-        const still = reduceMotion.matches ||
+        const still = !wide.matches || reduceMotion.matches ||
             document.body.classList.contains('motion-paused') ||
             document.body.classList.contains('is-article-visible');
         if (still) {
@@ -1583,7 +1622,7 @@
         queued = true;
         requestAnimationFrame(function () {
             queued = false;
-            if (document.body.classList.contains('is-article-visible')) return;     // runs again when the section closes
+            if (!wide.matches || document.body.classList.contains('is-article-visible')) return;     // runs again when the section closes; phones have the Moon instead
             // while the header grows back to full size after a section closes, measurements would be off:
             // keep the layout there is and come back in a moment
             const tf = getComputedStyle(header).transform;
@@ -1616,7 +1655,7 @@
     window.sceneReady = Promise.all([h1, tag, names[0]].map(function (el) {
         const cs = getComputedStyle(el);
         return document.fonts && document.fonts.load ? document.fonts.load(cs.fontStyle + ' ' + cs.fontWeight + ' 48px ' + cs.fontFamily).catch(function () {}) : null;
-    }).concat([new Promise(function (done) { const i = new Image(); i.onload = i.onerror = done; i.src = 'images/astronaut-bg.jpg'; })])).then(function () {
+    }).concat([new Promise(function (done) { if (!wide.matches) { done(); return; } const i = new Image(); i.onload = i.onerror = done; i.src = 'images/astronaut-bg.jpg'; })])).then(function () {
         schedule();
         return new Promise(function (done) { requestAnimationFrame(function () { requestAnimationFrame(done); }); });
     });

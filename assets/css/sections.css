@@ -6,13 +6,18 @@
    ========================================================================== */
 
 :root {
-    --sky: #1c1a1f;
-    --sky-deep: #17151a;
+    --sky: #201919;
+    --sky-deep: #1b1414;
     --moon: #fff6f1;     /* headings, names */
     --dust: #e4d3cd;     /* reading text */
     --blush: #e9bcb2;    /* links, lit things */
     --clay: #c39a92;     /* quiet text, 6.9:1 on the sky */
     --ember: #8b605e;    /* faint lines */
+    --hot: #ffc4bb;      /* a link that is pointed at */
+    --field: #393130;    /* the boxes of the contact form: solid, so no star shines through a word */
+    --field-lit: #433a39;
+    --speaks: 'Fraunces', Georgia, serif;
+    --explains: 'Jost', 'Helvetica Neue', Arial, sans-serif;
     --lit: linear-gradient(98deg, #f0b4a4 0%, #f9d9cd 40%, #fffaf6 100%);   /* the light on Pawana's name */
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
     --side: clamp(1.25rem, 6vw, 6rem);
@@ -25,7 +30,16 @@
    Everything can be clicked from the start. */
 
 html {
-    background: #1c1a1f;
+    background: #201919;
+}
+
+/* the phones' home page and its ground (see moon.css) */
+@media (min-aspect-ratio: 6/5) {
+    .home,
+    .ground,
+    .elsewhere .rights {
+        display: none;
+    }
 }
 
 /* Until it starts, everything already stands in its place, unseen, so nothing jumps */
@@ -196,7 +210,7 @@ body.is-opening #header nav .is-haze {
 
 @media (max-aspect-ratio: 6/5) {
     body.is-article-visible #bg:before {
-        background-color: rgba(23, 21, 26, 0.86);
+        background-color: rgba(27, 20, 20, 0.86);
     }
 }
 
@@ -213,14 +227,14 @@ body.is-article-visible[data-section="research-work-and-projects"] .bg-planet-gl
 @media (max-aspect-ratio: 6/5) {
     body.is-article-visible[data-section="poem"] #bg:before,
     body.is-article-visible[data-section="research-work-and-projects"] #bg:before {
-        background-color: #1b191e;
+        background-color: #1f1818;
     }
 }
 
 /* Contact on narrow screens: Saturn above, the questions below, like the poems and their films */
 @media (max-aspect-ratio: 6/5) {
     body.is-article-visible[data-section="contact"] #bg:before {
-        background-color: rgba(23, 21, 26, 0.25);
+        background-color: rgba(27, 20, 20, 0.25);
     }
 
     body.is-article-visible[data-section="contact"] #bg:after,
@@ -248,7 +262,7 @@ body.is-article-visible[data-section="research-work-and-projects"] .bg-planet-gl
     body.is-article-visible[data-section="CV"] #bg:before,
     body.is-article-visible[data-section="research-work-and-projects"] #bg:before,
     body.is-article-visible[data-section="poem"] #bg:before {
-        background-color: rgba(26, 24, 29, 0.72);
+        background-color: rgba(30, 23, 23, 0.72);
     }
 }
 
@@ -264,7 +278,7 @@ body.is-article-visible[data-section="research-work-and-projects"] .bg-planet-gl
     align-items: center;
     gap: 2rem;
     padding: 1rem var(--side) 1.75rem;
-    font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--explains);
     font-size: 1.05rem;
     transition: opacity 0.35s ease;
 }
@@ -275,7 +289,7 @@ body.is-article-visible[data-section="research-work-and-projects"] .bg-planet-gl
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(to bottom, rgba(26, 24, 29, 0.97) 45%, rgba(26, 24, 29, 0));
+    background: linear-gradient(to bottom, rgba(30, 23, 23, 0.97) 45%, rgba(30, 23, 23, 0));
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -315,12 +329,12 @@ body.is-reading .topbar:not(:focus-within) {
 }
 
 .topbar a:hover {
-    color: #ffc2dc;
+    color: var(--hot);
 }
 
 .topbar .topbar-name {
     margin-right: auto;
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-weight: 600;
     font-size: 1.2rem;
     color: var(--moon);
@@ -410,7 +424,7 @@ body.in-section {
     padding: clamp(6.5rem, 15svh, 9rem) var(--side) 6rem;
     opacity: 0;
     transition: opacity 0.35s ease;
-    font-family: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--explains);
     font-size: 1.15rem;
     line-height: 1.6;
     font-weight: 400;
@@ -450,7 +464,7 @@ body.in-section {
 
 .section h2 {
     max-width: 14em;
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-weight: 600;
     font-size: clamp(2.5rem, 4.6vw, 4.1rem);
     line-height: 1.08;
@@ -466,7 +480,7 @@ body.in-section {
 }
 
 .section .lead {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-size: clamp(1.35rem, 1.75vw, 1.6rem);
     line-height: 1.45;
     color: var(--moon);
@@ -481,8 +495,8 @@ body.in-section {
 }
 
 .section a:not(.button):hover {
-    color: #ffc2dc;
-    text-decoration: underline 1px #ffc2dc;
+    color: var(--hot);
+    text-decoration: underline 1px var(--hot);
 }
 
 /* Buttons carry the same light as Pawana's name */
@@ -495,7 +509,7 @@ body.in-section {
     border-radius: 0.5rem;
     background: var(--lit);
     box-shadow: none;
-    font: 500 1.05rem/1.3 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    font: 500 1.05rem/1.3 var(--explains);
     letter-spacing: 0.01em;
     text-transform: none;
     text-decoration: none;
@@ -522,7 +536,7 @@ body.in-section {
 
 .section :focus-visible,
 .topbar :focus-visible {
-    outline: 2px solid #ffc2dc;
+    outline: 2px solid var(--hot);
     outline-offset: 5px;
     border-radius: 3px;
 }
@@ -600,7 +614,7 @@ body.in-section {
     display: flex;
     align-items: center;
     gap: 0.8rem;
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-size: 1.3rem;
     white-space: nowrap;
     text-decoration: none;
@@ -648,7 +662,7 @@ body.in-section {
     z-index: 4;
     margin: 0;
     padding: 5.5rem var(--side) 1.1rem;
-    background: linear-gradient(to top, #1b191e 32%, rgba(27, 25, 30, 0));
+    background: linear-gradient(to top, #1f1818 32%, rgba(31, 24, 24, 0));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -674,7 +688,7 @@ body.in-section {
     border-radius: 3px;
     background: none !important;
     box-shadow: none;
-    font: 400 1.15rem/1.4 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    font: 400 1.15rem/1.4 var(--explains);
     letter-spacing: 0;
     text-transform: none;
     color: var(--blush) !important;
@@ -683,11 +697,11 @@ body.in-section {
 }
 
 .scroll-hint button:hover {
-    color: #ffc2dc !important;
+    color: var(--hot) !important;
 }
 
 .scroll-hint button:focus-visible {
-    outline: 2px solid #ffc2dc;
+    outline: 2px solid var(--hot);
     outline-offset: 4px;
 }
 
@@ -737,7 +751,7 @@ body.in-section {
     position: sticky;
     top: 6rem;
     align-self: start;
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-weight: 500;
     font-size: 1.5rem;
     line-height: 1.25;
@@ -775,7 +789,7 @@ body.in-section {
     min-height: 100svh;
     padding: 0 var(--side) 0 47vw;
     font-size: clamp(1.12rem, 1.3vw, 1.4rem);
-    background: linear-gradient(rgba(28, 26, 31, 0.62), rgba(28, 26, 31, 0.62)) fixed, url("../../images/stars.png") 0 0 / 480px 480px fixed, linear-gradient(to bottom, #211f24, #19181d) fixed;
+    background: linear-gradient(rgba(32, 25, 25, 0.62), rgba(32, 25, 25, 0.62)) fixed, url("../../images/stars.png") 0 0 / 480px 480px fixed, linear-gradient(to bottom, #251e1e, #1d1717) fixed;
     isolation: isolate;
 }
 
@@ -864,7 +878,7 @@ body.in-section {
     display: flex;
     align-items: center;
     gap: 1rem;
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-size: 1.25rem;
     line-height: 1.25;
     text-decoration: none;
@@ -873,7 +887,7 @@ body.in-section {
 .works small {
     display: block;
     margin-top: 0.1rem;
-    font: 400 1rem/1.35 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    font: 400 1rem/1.35 var(--explains);
     color: var(--clay);
 }
 
@@ -930,7 +944,7 @@ body.in-section {
     font-size: 0.95rem;
     line-height: 1.4;
     color: #cfaaa2;
-    text-shadow: 0 0 8px #1b191e, 0 0 3px #1b191e;
+    text-shadow: 0 0 8px #1f1818, 0 0 3px #1f1818;
 }
 
 .section .next-down:after {
@@ -972,7 +986,7 @@ body.in-section {
 
 .story h3,
 .research-end h3 {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-weight: 600;
     font-size: clamp(1.8rem, min(2.75vw, 5.4svh), 3rem);
     line-height: 1.15;
@@ -1052,7 +1066,7 @@ body.in-section {
     position: relative;
     display: inline-block;
     padding-right: 2.6rem;
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-style: italic;
     font-size: 1.6rem;
     line-height: 1.25;
@@ -1061,7 +1075,7 @@ body.in-section {
 
 .next span {
     display: block;
-    font: 400 1rem 'Jost', sans-serif;
+    font: 400 1rem var(--explains);
     color: var(--clay);
 }
 
@@ -1160,7 +1174,7 @@ body.in-section {
     bottom: 0;
     z-index: 1;
     height: 55%;
-    background: linear-gradient(to top, rgba(23, 21, 26, 0.86), rgba(23, 21, 26, 0));
+    background: linear-gradient(to top, rgba(27, 20, 20, 0.86), rgba(27, 20, 20, 0));
 }
 
 /* three sizes of every title, so nothing jumps while a window grows: squeezed it stands upright, like a book's spine */
@@ -1170,7 +1184,7 @@ body.in-section {
     bottom: 4.4rem;
     z-index: 2;
     width: min(13rem, calc(100cqw - 3rem));
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-style: italic;
     font-weight: 400;
     font-size: 1.45rem;
@@ -1306,7 +1320,7 @@ body.in-section {
 
 .poem h3 {
     margin-bottom: clamp(2rem, 6svh, 4rem);
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-weight: 600;
     font-size: clamp(2.6rem, 4.7vw, 5rem);
     line-height: 1.07;
@@ -1316,7 +1330,7 @@ body.in-section {
 
 .poem .stanza {
     margin: 0 0 clamp(1.6rem, 4.4svh, 2.7rem);
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-size: clamp(1.45rem, 2.1vw, 2.35rem);
     line-height: 1.46;
     color: var(--moon);
@@ -1465,7 +1479,7 @@ body.in-section {
     inset: calc(50% - 6px);
     border: 1.5px solid #d9a79b;
     border-radius: 50%;
-    background: rgba(23, 21, 26, 0.75);
+    background: rgba(27, 20, 20, 0.75);
     transition: transform 0.35s var(--ease);
 }
 
@@ -1486,12 +1500,12 @@ body.in-section {
     top: 100%;
     width: max-content;
     max-width: 13rem;
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-size: 1.25rem;
     line-height: 1.2;
     text-align: center;
     color: var(--moon);
-    text-shadow: 0 0 10px #17151a, 0 0 4px #17151a;
+    text-shadow: 0 0 10px #1b1414, 0 0 4px #1b1414;
     opacity: 0;
     transform: translateX(-50%) translateY(-0.4rem);
     transition: opacity 0.25s ease, transform 0.35s var(--ease);
@@ -1540,7 +1554,7 @@ body.in-section {
 
 .constellation h3 {
     margin-bottom: 1rem;
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-weight: 600;
     font-size: clamp(2.2rem, 3.4vw, 3.4rem);
     line-height: 1.1;
@@ -1562,7 +1576,7 @@ body.in-section {
     border: 0;
     background: none;
     box-shadow: none;
-    font: 400 1.15rem 'Jost', sans-serif;
+    font: 400 1.15rem var(--explains);
     letter-spacing: 0;
     text-transform: none;
     color: var(--dust) !important;
@@ -1571,17 +1585,17 @@ body.in-section {
 }
 
 .section .plain:hover {
-    color: #ffc2dc !important;
+    color: var(--hot) !important;
 }
 
-/* ---------- Contact: three questions, answered in Saturn's light ---------- */
+/* ---------- Contact: one page, written in Saturn's light ---------- */
 
 .contact.is-shown {
     display: flex;
     justify-content: flex-end;
     overflow: hidden;
-    padding-top: clamp(6.5rem, 22svh, 14rem);
-    padding-bottom: 2.75rem;
+    padding-top: clamp(5.5rem, 13svh, 9rem);
+    padding-bottom: 2.5rem;
 }
 
 .hello-side {
@@ -1589,56 +1603,24 @@ body.in-section {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 2.5rem;
+    gap: 2.25rem;
     width: min(100%, 45vw);
-    max-width: 50rem;
+    max-width: 46rem;
 }
 
 .hello {
     margin: 0;
 }
 
-.section .hello-note {
-    max-width: 30rem;
-    margin: -4.7rem 0 1.4rem;
-    color: var(--blush);
-}
-
-.hello-note[hidden] {
-    display: none;
-}
-
-.ask {
-    display: none;
-}
-
-.ask.is-current {
-    display: block;
-}
-
-.ask.is-current > * {
-    animation: arrive 0.7s var(--ease) both;
-}
-
-.ask.is-current > .answer {
-    animation-delay: 0.14s;
-}
-
-/* the question is the headline */
-.ask label,
+.section .hello h2,
 .section .goodbye {
     margin: 0;
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: var(--speaks);
     font-weight: 600;
-    font-size: clamp(2.1rem, min(3.6vw, 7.2svh), 4rem);
+    font-size: clamp(2.1rem, min(3.6vw, 7svh), 3.8rem);
     line-height: 1.14;
     letter-spacing: -0.005em;
-    text-transform: none;
     color: var(--moon);
-}
-
-.greeting {
-    display: block;
     overflow-wrap: anywhere;
 }
 
@@ -1646,105 +1628,175 @@ body.in-section {
     outline: none;
 }
 
-.sent.is-current + .hello-go {
-    padding-left: 0 !important;
+.is-sent h2 {
+    display: none;
 }
 
-/* the answer is written straight into the sky, next to a small light */
-.section .answer {
-    position: relative;
-    margin-top: clamp(1.6rem, 5svh, 3rem);
-    padding-left: 1.9rem;
+.asks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1.15rem 1.25rem;
+    margin-top: clamp(1.1rem, 3.4svh, 2rem);
 }
 
+/* on a wide screen the name and the email stand side by side even in a narrower column; phones keep them one under the other */
+@media (min-aspect-ratio: 6/5) {
+    .asks {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    }
+}
+
+.asks[hidden],
+.sent[hidden],
+.hello-go [hidden] {
+    display: none;
+}
+
+.ask-message {
+    grid-column: 1 / -1;
+}
+
+.ask label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.45rem;
+    font: 500 1.1rem/1.3 var(--explains);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--blush);
+}
+
+/* a filled-in field sends its light up to Saturn's ring */
 .spark {
-    position: absolute;
-    left: 0.15rem;
-    top: calc(0.7 * var(--type) - 4.5px);
     width: 9px;
     height: 9px;
     border-radius: 50%;
     background: #fff6f1;
     box-shadow: 0 0 10px 3px rgba(255, 214, 200, 0.5);
-    opacity: 0.55;
+    opacity: 0;
     transition: opacity 0.3s ease;
 }
 
-.answer:focus-within .spark {
+.ask:focus-within .spark {
     opacity: 1;
-    animation: breathe 2.8s ease-in-out infinite;
 }
 
-@keyframes breathe {
-    50% { box-shadow: 0 0 16px 6px rgba(255, 214, 200, 0.62); }
+.ask.is-good .spark {
+    opacity: 0;
+    transition: none;
 }
 
-.answer {
-    --type: clamp(1.7rem, min(2.6vw, 5svh), 2.9rem);
-}
-
-.hello .answer input,
-.hello .answer textarea {
+.hello .ask input,
+.hello .ask textarea {
     display: block;
     width: 100%;
     height: auto;
     margin: 0;
-    padding: 0 0 0.15em;
+    padding: 0.75rem 1rem 0.8rem;
     border: 0;
-    border-radius: 0;
+    border-radius: 0.5rem;
     outline: 0;
-    /* from the side where Saturn is, like the name on the first page */
-    background: linear-gradient(100deg, #f2b09e, #fbd3c4 9rem, #fff6f1 20rem);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background: var(--field);
     box-shadow: none;
-    font: italic 500 var(--type)/1.4 'Fraunces', Georgia, serif;
+    font: 400 1.2rem/1.5 var(--explains);
     letter-spacing: 0;
     color: var(--moon);
     caret-color: #ffc2b0;
+    color-scheme: dark;          /* the browser's own lists and scrollbars for these fields come in dark too */
+    transition: background-color 0.2s ease;
 }
 
-.hello .answer ::placeholder {
-    -webkit-text-fill-color: #8d8180;
-    color: #8d8180;
+.hello .ask input:hover,
+.hello .ask textarea:hover {
+    background: var(--field-lit);
+}
+
+.hello .ask input:focus,
+.hello .ask textarea:focus {
+    background: var(--field-lit);
+    outline: 2px solid var(--blush);
+    outline-offset: 0;
+    border-radius: 0.5rem;
+}
+
+.hello .ask ::placeholder {
+    -webkit-text-fill-color: #b39c97;
+    color: #b39c97;
     opacity: 1;
 }
 
-.hello .answer textarea {
-    --type: clamp(1.4rem, min(1.95vw, 3.8svh), 2.2rem);
-    resize: none;
-    overflow: hidden;
+.hello .ask textarea {
+    min-height: 8.6rem;
+    resize: vertical;
     field-sizing: content;
 }
 
-.answer:has(textarea) {
-    --type: clamp(1.4rem, min(1.95vw, 3.8svh), 2.2rem);
+.hello .ask [aria-invalid] {
+    outline: 2px solid #ff9d94;
+    outline-offset: 0;
 }
 
-/* an address filled in by the browser keeps the sky behind it */
-.hello .answer input:-webkit-autofill {
+.section .wrong {
+    margin-top: 0.4rem;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: #ffb3aa;
+}
+
+.wrong:empty {
+    display: none;
+}
+
+/* a short laptop screen keeps the whole form, and the ways to reach Pawana, on one screen */
+@media (min-aspect-ratio: 6/5) and (max-height: 700px) {
+    .hello .ask textarea {
+        min-height: 6.2rem;
+    }
+}
+
+/* A name or address the browser fills in keeps the site's colours. The browser paints its own pale blue behind it,
+   which nothing may change, so the field's own colour is laid over that blue from the inside */
+.hello .ask input:-webkit-autofill,
+.hello .ask input:-webkit-autofill:hover,
+.hello .ask input:-webkit-autofill:focus {
     -webkit-text-fill-color: var(--moon);
+    caret-color: #ffc2b0;
+    box-shadow: 0 0 0 40rem var(--field) inset;
     transition: background-color 99999s;
+}
+
+.hello .ask input:-webkit-autofill:hover,
+.hello .ask input:-webkit-autofill:focus {
+    box-shadow: 0 0 0 40rem var(--field-lit) inset;
+}
+
+.hello .ask input:autofill {
+    box-shadow: 0 0 0 40rem var(--field) inset;
+}
+
+.hello .ask input:autofill:focus {
+    box-shadow: 0 0 0 40rem var(--field-lit) inset;
+}
+
+.section .goodbye + p {
+    margin-top: 0.6rem;
 }
 
 .hello-go {
     display: flex;
     align-items: center;
     gap: 1.75rem;
-    margin-top: clamp(1.4rem, 4svh, 2.25rem) !important;
-    padding-left: 1.9rem !important;
-}
-
-.hello-go [hidden] {
-    display: none;
+    margin-top: 1.4rem !important;
 }
 
 .hello-status {
-    min-height: 1.6em;
-    margin-top: 0.9rem !important;
-    padding-left: 1.9rem !important;
+    margin-top: 0.8rem !important;
     color: var(--blush);
+}
+
+.hello-status:empty {
+    display: none;
 }
 
 .elsewhere p {
@@ -1777,7 +1829,7 @@ body.in-section {
 }
 
 .elsewhere .icon:hover:before {
-    color: #ffc2dc;
+    color: var(--hot);
     transform: translateY(-2px);
 }
 
@@ -1818,11 +1870,7 @@ body.in-section {
 
 @media (max-aspect-ratio: 6/5) {
     .hello-side {
-        gap: 1.6rem;
-    }
-
-    .section .hello-note {
-        margin: -1rem 0 1.2rem;
+        gap: 2rem;
     }
 
     .contact.is-shown {
@@ -1830,9 +1878,16 @@ body.in-section {
         padding-top: 35svh;
     }
 
-    .ask label,
+    .section .hello h2,
     .section .goodbye {
         font-size: clamp(1.9rem, 5.2vw, 3.4rem);
+    }
+
+    /* Saturn and the lights on its ring move with the page, so no word ever crosses the planet */
+    .ring-lights {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 100svh;
     }
 }
 
@@ -1859,7 +1914,7 @@ body.in-section {
 @media (max-width: 60rem), (max-aspect-ratio: 1/1) {
     .research.is-shown {
         padding: 0 var(--side);
-        background: url("../../images/stars.png") 0 0 / 480px 480px, #1b191e;
+        background: url("../../images/stars.png") 0 0 / 480px 480px, #1f1818;
         background-blend-mode: soft-light;
     }
 
@@ -1948,7 +2003,7 @@ body.in-section {
 
     .window:before {
         height: 62%;
-        background: linear-gradient(to top, rgba(23, 21, 26, 0.92) 18%, rgba(23, 21, 26, 0));
+        background: linear-gradient(to top, rgba(27, 20, 20, 0.92) 18%, rgba(27, 20, 20, 0));
     }
 
     .window-name {
@@ -2272,7 +2327,7 @@ body #footer .copyright .licence a {
 }
 
 body #footer .copyright .licence a:hover {
-    color: #ffc2dc !important;
+    color: var(--hot) !important;
 }
 
 /* ---------- Phones, home screen: Saturn's rings above the name, the menu below on the galaxy's arms ---------- */
@@ -2347,5 +2402,22 @@ body #footer .copyright .licence a:hover {
         font-size: 0.62rem;
         line-height: 1.6;
         letter-spacing: 0.03rem;
+    }
+}
+
+/* a field that needs an answer stops below the bar, not under it */
+.ask input,
+.ask textarea {
+    scroll-margin: 8.5rem 0 6rem;
+}
+
+/* a phone on its side: the form needs the whole width, so Saturn goes dim behind the words */
+@media (min-aspect-ratio: 6/5) and (max-width: 60rem) {
+    body.is-article-visible[data-section="contact"] #bg:before {
+        background-color: rgba(30, 23, 23, 0.84);
+    }
+
+    .ring-lights {
+        display: none;
     }
 }

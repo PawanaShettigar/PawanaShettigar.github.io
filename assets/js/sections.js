@@ -3,7 +3,7 @@
 // Opens and closes the sections by their address, so every section, poem and
 // project has a link of its own: #CV, #poem, #poem-2, #ashesha.
 // The home page reacts to body.is-article-visible (see the layout script in
-// index.html) and the sky to body[data-section] (see sections.css).
+// index.html) and the sky to body[data-section] (see sections.css and, for phones, moon.css).
 // =========================================
 (function () {
 
@@ -55,12 +55,21 @@
         const me = ++run, to = find(location.hash);
         const stale = function () { return me !== run; };
 
-        // back to the galaxy
+        // back to the home page
         if (!to) {
-            if (!current) return;
+            if (!current) {
+                // closed again before it was open: back from wherever the way there had come to
+                const half = body.getAttribute('data-section');
+                if (!half) return;
+                if (window.Moon.on()) window.Moon.back(half);
+                body.classList.remove('is-article-visible');
+                body.removeAttribute('data-section');
+                return;
+            }
             const was = current.id;
             current.classList.remove('is-open');
             body.classList.remove('in-section');
+            if (window.Moon.on()) window.Moon.back(was);        // phones: down from the sky to the Moon again, under the words that fade
             await wait(FADE);
             if (stale()) return;
             window.BlackHole.rest();
@@ -77,7 +86,7 @@
             body.classList.remove('is-article-visible');
             body.removeAttribute('data-section');
             // the keyboard comes back to the name that opened the section, not to the top of the page
-            const from = document.querySelector('#header nav a[href="#' + was + '"]');
+            const from = document.querySelector((window.Moon.on() ? '.home' : '#header') + ' nav a[href="#' + was + '"]');
             if (from) from.focus({ preventScroll: true });
             return;
         }
@@ -102,7 +111,8 @@
         body.classList.add('is-article-visible');
         body.setAttribute('data-section', section.id);
         if (current) current.classList.remove('is-open');
-        await wait(FADE);
+        // on phones the way to a section is a walk over the Moon and a look up, see moon.js
+        await wait(current || !window.Moon.on() ? FADE : window.Moon.away(section.id));
         if (stale()) return;
         window.BlackHole.rest();
         window.Explore.leave();
@@ -129,61 +139,39 @@
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.addEventListener('hashchange', go);
 
-    // Escape goes one step back: from a poem to the list, from a section to the galaxy
+    // Escape goes one step back: from a poem to the list, from a section to the home page
     document.addEventListener('keydown', function (ev) {
         if (ev.key !== 'Escape' || !current) return;
         const inside = find(location.hash);
         location.hash = inside && inside.item ? '#' + current.id : '#';
     });
 
-    // ---------- Contact: one question at a time ----------
+    // ---------- Contact: everything on one page ----------
 
     (function () {
-        const form = document.querySelector('.hello'), asks = Array.prototype.slice.call(form.querySelectorAll('.ask:not(.sent)')), sent = form.querySelector('.sent');
-        const next = form.querySelector('.button'), back = form.querySelector('.plain'), status = form.querySelector('.hello-status'), who = form.querySelectorAll('.who');
-        const sky = document.querySelector('.ring-lights'), wide = window.matchMedia('(min-aspect-ratio: 6/5)'), LAST = asks.length - 1;
-        const field = function (i) { return asks[i].querySelector('input, textarea'); };
-        let at = 0, lights = [];
+        const form = document.querySelector('.hello'), asks = Array.prototype.slice.call(form.querySelectorAll('.ask')), fields = asks.map(function (a) { return a.querySelector('input, textarea'); });
+        const written = form.querySelector('.asks'), sent = form.querySelector('.sent'), send = form.querySelector('.button'), again = form.querySelector('.plain'), status = form.querySelector('.hello-status');
+        const sky = document.querySelector('.ring-lights'), wide = window.matchMedia('(min-aspect-ratio: 6/5)'), message = fields[fields.length - 1];
+        let lights = [];
 
-        function show(i, focus) {
-            at = i;
-            asks.forEach(function (a, k) { a.classList.toggle('is-current', k === i); });
-            const n = field(0).value.trim().split(/\s+/)[0];
-            who.forEach(function (w) { w.textContent = n ? ', ' + n : ''; });
-            sent.classList.remove('is-current');
-            hint.hidden = !note || i > 0;
-            next.hidden = false;
-            next.textContent = i === LAST ? 'Send it' : 'Next';
-            back.textContent = 'Back';
-            back.hidden = i === 0;
-            status.textContent = '';
-            if (focus) {
-                field(i).focus({ preventScroll: true });
-                if (i === LAST) { grow(); field(i).setSelectionRange(field(i).value.length, field(i).value.length); }
-            }
-        }
-
-        // ---- Some buttons bring the message along: <a href="#contact" data-note="cv"> ----
+        // ---- Some buttons bring the message along, for the visitor to read and change: <a href="#contact" data-note="cv"> ----
         const NOTES = {
-            cv: { subject: 'Full CV request', text: 'Hi Pawana, I found your website and would like to read your full CV. Could you send it to me?', hint: 'Your request for my full CV is already written. I only need to know where to send it.', ask: 'Your request is ready.<br>Change anything you like.' },
-            research: { subject: 'About your research', text: 'Hi Pawana, I read about your research on your website, and I would like to talk to you about ', hint: 'I have started the message for you. You can finish it in your own words.', ask: 'I started it for you.<br>How does it go on?' }
+            cv: { subject: 'Full CV request', text: 'Hi Pawana, I found your website and would like to read your full CV. Could you send it to me?' },
+            research: { subject: 'About your research', text: 'Hi Pawana, I read about your research on your website and would like to talk to you about it.' }
         };
-        const hint = form.querySelector('.hello-note'), subject = form.querySelector('[name="_subject"]');
-        const question = asks[LAST].querySelector('label'), usual = question.innerHTML;
+        const subject = form.querySelector('[name="_subject"]');
         let asked = null, note = null;
         document.addEventListener('click', function (ev) { const a = ev.target.closest('a[href="#contact"]'); if (a) asked = a.dataset.note || null; });
         function bring() {
-            const f = field(LAST), n = NOTES[asked] || null;
+            const n = NOTES[asked] || null;
             asked = null;
             // what someone wrote themselves is never touched
-            if (f.value.trim() && !(note && f.value === note.text)) return;
+            if (message.value.trim() && !(note && message.value === note.text)) return;
             note = n;
-            f.value = n ? n.text : '';
+            message.value = n ? n.text : '';
             subject.value = n ? n.subject : 'Message from the website';
-            hint.hidden = !n;
-            hint.textContent = n ? n.hint : '';
-            question.innerHTML = n ? n.ask : usual;
-            if (n) { fall(0); show(0, false); }
+            grow();
+            light(fields.length - 1);
         }
 
         // ---- Saturn's ring keeps the answers as lights, until they leave along it ----
@@ -205,11 +193,11 @@
             s.ride = s.animate([{ transform: put(ring(x), 1) }, { transform: put(ring(x - d), 0.8) }], { duration: 5200 + i * 900, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' });
         }
         function rise(i) {
-            const s = document.createElement('span'), from = asks[i].querySelector('.spark').getBoundingClientRect();
+            const s = document.createElement('span'), from = asks[i].querySelector('.spark').getBoundingClientRect(), o = sky.getBoundingClientRect();
             sky.appendChild(s);
             lights[i] = s;
             if (reduce.matches || !s.animate) { ride(s, i); return; }
-            const a = [from.left + from.width / 2, from.top + from.height / 2], b = ring(rest(i)), edge = ring(rest(i) + (wide.matches ? Math.min(window.innerWidth * 0.14, window.innerWidth * 0.42 - rest(i)) : window.innerHeight * 0.05));
+            const a = [from.left + from.width / 2 - o.left, from.top + from.height / 2 - o.top], b = ring(rest(i)), edge = ring(rest(i) + (wide.matches ? Math.min(window.innerWidth * 0.14, window.innerWidth * 0.42 - rest(i)) : window.innerHeight * 0.05));
             s.animate([
                 { transform: put(a, 0.9), easing: 'cubic-bezier(0.5, 0, 0.6, 1)' },
                 { transform: put([edge[0], Math.min(edge[1], window.innerHeight - 12)], 1.5), offset: 0.68, easing: 'cubic-bezier(0.2, 0.6, 0.3, 1)' },
@@ -217,8 +205,13 @@
             ], { duration: 1700 }).onfinish = function () { if (s.isConnected) ride(s, i); };
             s.style.transform = put(b, 1);
         }
-        function fall(from) {
-            lights.splice(from).forEach(function (s) { if (s) s.remove(); });
+        // a field that is filled in has its light on the ring, an empty one does not
+        const good = function (i) { return !!fields[i].value.trim() && fields[i].checkValidity(); };
+        function light(i) {
+            const on = good(i);
+            asks[i].classList.toggle('is-good', on);
+            if (on && !lights[i]) rise(i);
+            if (!on && lights[i]) { lights[i].remove(); lights[i] = null; }
         }
         // the message leaves: all of them go round the planet, one after the other
         function leave() {
@@ -238,69 +231,67 @@
 
         // ---- The box for the message grows with it (browsers without field-sizing) ----
         function grow() {
-            const f = field(LAST);
             if (window.CSS && CSS.supports('field-sizing', 'content')) return;
-            f.style.height = 'auto';
-            f.style.height = f.scrollHeight + 'px';
+            message.style.height = 'auto';
+            if (message.scrollHeight) message.style.height = message.scrollHeight + 'px';
         }
 
-        function thank() {
-            asks[at].classList.remove('is-current');
-            sent.classList.add('is-current');
-            next.hidden = true;
-            back.hidden = false;
-            back.textContent = 'Write again';
-            at = 0;
-            sent.querySelector('.goodbye').focus({ preventScroll: true });
+        // ---- What is missing is said under the field it belongs to ----
+        function wrong(i, say) {
+            asks[i].querySelector('.wrong').textContent = say ? fields[i].dataset.missing : '';
+            if (say) fields[i].setAttribute('aria-invalid', 'true'); else fields[i].removeAttribute('aria-invalid');
         }
-
-        back.addEventListener('click', function () {
-            if (sent.classList.contains('is-current')) { form.reset(); grow(); show(0, true); return; }
-            fall(at - 1);
-            show(at - 1, true);
+        fields.forEach(function (f, i) {
+            f.addEventListener('input', function () { status.textContent = ''; if (f.hasAttribute('aria-invalid') && good(i)) wrong(i, false); if (f === message) grow(); });
+            f.addEventListener('change', function () { light(i); });
         });
-        asks.forEach(function (a, i) { field(i).addEventListener('input', function () { status.textContent = ''; field(i).removeAttribute('aria-invalid'); if (i === LAST) grow(); }); });
-        // a click anywhere on the line starts writing
-        form.addEventListener('click', function (ev) { if (ev.target.closest('.answer')) field(at).focus({ preventScroll: true }); });
+
+        function show(done) {
+            written.hidden = send.hidden = done;
+            sent.hidden = again.hidden = !done;
+            form.classList.toggle('is-sent', done);
+        }
 
         form.addEventListener('submit', function (ev) {
             ev.preventDefault();
-            if (next.disabled) return;
-            const f = field(at);
-            if (!f.value.trim() || !f.checkValidity()) {
-                status.textContent = f.dataset.missing;
-                f.setAttribute('aria-invalid', 'true');
-                f.focus({ preventScroll: true });
-                return;
-            }
-            if (!lights[at]) rise(at);
-            if (at < LAST) { show(at + 1, true); return; }
-            next.disabled = true;
-            next.textContent = 'Sending';
+            if (send.disabled) return;
+            fields.forEach(function (f, i) { wrong(i, !good(i)); light(i); });
+            const missing = fields.filter(function (f, i) { return !good(i); })[0];
+            if (missing) { missing.focus(); return; }
+            send.disabled = true;
+            send.textContent = 'Sending';
             status.textContent = '';
             fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }).then(function (r) {
                 if (!r.ok) throw new Error(r.status);
+                sent.querySelector('.who').textContent = ', ' + fields[0].value.trim().split(/\s+/)[0];
                 setTimeout(leave, 1200);
-                thank();
+                show(true);
+                sent.querySelector('.goodbye').focus({ preventScroll: true });
+                if (!wide.matches) window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
                 form.reset();
+                asks.forEach(function (a) { a.classList.remove('is-good'); });
                 note = null;
-                hint.hidden = true;
-                question.innerHTML = usual;
                 subject.value = 'Message from the website';
             }).catch(function () {
-                next.textContent = 'Send it';
-                status.innerHTML = 'It did not go through. Please try again, or <a href="mailto:teampawana@gmail.com?subject=Hello%20Pawana">email me instead</a>.';
+                status.innerHTML = 'The message did not go through. Please try again, or <a href="mailto:teampawana@gmail.com?subject=Hello%20Pawana">send it by email</a>.';
             }).then(function () {
-                next.disabled = false;
+                send.disabled = false;
+                send.textContent = 'Send message';
                 // a button that was switched off while sending loses the keyboard: give it back
-                if (document.activeElement === document.body || !document.activeElement) next.focus({ preventScroll: true });
+                if (document.activeElement === document.body || !document.activeElement) send.focus({ preventScroll: true });
             });
         });
-        // Ctrl or Cmd and Enter sends from the last box
-        field(LAST).addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) form.requestSubmit(); });
+        again.addEventListener('click', function () { show(false); grow(); fields[0].focus(); });
+        // Ctrl or Cmd and Enter sends from the message
+        message.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) form.requestSubmit(); });
 
-        // with a mouse and a keyboard, the first question is ready to be answered
-        window.startHello = function () { bring(); if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) (sent.classList.contains('is-current') ? back : field(at)).focus({ preventScroll: true }); };
+        // with a mouse and a keyboard, the first empty field is ready to be filled in
+        window.startHello = function () {
+            bring();
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            const first = fields.filter(function (f) { return !f.value.trim(); })[0];
+            (form.classList.contains('is-sent') ? again : first || send).focus({ preventScroll: true });
+        };
     })();
 
     // ---------- Start ----------

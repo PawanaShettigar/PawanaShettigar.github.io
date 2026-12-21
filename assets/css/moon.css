@@ -1,0 +1,644 @@
+/* ==========================================================================
+   PHONES AND OTHER UPRIGHT SCREENS: THE PINK MOON, AND THE SECTIONS UNDER ITS SKY
+   Loaded only for (max-aspect-ratio: 6/5), after sections.css.
+   The home page is drawn by assets/js/moon.js. The sections take every colour from it:
+   the sky above the Moon is behind the words, the letters on the ground give the headings
+   and the buttons, and at the end of a section the page comes down to the ground again.
+   One typeface, Archivo, as on the Moon. Only the poems themselves keep their serif.
+   ========================================================================== */
+
+:root {
+    --sky: #1b0a0f;          /* straight up */
+    --sky-deep: #1b0a0f;
+    --low: #2f141b;          /* the sky close to the horizon */
+    --moon: #fbe6e2;         /* the name, headings */
+    --dust: #ecc9c6;         /* reading text, as the line under the name */
+    --blush: #e3a6a8;        /* sunlit ground: links, small headings */
+    --clay: #cf9a9d;         /* quiet text */
+    --ember: #854952;        /* ground in half shadow */
+    --hot: #ffe3df;
+    --field: #3d1c25;
+    --field-lit: #4a232d;
+    --lit: #fbe6e2;          /* the face of the letters */
+    --side-of-it: #94505b;   /* their sides */
+    --speaks: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --explains: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    --air: linear-gradient(to top, var(--low), rgba(47, 20, 27, 0) 110svh);
+}
+
+html,
+body {
+    background: #1b0a0f;
+}
+
+/* the smallest phones: nothing to read gets smaller than 14px */
+@media (max-width: 360px) {
+    html {
+        font-size: 14px;
+    }
+}
+
+body {
+    margin: 0;
+}
+
+.topbar a,
+.section a,
+.section button,
+.scroll-hint button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- The home page ---------- */
+
+body #header,
+body #footer {
+    display: none !important;
+}
+
+body:not(.in-section) #wrapper {
+    display: block;
+    min-height: 0;
+    height: 100svh;
+    padding: 0;
+}
+
+.home {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    box-sizing: border-box;
+    text-align: left;
+    font-family: var(--explains);
+    color: var(--moon);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.home * {
+    box-sizing: border-box;
+}
+
+/* the picture goes on below the screen it was made for, so it is still there when the browser's own bars slide away */
+.home canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    background: #1b0a0f;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.home.is-drawn canvas {
+    opacity: 1;
+}
+
+.home .home-name,
+.home .home-tag {
+    position: absolute;
+    left: 1.35rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    text-transform: none;
+    pointer-events: none;
+}
+
+.home .home-name {
+    top: 2.9svh;
+    z-index: 1;
+    font: 800 min(15.2vw, 8.3svh)/0.96 var(--speaks);
+    font-stretch: 125%;
+    letter-spacing: -0.03em;
+    color: var(--moon);
+}
+
+.home-name span {
+    display: block;
+    width: max-content;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.home .home-tag {
+    right: 1.4rem;
+    top: 20.9svh;
+    font: 400 min(1.28rem, 3.05svh)/1.28 var(--explains);
+    letter-spacing: 0;
+    text-wrap: balance;
+    color: #ecc3c2;
+    transition: opacity 0.35s ease 0.35s;
+}
+
+.home nav a {
+    position: absolute;
+    overflow: hidden;
+    border: 0;
+    font-size: 1rem;
+    text-decoration: none;
+    color: transparent;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.home nav a:focus-visible {
+    outline: 3px solid #ffe3df;
+    outline-offset: 2px;
+}
+
+/* on the way to a section, and while it is open */
+.home.is-away {
+    pointer-events: none;
+}
+
+.home.is-away .home-tag {
+    opacity: 0;
+    transition: opacity 0.22s ease;
+}
+
+body.in-section .home {
+    visibility: hidden;
+    transition: visibility 0s 0.45s;
+}
+
+body.in-section .home canvas {
+    opacity: 0;
+    transition-duration: 0.45s;
+}
+
+/* someone came straight to a section: the Moon is there when it closes */
+.home.is-skipped {
+    visibility: hidden;
+}
+
+/* without WebGL, or with scripts turned off: the same place, plainly */
+html:not(.js) .home,
+.home.is-flat {
+    background: linear-gradient(to bottom, #1b0a0f, #33161d 33svh, #8a4b55 33.2svh, #a8626a 60svh, #b87279);
+}
+
+html:not(.js) .home canvas,
+.home.is-flat canvas {
+    display: none;
+}
+
+html:not(.js) .home nav,
+.home.is-flat nav {
+    position: absolute;
+    top: 37svh;
+    left: 1.35rem;
+    right: 1.35rem;
+    bottom: 3svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+html:not(.js) .home nav a,
+.home.is-flat nav a {
+    position: static;
+    width: max-content;
+    padding: 0.2em 0.3em 0.2em 0;
+    overflow: visible;
+    font: 800 min(2.3rem, 5.4svh)/1 var(--speaks);
+    font-stretch: 112%;
+    text-transform: uppercase;
+    color: #fff1ee;
+    text-shadow: 0 -0.05em 0 #6d3641, 0 -0.1em 0 #6d3641;
+}
+
+/* ---------- The sky of the sections ---------- */
+
+#bg {
+    background: var(--sky);
+}
+
+#bg:before {
+    display: none;
+}
+
+body:not(.is-article-visible) #bg {
+    visibility: hidden;
+}
+
+/* what belongs to an open section leaves at once when it closes */
+.bg-video-toggle {
+    transition: opacity 0.3s ease;
+}
+
+/* the pause button is there where something moves: the Intro, the Poems and the Vault */
+body[data-section="CV"] .bg-video-toggle,
+body[data-section="research-work-and-projects"] .bg-video-toggle,
+body[data-section="contact"] .bg-video-toggle {
+    display: none;
+}
+
+body:not(.in-section) .bg-video-toggle,
+body:not(.in-section) .scroll-hint {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+}
+
+/* Nothing moves up into place here: the movement was the walk. The words are simply there, in the sky you look into */
+.section {
+    font-size: 1.13rem;
+    line-height: 1.58;
+}
+
+.section.is-shown {
+    background: var(--air), var(--sky);
+}
+
+.section.intro.is-shown {
+    background: var(--air);
+}
+
+/* the name, the lights found so far and the cross fit beside each other on the smallest phone too */
+.topbar {
+    gap: min(2rem, 2.6vw);
+    transition-duration: 0.2s;
+}
+
+.topbar:before {
+    background: linear-gradient(to bottom, rgba(27, 10, 15, 0.97) 45%, rgba(27, 10, 15, 0));
+}
+
+/* until the section is there, the name belongs to the home page (words() in moon.js) */
+body:not(.in-section) .topbar-name {
+    visibility: hidden;
+}
+
+/* everything a thumb can press is at least 44px high */
+.topbar .topbar-name,
+.topbar-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.topbar .lights {
+    min-height: 44px;
+}
+
+.section .button {
+    min-height: 44px;
+    box-sizing: border-box;
+}
+
+.section .plain:not(.button),
+.section .next:not(.button),
+.section .elsewhere a:not(.button) {
+    position: relative;
+}
+
+.section .plain:not(.button):before,
+.section .next:not(.button):before,
+.section .elsewhere a:not(.button):after {
+    content: '';
+    position: absolute;
+    inset: -0.6rem -0.5rem;
+}
+
+.topbar .topbar-name {
+    font-weight: 800;
+    font-size: min(1.12rem, 4.55vw);
+    font-stretch: 125%;
+    letter-spacing: -0.03em;
+    white-space: pre;
+}
+
+.topbar-home svg {
+    stroke-width: 2;
+}
+
+.topbar-home {
+    color: var(--moon) !important;
+}
+
+/* headings are cut from the same letters as the names on the Moon */
+.section h2,
+.section .hello h2,
+.section .goodbye,
+.section .research-head h2,
+.poems-head h2,
+.story h3,
+.research-end h3,
+.poem h3,
+.constellation h3 {
+    font-weight: 800;
+    font-stretch: 118%;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
+    text-wrap: balance;
+}
+
+.section h2,
+.section .hello h2,
+.section .goodbye,
+.section .research-head h2,
+.poems-head h2 {
+    font-size: min(2.35rem, 9vw);
+}
+
+.story h3,
+.research-end h3,
+.constellation h3 {
+    font-size: min(1.7rem, 6.6vw);
+    line-height: 1.12;
+}
+
+.section .lead,
+.research-head .lead {
+    font-size: 1.28rem;
+    line-height: 1.42;
+}
+
+.section a:not(.button) {
+    text-decoration-color: rgba(227, 166, 168, 0.6);
+}
+
+/* a button is a block, like the letters: a pale face and rose sides. Pressing it pushes it in */
+.section .button {
+    padding: 0.82rem 1.35rem 0.86rem;
+    border-radius: 0.3rem;
+    font-weight: 700;
+    font-size: 1.06rem;
+    font-stretch: 108%;
+    letter-spacing: -0.005em;
+    color: #43161f !important;
+    box-shadow: 0 0.34rem 0 var(--side-of-it);
+    margin-bottom: 0.34rem;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.section .button:hover {
+    filter: none;
+    transform: none;
+}
+
+.section .button:active {
+    transform: translateY(0.26rem);
+    box-shadow: 0 0.08rem 0 var(--side-of-it);
+}
+
+/* the black of space in a picture becomes this sky */
+.story-photo,
+.section .window {
+    mix-blend-mode: screen;
+}
+
+.lens {
+    isolation: isolate;
+    background: #2f141b;
+}
+
+.lens:before {
+    mix-blend-mode: screen;
+}
+
+.section .works a:not(.button),
+.section .paths a:not(.button) {
+    font-weight: 700;
+    font-size: 1.16rem;
+    font-stretch: 106%;
+    letter-spacing: -0.01em;
+}
+
+.works small {
+    font-size: 1rem;
+    font-stretch: 100%;
+    letter-spacing: 0;
+}
+
+.scroll-hint {
+    background: linear-gradient(to top, #1b0a0f 34%, rgba(27, 10, 15, 0));
+}
+
+.bg-video-toggle,
+.bg-video-toggle:hover,
+.bg-video-toggle:active {
+    background-color: rgba(47, 20, 27, 0.7);
+    box-shadow: inset 0 0 0 1px rgba(251, 230, 226, 0.55);
+}
+
+/* ---------- Intro ---------- */
+
+body.is-article-visible[data-section="intro"] #bg-video {
+    mix-blend-mode: screen;
+}
+
+#bg-video video {
+    filter: contrast(1.26) brightness(0.98);
+}
+
+/* ---------- CV: space keeps the groups apart, not lines ---------- */
+
+.cv-group {
+    padding: 1.6rem 0 1.9rem;
+    border-top: 0;
+}
+
+.cv-group h3 {
+    font-weight: 800;
+    font-size: 1.5rem;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+    color: var(--moon);
+}
+
+.cv-group .when {
+    color: var(--blush);
+}
+
+.cv-group .what {
+    font-weight: 600;
+    font-size: 1.16rem;
+}
+
+/* ---------- Research ---------- */
+
+.research.is-shown {
+    background: var(--air), var(--sky);
+    background-blend-mode: normal;
+}
+
+/* ---------- Poems: the titles speak with the Moon's letters, the poems with their own ---------- */
+
+.window:before {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 14%, rgba(0, 0, 0, 0));
+}
+
+/* the film fills its window from edge to edge, in the Moon's warmer light */
+.film {
+    left: 50%;
+    filter: sepia(0.25);
+}
+
+.window-name {
+    font-style: normal;
+    font-weight: 800;
+    font-size: 1.42rem;
+    font-stretch: 112%;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.is-poem .windows {
+    mix-blend-mode: screen;
+}
+
+.section.is-poem .window {
+    mix-blend-mode: normal;
+}
+
+.poem h3 {
+    font-size: min(2.1rem, 8vw);
+}
+
+.poem .stanza {
+    font-family: 'Fraunces', Georgia, serif;
+}
+
+.section .next:not(.button) {
+    font-style: normal;
+    font-weight: 700;
+    font-size: 1.3rem;
+    font-stretch: 108%;
+    letter-spacing: -0.01em;
+}
+
+.next span {
+    font-stretch: 100%;
+    letter-spacing: 0;
+}
+
+/* ---------- Vault ---------- */
+
+.section.vault.is-shown {
+    background: var(--sky);
+}
+
+.orbit a:before {
+    border-color: #e3a6a8;
+    background: rgba(27, 10, 15, 0.8);
+}
+
+.orbit span {
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-shadow: 0 0 10px #1b0a0f, 0 0 4px #1b0a0f;
+}
+
+/* ---------- Contact: Saturn is part of the page, so it moves with it and no word crosses it ---------- */
+
+body.is-article-visible[data-section="contact"] .bg-planet {
+    display: none;
+}
+
+.contact:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 37svh;
+    background: url("../../images/astronaut-bg.jpg") 0 100% / auto 150% no-repeat;
+    filter: contrast(1.26) brightness(0.98);
+    mix-blend-mode: screen;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 34%, #000 74%, transparent);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 34%, #000 74%, transparent);
+}
+
+.ask label {
+    font-weight: 600;
+    font-size: 1.06rem;
+}
+
+.hello .ask input,
+.hello .ask textarea {
+    font-size: 1.13rem;
+    border-radius: 0.3rem;
+}
+
+.hello .ask ::placeholder {
+    -webkit-text-fill-color: #bd8e92;
+    color: #bd8e92;
+}
+
+.elsewhere .rights {
+    margin: 1.9rem 0 0;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--clay);
+}
+
+/* ---------- The end of every section: the page comes down to the ground ---------- */
+
+.ground {
+    display: none;
+    position: relative;
+    z-index: 3;
+    border: 0;
+    text-decoration: none;
+    color: var(--moon);
+    background: var(--low);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.is-article-visible:not([data-section="cosmic-vault"]) .ground {
+    display: block;
+}
+
+body.in-section .ground {
+    opacity: 1;
+}
+
+#main[hidden] + .ground {
+    display: none !important;
+}
+
+.ground canvas {
+    display: block;
+    width: 100%;
+    height: 30svh;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+    mask-image: linear-gradient(to bottom, transparent, #000 30%);
+}
+
+.ground span {
+    position: absolute;
+    left: var(--side);
+    top: 0;
+    z-index: 1;
+    font: 700 1.16rem/1.3 var(--speaks);
+    font-stretch: 106%;
+    letter-spacing: -0.01em;
+}
+
+.ground:focus-visible {
+    outline: 3px solid #ffe3df;
+    outline-offset: -6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home *,
+    .home,
+    .ground {
+        transition: none !important;
+    }
+}

@@ -7,6 +7,8 @@
 window.BlackHole = (function () {
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const upright = window.matchMedia('(max-aspect-ratio: 6/5)');
+    const CHARCOAL = { sky: [0.106, 0.078, 0.078], warm: [0.5, 0.25, 0.22], hot: [1, 0.93, 0.87] }, MOON = { sky: [0.0872, 0.0294, 0.0461], warm: [0.52, 0.215, 0.26], hot: [1, 0.905, 0.885] };
     const still = function () { return reduce.matches || document.body.classList.contains('motion-paused'); };
     let running = [];            // functions that stop a moving figure
 
@@ -26,6 +28,7 @@ window.BlackHole = (function () {
         precision highp float;
         uniform vec2 res, centre;
         uniform float t, zoom;
+        uniform vec3 sky, warm, hot;
         float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
         float noise(vec2 p) {
             vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -45,7 +48,7 @@ window.BlackHole = (function () {
             float d = mix(clouds(p.xz, r, k * T), clouds(p.xz + 7.0, r, fract(k + 0.5) * T), w);
             float speed = sqrt(0.5 / r), shift = sqrt(1.0 - speed * speed) / (1.0 + speed * dot(normalize(vec3(-p.z, 0.0, p.x)), dir));
             float glow = there * (0.25 + d) * pow(3.6 / r, 1.5) * pow(shift, 2.3);
-            vec3 c = mix(vec3(0.5, 0.25, 0.22), vec3(1.0, 0.93, 0.87), clamp(glow * 0.9, 0.0, 1.0));
+            vec3 c = mix(warm, hot, clamp(glow * 0.9, 0.0, 1.0));
             return vec4(c * glow / (1.0 + 0.6 * glow) * 1.3, clamp(there * (0.35 + d), 0.0, 1.0));
         }
         void main() {
@@ -72,7 +75,7 @@ window.BlackHole = (function () {
                 // the stars behind, bent around the hole too
                 vec3 d = normalize(v); vec2 s = vec2(atan(d.x, d.z), asin(d.y)) * 46.0, id = floor(s);
                 float on = step(0.978, hash(id)), size = length(fract(s) - 0.5 - 0.3 * (vec2(hash(id + 3.1), hash(id + 7.7)) - 0.5));
-                col += left * (vec3(0.09, 0.083, 0.102) + on * smoothstep(0.09, 0.02, size) * vec3(0.75, 0.68, 0.66) * (0.3 + hash(id + 1.3)));
+                col += left * (sky + on * smoothstep(0.09, 0.02, size) * vec3(0.75, 0.68, 0.66) * (0.3 + hash(id + 1.3)));
             }
             gl_FragColor = vec4(pow(col, vec3(0.92)), 1.0);
         }`;
@@ -98,7 +101,7 @@ window.BlackHole = (function () {
             gl.bindAttribLocation(pr, 0, 'a');
             gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0);
             canvas.hole = { gl: gl, t: 12 };
-            ['res', 'centre', 't', 'zoom'].forEach(function (k) { canvas.hole[k + 'At'] = gl.getUniformLocation(pr, k); });
+            ['res', 'centre', 't', 'zoom', 'sky', 'warm', 'hot'].forEach(function (k) { canvas.hole[k + 'At'] = gl.getUniformLocation(pr, k); });
         }
         const H = canvas.hole, gl = H.gl;
         let stop = false, last = null, drawn = 0, shape = '';
@@ -114,6 +117,10 @@ window.BlackHole = (function () {
             gl.uniform2f(H.centreAt, p.x * w / h, p.y);
             gl.uniform1f(H.zoomAt, p.zoom);
             gl.uniform1f(H.tAt, H.t);
+            const c = upright.matches ? MOON : CHARCOAL;
+            gl.uniform3fv(H.skyAt, c.sky);
+            gl.uniform3fv(H.warmAt, c.warm);
+            gl.uniform3fv(H.hotAt, c.hot);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         };
         const step = function (now) {

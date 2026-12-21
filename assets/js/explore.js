@@ -424,7 +424,7 @@ window.Explore = (function () {
         $('.vault-lead').textContent = left.length ? 'Nothing gets out until you have seen everything.' : 'You found every light.';
         $('.vault-how').hidden = !left.length;
         $('.vault-count').textContent = !found.length ? 'None found yet.' : left.length ? 'You have found ' + found.length + ', so ' + left.length + (left.length === 1 ? ' is' : ' are') + ' still out there.' : 'The vault can open now.';
-        go.textContent = !left.length ? 'Open the vault' : found.length ? 'Take me to one I haven’t seen' : 'Find the first one';
+        go.textContent = !left.length ? 'Open the vault' : found.length ? 'Find the next one' : 'Find the first one';
         go.href = left.length ? '#' + left[Math.floor(Math.random() * left.length)] : '#cosmic-vault';
     }
     // the lights circle the hole in the plane of its disc; the ones passing behind it go dark
@@ -516,7 +516,7 @@ window.Explore = (function () {
     window.addEventListener('resize', function () { if (!box.hidden) draw(1); });
     $('.constellation-save').addEventListener('click', function () {
         const c = document.createElement('canvas'), w = c.width = 1600, h = c.height = 1000, g = c.getContext('2d');
-        g.fillStyle = '#1c1a1f';
+        g.fillStyle = '#201919';
         g.fillRect(0, 0, w, h);
         for (let i = 0; i < 420; i++) {
             g.fillStyle = 'rgba(255,246,241,' + (Math.random() * 0.35).toFixed(3) + ')';
