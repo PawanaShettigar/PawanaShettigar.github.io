@@ -84,18 +84,60 @@ body:not(.in-section) #wrapper {
     box-sizing: border-box;
 }
 
-/* the picture goes on below the screen it was made for, so it is still there when the browser's own bars slide away */
+/* The land is one layer, and a move to a section shifts and enlarges it as it is (travel() in moon.js).
+   It goes on below the screen it was made for, so it is still there when the browser's own bars slide away.
+   Underneath lies a small still of the same land, there before anything has been drawn; its horizon sits on the drawn one */
+.home .land {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    transform-origin: 0 0;
+    will-change: transform;
+    pointer-events: none;
+}
+
+.home .land:before {
+    content: '';
+    position: absolute;
+    top: calc(33svh - 59.98vw);
+    left: 0;
+    width: 100%;
+    aspect-ratio: 400 / 1000;
+    background: url("../../images/moon-land.webp") 0 0 / 100% 100% no-repeat;
+}
+
+@media (min-aspect-ratio: 63/100) {
+    .home .land:before {
+        top: calc(33svh - 47.14vw);
+        aspect-ratio: 560 / 1000;
+        background-image: url("../../images/moon-land-wide.webp");
+    }
+}
+
+/* the sky above the picture, for the look up */
+.home .land:after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: 62svh;
+    background: url("../../images/stars.png") 50% 100% / 420px 420px;
+    opacity: 0.5;
+}
+
 .home canvas {
     position: absolute;
     top: 0;
     left: 0;
     display: block;
     width: 100%;
-    height: 100vh;
-    height: 100lvh;
-    background: #1b0a0f;
+    height: 100%;
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.7s ease;
 }
 
 .home.is-drawn canvas {
@@ -139,14 +181,46 @@ body:not(.in-section) #wrapper {
     transition: opacity 0.35s ease 0.35s;
 }
 
+/* the narrowest phones: the line keeps its distance from the Earth */
+@media (max-width: 340px) {
+    .home .home-tag {
+        font-size: min(1.12rem, 2.8svh);
+    }
+}
+
+.home nav {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
+}
+
+/* until the letters stand on the ground they are plain ones, in the same places */
 .home nav a {
     position: absolute;
     overflow: hidden;
     border: 0;
-    font-size: 1rem;
+    font-family: var(--speaks);
+    font-weight: 800;
+    font-stretch: 100%;
+    text-align: center;
     text-decoration: none;
-    color: transparent;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fbe6e2;
+    text-shadow: 0 -0.04em 0 #a8626b, 0 -0.08em 0 #a8626b;
+    opacity: 0;
+    transition: opacity 0.4s ease;
     -webkit-tap-highlight-color: transparent;
+}
+
+.home.is-set nav a {
+    opacity: 1;
+}
+
+.home.is-drawn nav a {
+    color: transparent;
+    text-shadow: none;
+    transition: color 0.5s ease 0.25s, text-shadow 0s 0.6s;
 }
 
 .home nav a:focus-visible {
@@ -166,12 +240,7 @@ body:not(.in-section) #wrapper {
 
 body.in-section .home {
     visibility: hidden;
-    transition: visibility 0s 0.45s;
-}
-
-body.in-section .home canvas {
-    opacity: 0;
-    transition-duration: 0.45s;
+    transition: visibility 0s 0.6s;
 }
 
 /* someone came straight to a section: the Moon is there when it closes */
@@ -179,20 +248,13 @@ body.in-section .home canvas {
     visibility: hidden;
 }
 
-/* without WebGL, or with scripts turned off: the same place, plainly */
-html:not(.js) .home,
-.home.is-flat {
-    background: linear-gradient(to bottom, #1b0a0f, #33161d 33svh, #8a4b55 33.2svh, #a8626a 60svh, #b87279);
-}
-
-html:not(.js) .home canvas,
-.home.is-flat canvas {
+.home.is-flat canvas,
+html:not(.js) .home canvas {
     display: none;
 }
 
-html:not(.js) .home nav,
-.home.is-flat nav {
-    position: absolute;
+/* with scripts turned off: the same names in a plain list on the still */
+html:not(.js) .home nav {
     top: 37svh;
     left: 1.35rem;
     right: 1.35rem;
@@ -202,17 +264,14 @@ html:not(.js) .home nav,
     justify-content: space-between;
 }
 
-html:not(.js) .home nav a,
-.home.is-flat nav a {
+html:not(.js) .home nav a {
     position: static;
     width: max-content;
     padding: 0.2em 0.3em 0.2em 0;
     overflow: visible;
-    font: 800 min(2.3rem, 5.4svh)/1 var(--speaks);
-    font-stretch: 112%;
-    text-transform: uppercase;
-    color: #fff1ee;
-    text-shadow: 0 -0.05em 0 #6d3641, 0 -0.1em 0 #6d3641;
+    font-size: min(2.3rem, 5.4svh);
+    line-height: 1;
+    opacity: 1;
 }
 
 /* ---------- The sky of the sections ---------- */
@@ -612,10 +671,12 @@ body.in-section .ground {
     display: none !important;
 }
 
-.ground canvas {
+.ground:before {
+    content: '';
     display: block;
     width: 100%;
     height: 30svh;
+    background: url("../../images/moon-ground.webp") 50% 0 / cover no-repeat;
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
     mask-image: linear-gradient(to bottom, transparent, #000 30%);
 }

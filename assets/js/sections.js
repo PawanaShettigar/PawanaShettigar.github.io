@@ -20,10 +20,16 @@
     let run = 0;                 // a new address makes the steps of an earlier one stop
 
     function wait(ms) {
-        return new Promise(function (done) { setTimeout(done, reduce.matches ? 0 : ms); });
+        return new Promise(function (done) { setTimeout(done, reduce.matches ? 0 : Math.max(0, ms)); });
     }
     function frame() {
         return new Promise(function (done) { requestAnimationFrame(function () { requestAnimationFrame(done); }); });
+    }
+
+    // The pictures on its first screen are unpacked before a section is shown, so none of them arrives late. Nobody waits long for it
+    function pictures(section, ms) {
+        const seen = Array.prototype.filter.call(section.querySelectorAll('img'), function (i) { const r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < window.innerHeight; });
+        return Promise.race([Promise.all(seen.map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; })), wait(ms)]);
     }
 
     // Which section an address belongs to, and which poem or project inside it
@@ -69,6 +75,7 @@
             const was = current.id;
             current.classList.remove('is-open');
             body.classList.remove('in-section');
+            body.classList.add('is-leaving');                   // Saturn and the astronaut set off for home while the words still fade
             if (window.Moon.on()) window.Moon.back(was);        // phones: down from the sky to the Moon again, under the words that fade
             await wait(FADE);
             if (stale()) return;
@@ -83,7 +90,7 @@
             window.scrollTo(0, 0);
             await frame();
             if (stale()) return;
-            body.classList.remove('is-article-visible');
+            body.classList.remove('is-article-visible', 'is-leaving');
             body.removeAttribute('data-section');
             // the keyboard comes back to the name that opened the section, not to the top of the page
             const from = document.querySelector((window.Moon.on() ? '.home' : '#header') + ' nav a[href="#' + was + '"]');
@@ -92,6 +99,7 @@
         }
 
         const section = to.section;
+        body.classList.remove('is-leaving');
 
         // another project or poem in the same section: Explore moves from one to the other
         if (current === section && section.classList.contains('is-open')) {
@@ -111,8 +119,10 @@
         body.classList.add('is-article-visible');
         body.setAttribute('data-section', section.id);
         if (current) current.classList.remove('is-open');
-        // on phones the way to a section is a walk over the Moon and a look up, see moon.js
-        await wait(current || !window.Moon.on() ? FADE : window.Moon.away(section.id));
+        // On phones the way to a section is a walk over the Moon and a look up, see moon.js. It goes on by itself,
+        // so the section is made ready meanwhile, still unseen, and is there the moment the walk arrives
+        const walk = !current && window.Moon.on(), begun = performance.now(), way = walk ? window.Moon.away(section.id) : FADE;
+        if (walk) await frame(); else await wait(way);
         if (stale()) return;
         window.BlackHole.rest();
         window.Explore.leave();
@@ -125,6 +135,8 @@
         const open = window.Explore.enter(section, to.item);
         name(section, to.item);
         await frame();
+        const rest = walk ? Math.max(0, way - (performance.now() - begun)) : 0;
+        await Promise.all([pictures(section, rest + 260), wait(rest)]);
         if (stale()) return;
         body.classList.add('in-section');
         section.classList.add('is-open');
