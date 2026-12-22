@@ -117,13 +117,13 @@ body:not(.in-section) #wrapper {
     }
 }
 
-/* the Earth beside the name: a small still of the drawn one, there from the start. moon.js puts it exactly after the first word
-   (hang), and the drawing covers it with the real one in the same place */
+/* the Earth in the top right corner: a small still of the drawn one, there from the start. moon.js puts it exactly (hang),
+   and the drawing covers it with the real one in the same place */
 .home .earth {
     position: absolute;
-    left: calc(1.35rem + min(15.2vw, 8.3svh) * 5.1);
-    top: calc(2.9svh + min(15.2vw, 8.3svh) * 0.1);
-    width: calc(min(15.2vw, 8.3svh) * 0.9);
+    right: 0.65rem;
+    top: calc(2.9svh + min(15.2vw, 8.3svh) * 0.02);
+    width: calc(min(15.2vw, 8.3svh) * 1.18);
     aspect-ratio: 1;
     background: url("../../images/moon-earth.webp") 0 0 / 100% 100% no-repeat;
 }

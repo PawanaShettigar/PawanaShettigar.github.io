@@ -21,8 +21,7 @@ window.Moon = (function () {
     const SIDE = [0.36, 0.62, 0.45, 0.60, 0.40, 0.52], YAW = [0.16, -0.14, 0.05, -0.07, 0.05, -0.03], WORDS = links.map(function (a) { return a.textContent.trim().toUpperCase(); });
     const CAP = 0.040, WIDEST = 0.76, FIRST = 0.376, LAST = 0.952, GROW = 0.24, DEEP = 0.34, REST = -0.95;
     const HORIZON = 0.330, EYE = 2.4, KX = 0.345, Z0 = 1.5, Z1 = 90, WIDE = 1.2, MW = 1024, MH = 2048, LN = Math.log(Z1 / Z0);
-    const FLY = 1050, REACH = 600, RETURN = 900;
-    const TURN = 0.55;                                  // how close the footprints come round the end of a name        // the whole way there, when the section may appear, the way back
+    const FLY = 1050, REACH = 600, RETURN = 900;        // the whole way there, when the section may appear, the way back
 
     // craters: size of a cell, how many cells have one, a seed, how strong. Then boulders, the same way
     const PITS = [9.5, 0.62, 27, 0.85, 4.4, 0.50, 1, 1, 1.9, 0.30, 4, 0.95, 0.85, 0.17, 7, 0.9, 0.40, 0.12, 11, 0.85, 0.19, 0.09, 15, 0.8];
@@ -153,13 +152,13 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
         return true;
     }
 
-    // The Earth hangs in the sky just after the first word of the name, a little larger than its capitals and level with them.
+    // The Earth hangs in the top right corner of the sky, level with the first line of the name and as large as the room there allows.
     // Until the land is drawn a small still of it stands there (.earth); the drawing puts the real one in the same place
     function hang() {
-        const box = name[0].parentNode, f = parseFloat(getComputedStyle(box).fontSize), room = W - 1.4 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-        const end = box.offsetLeft + name[0].offsetLeft + name[0].offsetWidth, cap = type.cap * f, d = Math.max(cap * 0.8, Math.min(cap * 1.25, room - end - 0.18 * f));
+        const box = name[0].parentNode, f = parseFloat(getComputedStyle(box).fontSize), room = W - 0.7 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const end = box.offsetLeft + name[0].offsetLeft + name[0].offsetWidth, cap = type.cap * f, d = Math.max(cap * 0.8, Math.min(cap * 1.6, room - end - 0.28 * f));
         const base = box.offsetTop + name[0].offsetTop + (name[0].offsetHeight - (type.asc + type.desc) * f) / 2 + type.asc * f;
-        earth = { x: Math.max(end + 0.18 * f, Math.min(end + 0.3 * f, room - d)) + d / 2, y: base - cap / 2, r: d / 2 };
+        earth = { x: room - d / 2, y: base - cap / 2, r: d / 2 };
         const s = globe.style, o = earth.r * 1.04;
         s.left = (earth.x - o).toFixed(2) + 'px'; s.top = (earth.y - o).toFixed(2) + 'px'; s.width = s.height = (2 * o).toFixed(2) + 'px';
     }
@@ -200,31 +199,30 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
         WORDS.forEach(function (w, i) { x.fillText(w, x.measureText(w).actualBoundingBoxLeft + 8, RH * i + RH * 0.20 + RH * 0.60 * 0.955); });
         if (!atlas) atlas = tex(0, gl.LINEAR_MIPMAP_LINEAR); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, atlas); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
     }
-    // One walk, from where you stand to the place under the Earth. It goes along the ground between the names, the whole length of
-    // each one, and round its end to the next: Contact first, then Vault, Poems, Research, CV and Intro
+    // The footprints go from one name to the next across the ground between them: from where you stand to Contact, on to Vault,
+    // Poems, Research, CV and Intro, and from Intro to the place under the Earth. Far away they are drawn a little larger than they would be, so they still show
     function prints() {
         const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = MW; c.height = MH; x.fillStyle = '#000'; x.fillRect(0, 0, MW, MH);
-        const S = [-1, 1, -1, 1, -1, 1], off = [0.10, 0.075, 0.085, 0.105, 0.115, 0.095], more = Math.max(1, world.cap / W / 0.068) * TURN, ex = Math.min(0.86, earth.x / W);
-        const end = function (j, s) { const q = world[j]; return Math.min(0.93, Math.max(0.05, q.sx + s * (q.px / 2 / W + off[j] * more))); };
-        const above = function (j) { return j ? world[j - 1].y : HORIZON; }, along = function (j) { return (above(j) + world[j].top) / 2; };
-        const pts = [[0.80, 1.36], [0.875, 1.12], [end(5, 1), world[5].y - world.cap / H * 0.5]];
-        for (let j = 5; j >= 0; j--) {
-            const s = S[j], x0 = end(j, s), e = (world[j].top - above(j)) * 0.22, h = 0.05;
-            pts.push([x0, along(j) + e], [x0 - s * h, along(j)]);
-            if (j) { const x1 = end(j - 1, -s); pts.push([x1 + s * h, along(j)], [x1, along(j) - e]); }
-        }
-        pts.push([ex - 0.06, HORIZON + 0.018], [ex - 0.015, HORIZON + 0.012], [ex, HORIZON + 0.010]);
-        const way = pts.map(function (q) { return foot(q[0], q[1]); }), line = [];
-        for (let i = 0; i < way.length - 1; i++) { const a = way[Math.max(0, i - 1)], b = way[i], d = way[i + 1], e = way[Math.min(way.length - 1, i + 2)]; for (let k = 0; k < 90; k++) { const t = k / 90, f = function (j) { return 0.5 * (2 * b[j] + (d[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * t * t + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * t * t * t); }; line.push([f(0), f(1)]); } }
-        let gone = 0, next = 0, side = 1;
-        for (let i = 1; i < line.length; i++) {
-            const a = line[i - 1], b = line[i], dx = b[0] - a[0], dz = b[1] - a[1]; gone += Math.hypot(dx, dz); if (gone < next) continue; next = gone + 0.27; side = -side;
-            const ang = Math.atan2(dx, dz) + side * 0.10, px = b[0] + side * 0.066 * Math.cos(ang), pz = b[1] - side * 0.066 * Math.sin(ang); if (pz < Z0 * 1.02 || Math.abs(px) > 0.58 * pz) continue;
-            const sx = MW / (WIDE * pz), sz = MH / (pz * LN), ca = Math.cos(ang), sa = Math.sin(ang); x.setTransform(sx * ca, -sz * sa, sx * sa, sz * ca, (0.5 + px / (WIDE * pz)) * MW, Math.log(pz / Z0) / LN * MH);
-            // a boot: the sole, and the bars across it
-            x.beginPath(); x.moveTo(-0.030, -0.085); x.bezierCurveTo(-0.034, -0.030, -0.048, 0.010, -0.044, 0.055); x.bezierCurveTo(-0.040, 0.108, 0.040, 0.108, 0.044, 0.055); x.bezierCurveTo(0.048, 0.010, 0.034, -0.030, 0.030, -0.085); x.bezierCurveTo(0.028, -0.112, -0.028, -0.112, -0.030, -0.085); x.closePath();
-            x.fillStyle = '#9a9a9a'; x.fill(); x.save(); x.clip(); x.fillStyle = '#fff'; for (let k = -4; k < 5; k++) x.fillRect(-0.06, k * 0.024 - 0.006, 0.12, 0.0125); x.restore();
-        }
+        const runs = [], ex = Math.min(0.86, earth.x / W), cap = world.cap / H;
+        // where the footprints go
+        const mid = function (j) { return world[j].sx; };
+        runs.push([[0.62, 1.30], [0.57, 1.10], [mid(5), world[5].y + cap * 0.45]]);
+        for (let j = 5; j > 0; j--) { const a = world[j].top - cap * 0.30, b = world[j - 1].y + cap * 0.40; runs.push([[mid(j), a], [(mid(j) + mid(j - 1)) / 2, (a + b) / 2], [mid(j - 1), b]]); }
+        runs.push([[mid(0), world[0].top - cap * 0.25], [(mid(0) + ex) / 2, HORIZON + 0.022], [ex, HORIZON + 0.010]]);
+        let side = 1;
+        runs.forEach(function (pts) {
+            const way = pts.map(function (q) { return foot(q[0], q[1]); }), line = [];
+            for (let i = 0; i < way.length - 1; i++) { const a = way[Math.max(0, i - 1)], b = way[i], d = way[i + 1], e = way[Math.min(way.length - 1, i + 2)]; for (let k = 0; k < 90; k++) { const t = k / 90, f = function (j) { return 0.5 * (2 * b[j] + (d[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * t * t + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * t * t * t); }; line.push([f(0), f(1)]); } }
+            let gone = 0, next = 0;
+            for (let i = 1; i < line.length; i++) {
+                const a = line[i - 1], b = line[i], dx = b[0] - a[0], dz = b[1] - a[1]; gone += Math.hypot(dx, dz); if (gone < next) continue; const g = Math.min(1.9, Math.max(1, Math.sqrt(b[1] / 3.2))); next = gone + 0.27 * g; side = -side;
+                const ang = Math.atan2(dx, dz) + side * 0.10, px = b[0] + side * 0.066 * g * Math.cos(ang), pz = b[1] - side * 0.066 * g * Math.sin(ang); if (pz < Z0 * 1.02 || Math.abs(px) > 0.58 * pz) continue;
+                const sx = g * MW / (WIDE * pz), sz = g * MH / (pz * LN), ca = Math.cos(ang), sa = Math.sin(ang); x.setTransform(sx * ca, -sz * sa, sx * sa, sz * ca, (0.5 + px / (WIDE * pz)) * MW, Math.log(pz / Z0) / LN * MH);
+                // a boot: the sole, and the bars across it
+                x.beginPath(); x.moveTo(-0.030, -0.085); x.bezierCurveTo(-0.034, -0.030, -0.048, 0.010, -0.044, 0.055); x.bezierCurveTo(-0.040, 0.108, 0.040, 0.108, 0.044, 0.055); x.bezierCurveTo(0.048, 0.010, 0.034, -0.030, 0.030, -0.085); x.bezierCurveTo(0.028, -0.112, -0.028, -0.112, -0.030, -0.085); x.closePath();
+                x.fillStyle = '#9a9a9a'; x.fill(); x.save(); x.clip(); x.fillStyle = '#fff'; for (let k = -4; k < 5; k++) x.fillRect(-0.06, k * 0.024 - 0.006, 0.12, 0.0125); x.restore();
+            }
+        });
         x.setTransform(1, 0, 0, 1, 0, 0); if (!walk) walk = tex(2, gl.LINEAR); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, walk); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, c);
     }
     function build() {
