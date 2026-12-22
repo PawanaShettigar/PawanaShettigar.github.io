@@ -14,14 +14,15 @@ window.Moon = (function () {
 
     const upright = window.matchMedia('(max-aspect-ratio: 6/5)'), reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const home = document.querySelector('.home'), land = home.querySelector('.land'), cv = land.querySelector('canvas'), links = Array.prototype.slice.call(home.querySelectorAll('nav a'));
-    const name = Array.prototype.slice.call(home.querySelectorAll('.home-name span')), bar = document.querySelector('.topbar');
+    const name = Array.prototype.slice.call(home.querySelectorAll('.home-name span')), bar = document.querySelector('.topbar'), globe = land.querySelector('.earth');
 
     // Every word has the same letter height, and the clear ground between two words grows a little towards you,
     // as it does on real ground. SIDE is where a word's middle stands across the screen, YAW how much it is turned
     const SIDE = [0.36, 0.62, 0.45, 0.60, 0.40, 0.52], YAW = [0.16, -0.14, 0.05, -0.07, 0.05, -0.03], WORDS = links.map(function (a) { return a.textContent.trim().toUpperCase(); });
     const CAP = 0.040, WIDEST = 0.76, FIRST = 0.376, LAST = 0.952, GROW = 0.24, DEEP = 0.34, REST = -0.95;
     const HORIZON = 0.330, EYE = 2.4, KX = 0.345, Z0 = 1.5, Z1 = 90, WIDE = 1.2, MW = 1024, MH = 2048, LN = Math.log(Z1 / Z0);
-    const FLY = 1050, REACH = 600, RETURN = 900;        // the whole way there, when the section may appear, the way back
+    const FLY = 1050, REACH = 600, RETURN = 900;
+    const TURN = 0.55;                                  // how close the footprints come round the end of a name        // the whole way there, when the section may appear, the way back
 
     // craters: size of a cell, how many cells have one, a seed, how strong. Then boulders, the same way
     const PITS = [9.5, 0.62, 27, 0.85, 4.4, 0.50, 1, 1, 1.9, 0.30, 4, 0.95, 0.85, 0.17, 7, 0.9, 0.40, 0.12, 11, 0.85, 0.19, 0.09, 15, 0.8];
@@ -127,7 +128,7 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
     const RH = 300, AW = 2048;                                  // one word is one strip of the picture the letters are cut from
     function measure() {
         const x = document.createElement('canvas').getContext('2d'); x.font = '800 100px ' + FACE;
-        const m = x.measureText('H'); type = { cap: m.actualBoundingBoxAscent / 100, up: (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 100 }; type.fs = RH * 0.545 / type.cap;
+        const m = x.measureText('H'); type = { cap: m.actualBoundingBoxAscent / 100, up: (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 100, asc: m.fontBoundingBoxAscent / 100, desc: m.fontBoundingBoxDescent / 100 }; type.fs = RH * 0.545 / type.cap;
         shares = WORDS.map(function (w) { const q = x.measureText(w); return ((q.actualBoundingBoxLeft + q.actualBoundingBoxRight) * type.fs / 100 + 16) / AW; });
         wides = shares.map(function (v) { return v * AW / (RH * 0.60 * 0.909); });
     }
@@ -147,8 +148,20 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
             l.fontSize = size.toFixed(2) + 'px'; l.lineHeight = (room + cap - type.up * size).toFixed(2) + 'px';
             l.transform = 'skewY(' + (Math.atan((seen(q.x + c, 0, q.z - s) - seen(q.x - c, 0, q.z + s)) * H / q.px)).toFixed(4) + 'rad)';
         });
+        hang();
         home.classList.add('is-set');
         return true;
+    }
+
+    // The Earth hangs in the sky just after the first word of the name, a little larger than its capitals and level with them.
+    // Until the land is drawn a small still of it stands there (.earth); the drawing puts the real one in the same place
+    function hang() {
+        const box = name[0].parentNode, f = parseFloat(getComputedStyle(box).fontSize), room = W - 1.4 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const end = box.offsetLeft + name[0].offsetLeft + name[0].offsetWidth, cap = type.cap * f, d = Math.max(cap * 0.8, Math.min(cap * 1.25, room - end - 0.18 * f));
+        const base = box.offsetTop + name[0].offsetTop + (name[0].offsetHeight - (type.asc + type.desc) * f) / 2 + type.asc * f;
+        earth = { x: Math.max(end + 0.18 * f, Math.min(end + 0.3 * f, room - d)) + d / 2, y: base - cap / 2, r: d / 2 };
+        const s = globe.style, o = earth.r * 1.04;
+        s.left = (earth.x - o).toFixed(2) + 'px'; s.top = (earth.y - o).toFixed(2) + 'px'; s.width = s.height = (2 * o).toFixed(2) + 'px';
     }
 
     // ---------- Building the land and the letters ----------
@@ -187,13 +200,20 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
         WORDS.forEach(function (w, i) { x.fillText(w, x.measureText(w).actualBoundingBoxLeft + 8, RH * i + RH * 0.20 + RH * 0.60 * 0.955); });
         if (!atlas) atlas = tex(0, gl.LINEAR_MIPMAP_LINEAR); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, atlas); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
     }
-    // One walk, from where you stand past every name, Contact first and Intro last, and on to the Earth.
-    // It passes three of them on the right and three on the left, near enough to visit and clear of the letters
+    // One walk, from where you stand to the place under the Earth. It goes along the ground between the names, the whole length of
+    // each one, and round its end to the next: Contact first, then Vault, Poems, Research, CV and Intro
     function prints() {
         const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = MW; c.height = MH; x.fillStyle = '#000'; x.fillRect(0, 0, MW, MH);
-        const hand = [1, -1, -1, -1, 1, 1], off = [0.10, 0.075, 0.085, 0.105, 0.115, 0.095], more = Math.max(1, world.cap / W / 0.068), pts = [[0.80, 1.36], [0.875, 1.12]];
-        world.slice().reverse().forEach(function (q, k) { const i = 5 - k; pts.push([Math.min(0.93, Math.max(0.05, q.sx + hand[i] * (q.px / 2 / W + off[i] * more))), q.y - world.cap / H * (i === 2 ? 0.35 : 0.5)]); if (i === 2) pts.push([q.sx - q.px / 2 / W + 0.01, q.y - world.cap / H * 1.75]); });
-        pts.push([0.725, HORIZON + 0.040], [0.775, HORIZON + 0.016], [0.79, HORIZON + 0.010]);
+        const S = [-1, 1, -1, 1, -1, 1], off = [0.10, 0.075, 0.085, 0.105, 0.115, 0.095], more = Math.max(1, world.cap / W / 0.068) * TURN, ex = Math.min(0.86, earth.x / W);
+        const end = function (j, s) { const q = world[j]; return Math.min(0.93, Math.max(0.05, q.sx + s * (q.px / 2 / W + off[j] * more))); };
+        const above = function (j) { return j ? world[j - 1].y : HORIZON; }, along = function (j) { return (above(j) + world[j].top) / 2; };
+        const pts = [[0.80, 1.36], [0.875, 1.12], [end(5, 1), world[5].y - world.cap / H * 0.5]];
+        for (let j = 5; j >= 0; j--) {
+            const s = S[j], x0 = end(j, s), e = (world[j].top - above(j)) * 0.22, h = 0.05;
+            pts.push([x0, along(j) + e], [x0 - s * h, along(j)]);
+            if (j) { const x1 = end(j - 1, -s); pts.push([x1 + s * h, along(j)], [x1, along(j) - e]); }
+        }
+        pts.push([ex - 0.06, HORIZON + 0.018], [ex - 0.015, HORIZON + 0.012], [ex, HORIZON + 0.010]);
         const way = pts.map(function (q) { return foot(q[0], q[1]); }), line = [];
         for (let i = 0; i < way.length - 1; i++) { const a = way[Math.max(0, i - 1)], b = way[i], d = way[i + 1], e = way[Math.min(way.length - 1, i + 2)]; for (let k = 0; k < 90; k++) { const t = k / 90, f = function (j) { return 0.5 * (2 * b[j] + (d[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * t * t + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * t * t * t); }; line.push([f(0), f(1)]); } }
         let gone = 0, next = 0, side = 1;
@@ -221,7 +241,7 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
         if (!ground()) throw 0;
     }
     function ground() {
-        earth = ray(0.80, 0.292); if (!raw) { raw = field(3); map = field(1); if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) return false; }
+        if (!raw) { raw = field(3); map = field(1); if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) return false; }
         gl.disable(gl.BLEND); gl.disable(gl.SCISSOR_TEST); gl.viewport(0, 0, MW, MH);
         gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, raw.f);
         let u = use(shape); gl.uniform1i(u('steps'), 2); gl.uniform4fv(u('wp'), word4); gl.uniform2fv(u('wr'), word2); gl.uniform4fv(u('pits'), PITS); gl.uniform4fv(u('rocks'), ROCKS); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -250,8 +270,8 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
         gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     function view(D) {
-        const span = Math.max(1, lvh / H), c = Math.cos(pitch), s = Math.sin(pitch), deep = earth[2] * c - earth[1] * s;
-        return { w: Math.round(W * D), h: Math.round(H * span * D), span: span, earth: [earth[0] / deep / KX, (earth[1] * c + earth[2] * s) / deep / T, 2 * Math.min(W * 0.066, H * 0.036) / W] };
+        const span = Math.max(1, lvh / H);
+        return { w: Math.round(W * D), h: Math.round(H * span * D), span: span, earth: [2 * earth.x / W - 1, 1 - 2 * earth.y / H, 2 * earth.r / W] };
     }
     // while a finger moves the Sun: one quick picture at a time, a little coarser, and coarser still on a phone that cannot keep up
     function quick() {
