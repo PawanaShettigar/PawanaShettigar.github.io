@@ -102,18 +102,71 @@ body:not(.in-section) #wrapper {
 .home .land:before {
     content: '';
     position: absolute;
-    top: calc(33svh - 59.98vw);
+    top: calc(33svh - 75.24vw);
     left: 0;
     width: 100%;
     aspect-ratio: 400 / 1000;
-    background: url("../../images/moon-land.webp") 0 0 / 100% 100% no-repeat;
+    background: url("../../images/moon-land-228.webp") 0 0 / 100% 100% no-repeat;
+}
+
+/* one still for each shape of screen, made for the middle of its range, so the footprints and the smoothed ground round the names
+   sit in it where the drawing will put them; the later the rule, the wider the screen */
+
+@media (min-aspect-ratio: 10/22) {
+    .home .land:before {
+        top: calc(33svh - 71.28vw);
+        background-image: url("../../images/moon-land-216.webp");
+    }
+}
+
+@media (min-aspect-ratio: 10/21) {
+    .home .land:before {
+        top: calc(33svh - 67.65vw);
+        background-image: url("../../images/moon-land-205.webp");
+    }
+}
+
+@media (min-aspect-ratio: 1/2) {
+    .home .land:before {
+        top: calc(33svh - 64.35vw);
+        background-image: url("../../images/moon-land-195.webp");
+    }
+}
+
+@media (min-aspect-ratio: 10/19) {
+    .home .land:before {
+        top: calc(33svh - 61.05vw);
+        background-image: url("../../images/moon-land-185.webp");
+    }
+}
+
+@media (min-aspect-ratio: 10/18) {
+    .home .land:before {
+        top: calc(33svh - 57.75vw);
+        background-image: url("../../images/moon-land-175.webp");
+    }
+}
+
+@media (min-aspect-ratio: 10/17) {
+    .home .land:before {
+        top: calc(33svh - 54.28vw);
+        background-image: url("../../images/moon-land-165.webp");
+    }
 }
 
 @media (min-aspect-ratio: 63/100) {
     .home .land:before {
-        top: calc(33svh - 47.14vw);
+        top: calc(33svh - 49.15vw);
         aspect-ratio: 560 / 1000;
-        background-image: url("../../images/moon-land-wide.webp");
+        background-image: url("../../images/moon-land-149.webp");
+    }
+}
+
+@media (min-aspect-ratio: 10/14) {
+    .home .land:before {
+        top: calc(33svh - 42.9vw);
+        aspect-ratio: 560 / 1000;
+        background-image: url("../../images/moon-land-130.webp");
     }
 }
 
