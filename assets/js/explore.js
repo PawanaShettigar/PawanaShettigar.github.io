@@ -152,6 +152,17 @@ window.Explore = (function () {
         play(best);
     }
 
+    // How much of the film its frame shows. While the frame is still closing in from the strip it is measured as it will stand
+    function room(v) {
+        const closing = !small.matches && wall.getAnimations && wall.getAnimations().find(function (a) { return a.animationName === 'settle' && a.playState !== 'finished'; });
+        if (!closing) return wall.offsetWidth / v.offsetWidth;
+        const now = closing.currentTime;
+        closing.currentTime = closing.effect.getComputedTiming().endTime - 0.01;
+        const at = wall.offsetWidth / v.offsetWidth;
+        closing.currentTime = now;
+        return at;
+    }
+
     // The light belongs to the place on the screen, not to a clock: whatever stands in the middle is bright, and it dims
     // only as far as it has been scrolled away. The film leans towards the stanza in the very middle.
     function read() {
@@ -175,7 +186,7 @@ window.Explore = (function () {
         if (best === reading.at) return;
         reading.at = best;
         // the film is wider than its half of the screen, so it can also pan
-        const shot = SHOTS[reading.id][best] || [0.5, 0.5, 1], z = shot[2], v = film(reading.i), pad = (1 - Math.min(1, wall.offsetWidth / v.offsetWidth)) * 50;
+        const shot = SHOTS[reading.id][best] || [0.5, 0.5, 1], z = shot[2], v = film(reading.i), pad = (1 - Math.min(1, room(v))) * 50;
         const move = function (f, far) { return clamp((0.5 - f) * 100 * z, -far, far).toFixed(1) + '%'; };
         v.style.transform = 'translate(' + move(shot[0], (z - 1) * 50 + pad) + ',' + move(shot[1], (z - 1) * 50) + ') scale(' + z + ')';
         if (best === list.length - 1) { clearTimeout(waiting); waiting = setTimeout(light, range < 60 ? 9000 : 1400, reading.id, windows[reading.i]); }
