@@ -1,6 +1,6 @@
 // =========================================
 // EXPLORE
-// Poems are six windows that swell under your hand, Research is one long read whose
+// Poems are six windows that make room for the one you choose, Research is one long read whose
 // photograph changes with the words, and every poem and project you visit is a light for the Vault.
 // sections.js opens and closes the sections and calls Explore.enter and leave.
 // =========================================
@@ -16,8 +16,8 @@ window.Explore = (function () {
     const smooth = function (x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 
     // Where the hand is. Until it has moved, nothing is pointed at.
-    const hand = { x: window.innerWidth / 2, y: window.innerHeight / 2, on: false };
-    const feel = function (ev) { hand.x = ev.clientX; hand.y = ev.clientY; hand.on = true; };
+    const hand = { x: window.innerWidth / 2, y: window.innerHeight / 2, on: false, finger: false };
+    const feel = function (ev) { hand.x = ev.clientX; hand.y = ev.clientY; hand.on = true; hand.finger = ev.pointerType === 'touch'; };
     window.addEventListener('pointermove', feel, { passive: true });
     window.addEventListener('pointerdown', feel, { passive: true });
     document.documentElement.addEventListener('mouseleave', function () { hand.on = false; });
@@ -79,7 +79,6 @@ window.Explore = (function () {
     const poems = $('.poems'), wall = $('.windows'), windows = $$('.window');
     const POEMS = windows.map(function (w) { return w.getAttribute('href').slice(1); });
     const film = function (i) { return $('video', windows[i]); };
-    const swell = windows.map(function () { return 0; });
     let playing = -1, pointed = -1, reading = null;
 
     // What the camera looks at while a stanza is being read: across, down, how close
@@ -120,7 +119,15 @@ window.Explore = (function () {
         if (p && p.catch) p.catch(function () { if (playing === i) playing = -1; });
     }
 
-    // The windows swell towards the hand, the nearest one most, and that one comes alive
+    // The six stand equal, every name readable, and the newest film plays. One of them opens only for a hand that has really
+    // moved: an arrow that merely lies there when the page opens chooses nothing, and one that sweeps across opens nothing on its way.
+    const ROOM = 1, SPRING = 8;
+    const wide = windows.map(function () { return 1; }), speed = windows.map(function () { return 0; });
+    const calm = { asleep: true, until: 0, x: 0, y: 0 };
+    let chosen = -1, over = -1, since = 0, alive = 0;
+    function rest(ms) { calm.asleep = true; calm.until = performance.now() + ms; chosen = over = -1; }
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Tab') rest(0); });
+
     function wallStep(dt, now) {
         // on a phone the list simply scrolls, and the film nearest the middle of the screen plays
         if (small.matches) {
@@ -130,26 +137,33 @@ window.Explore = (function () {
             play(near);
             return;
         }
-        const r = wall.getBoundingClientRect(), tall = small.matches, base = (tall ? r.height : r.width) / windows.length;
-        const inside = hand.on && hand.y > r.top && hand.y < r.bottom, p = tall ? hand.y : hand.x;
-        const focus = windows.findIndex(function (w) { return w === document.activeElement && w.matches(':focus-visible'); });
-        const boxes = windows.map(function (w) { const b = w.getBoundingClientRect(); return tall ? [b.top, b.bottom] : [b.left, b.right]; });
-        let best = -1, most = 0.5;
+        const ms = performance.now();
+        if (calm.asleep) {
+            if (ms < calm.until || !calm.x) { calm.x = hand.x; calm.y = hand.y; }
+            else if (Math.hypot(hand.x - calm.x, hand.y - calm.y) > 28) calm.asleep = false;
+        }
+        const top = wall.getBoundingClientRect().top;
+        const at = calm.asleep || !hand.on || hand.finger || hand.y < top ? -1 : windows.findIndex(function (w) { const b = w.getBoundingClientRect(); return hand.x >= b.left && hand.x < b.right; });
+        if (at !== over) { over = at; since = ms; }
+        if (ms - since > (over < 0 ? 180 : 70)) chosen = over;
+        const focus = calm.asleep ? windows.findIndex(function (w) { return w === document.activeElement && w.matches(':focus-visible'); }) : -1;
+        const best = focus >= 0 ? focus : chosen;
+        let most = 0;
         windows.forEach(function (w, i) {
-            let want = 0;
-            if (inside) want = Math.exp(-Math.pow(Math.max(0, boxes[i][0] - p, p - boxes[i][1]) / base / 0.42, 2));
-            else if (focus >= 0) want = i === focus ? 1 : 0;
-            // before anyone has touched them they breathe in turn, as an invitation
-            else if (!still()) want = 0.3 * Math.pow(Math.max(0, Math.cos((now * 0.17 - i / windows.length) * Math.PI * 2)), 4);
-            swell[i] += (want - swell[i]) * (reduce.matches ? 1 : 1 - Math.exp(-dt * (want > swell[i] ? 7 : 5)));
-            if (swell[i] > most) { most = swell[i]; best = i; }
+            // a spring without a bounce: it sets off gently, and can change its mind on the way
+            const to = i === best ? 1 + ROOM : 1, d = wide[i] - to, k = (speed[i] + SPRING * d) * dt, e = Math.exp(-SPRING * dt);
+            if (reduce.matches || (Math.abs(d) < 0.0008 && Math.abs(speed[i]) < 0.004)) { wide[i] = to; speed[i] = 0; }
+            else { wide[i] = to + (d + k) * e; speed[i] = (speed[i] - SPRING * k) * e; }
+            most = Math.max(most, clamp((wide[i] - 1) / ROOM, 0, 1));
         });
         windows.forEach(function (w, i) {
-            w.style.flexGrow = (1 + (tall ? 1.9 : 2.9) * Math.pow(swell[i], 1.4)).toFixed(3);
-            w.style.setProperty('--g', swell[i].toFixed(3));
+            const grow = wide[i].toFixed(4);
+            if (w.style.flexGrow !== String(+grow)) w.style.flexGrow = grow;
+            w.style.setProperty('--g', clamp((wide[i] - 1) / ROOM, 0, 1).toFixed(3));
         });
-        if (best !== pointed) { pointed = best; windows.forEach(function (w, i) { w.classList.toggle('is-near', i === best); }); }
-        play(best);
+        wall.style.setProperty('--away', most.toFixed(3));
+        if (best >= 0) alive = best;
+        play(alive);
     }
 
     // How much of the film its frame shows. While the frame is still closing in from the strip it is measured as it will stand
@@ -248,7 +262,7 @@ window.Explore = (function () {
         if (leaving) { leaving.cancel(); leaving = null; }
         if (turned) {
             $$('.poem').forEach(function (p) { p.classList.toggle('is-current', p.id === id); });
-            windows.forEach(function (w, k) { w.style.flexGrow = k === i ? 1 : 0; swell[k] = k === i ? 1 : 0; });
+            windows.forEach(function (w, k) { w.style.flexGrow = wide[k] = k === i ? 1 : 0; speed[k] = 0; });
             begin(id, i);
             return document.getElementById(id);
         }
@@ -266,11 +280,15 @@ window.Explore = (function () {
             film(k).style.transform = '';
             if (i < 0) { w.removeAttribute('aria-hidden'); return; }
             w.setAttribute('aria-hidden', 'true');
-            w.style.flexGrow = k === i ? 1 : 0;
+            // coming back, the strip opens again from here
+            w.style.flexGrow = wide[k] = k === i ? 1 : 0;
+            speed[k] = 0;
             w.style.setProperty('--g', k === i ? 1 : 0);
-            swell[k] = k === i ? 1 : 0;
         });
         if (i < 0) {
+            alive = was ? was.i : 0;
+            if (!was) wide.fill(1);
+            rest(900);
             run(wallStep);
             if (was && !small.matches && !reduce.matches && wall.animate) wall.animate([{ top: 0, width: '41vw', height: '100vh' }, {}], { duration: 900, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
             // have all of them ready, so pointing at one starts it at once
@@ -355,7 +373,7 @@ window.Explore = (function () {
         told = setTimeout(function () {
             if (!research.classList.contains('is-open')) return;
             history.replaceState(null, '', '#' + (story || research).id);
-            window.nameSection(research, story);
+            window.nameSection(research, story, i > 0);
             if (parts[i + 1] && !small.matches) photo(parts[i + 1]);
         }, 350);
         if (story) waiting = setTimeout(light, 2600, story.id, small.matches ? $('.story-photo', story) || story : stage);
@@ -458,6 +476,7 @@ window.Explore = (function () {
         ev.preventDefault();
         vault.classList.add('is-unlocked');
         box.hidden = false;
+        window.nameSection(vault, null, true);
         $('h3', box).focus({ preventScroll: true });
         const start = performance.now();
         const grow = function (now) {
@@ -557,6 +576,7 @@ window.Explore = (function () {
         try { localStorage.removeItem('lights'); } catch (e) {}
         count();
         closeVault();
+        window.nameSection(vault, null);
         fillVault();
         $('h2', vault).focus({ preventScroll: true });
     });

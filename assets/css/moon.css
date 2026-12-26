@@ -660,6 +660,13 @@ body.is-article-visible[data-section="intro"] #bg-video {
     text-wrap: balance;
 }
 
+/* a window almost as tall as it is wide still shows the six side by side: these wide letters have to fit there too */
+@media (min-width: 60.01rem) and (min-aspect-ratio: 1/1) {
+    .window-name {
+        font-size: 1.7vw;
+    }
+}
+
 .is-poem .windows {
     mix-blend-mode: screen;
 }

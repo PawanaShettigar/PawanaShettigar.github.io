@@ -41,13 +41,25 @@
 
     // ---------- Opening, changing and closing ----------
 
-    function name(section, item) {
+    // The cross goes one step back: from a poem, a project or the opened vault to the page it belongs to, from a page to the home page
+    const cross = bar.querySelector('.topbar-home');
+    const PAGES = { poem: 'Back to all poems', 'research-work-and-projects': 'Back to all research', 'cosmic-vault': 'Back to the vault' };
+    cross.addEventListener('click', function (ev) {
+        if (cross.hash.length < 2 || cross.hash !== location.hash || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        ev.preventDefault();                                // the address already says so, only the screen has to follow
+        go();
+    });
+
+    function name(section, item, inside) {
         const label = item && (item.dataset.name || item.querySelector('h3').textContent.trim());
         document.title = (label || section.dataset.title) + ', ' + siteTitle;
         bar.querySelectorAll('li a').forEach(function (a) {
             if (a.getAttribute('href') === '#' + section.id) a.setAttribute('aria-current', 'page');
             else a.removeAttribute('aria-current');
         });
+        const page = (item || inside) && PAGES[section.id];
+        cross.setAttribute('href', page ? '#' + section.id : '#');
+        cross.setAttribute('aria-label', page || 'Back to the home page');
     }
 
     window.nameSection = name;
@@ -154,11 +166,10 @@
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.addEventListener('hashchange', go);
 
-    // Escape goes one step back: from a poem to the list, from a section to the home page
+    // Escape does what the cross does
     document.addEventListener('keydown', function (ev) {
         if (ev.key !== 'Escape' || !current) return;
-        const inside = find(location.hash);
-        location.hash = inside && inside.item ? '#' + current.id : '#';
+        cross.click();
     });
 
     // ---------- Contact: everything on one page ----------
