@@ -1,14 +1,16 @@
 // =========================================
 // THE PINK MOON (phones and other upright screens)
 // The home page is a place: you stand on the Moon, the six section names are built on it as solid
-// letters, and dragging sideways moves the Sun. Everything is drawn here, there is no picture.
-//   First    a small still of the same land is there at once (moon.css), then the six names as plain
-//            letters, and the real thing fades in over both as soon as the graphics chip is ready.
-//   Drawing  happens only when something in the land changes, and a strip at a time, so it never holds
-//            up the page. Moves between the pages only shift and enlarge the finished picture.
+// letters, and dragging sideways moves the Sun.
+//   The picture  what a visitor sees is one finished picture of the scene, names, shadows and footprints
+//            included, made with the drawing code below for a dozen shapes of screen. The script in the head
+//            of index.html (MoonShape) picks the one for this screen and loads it before anything else.
+//            It is never replaced, so the page looks the same from its first moment on.
+//   The drawing  only starts when someone drags the Sun, and then lies over the picture. Moves between the
+//            pages only shift and enlarge what is there.
 //   Moon.away(id)  leaves for a section, and answers how long until it may appear
 //   Moon.back(id)  comes back from it
-// Without WebGL 2 the still and the plain letters simply stay.
+// When the look of the land, the names or their places change here, the pictures have to be made again.
 // =========================================
 window.Moon = (function () {
 
@@ -28,7 +30,7 @@ window.Moon = (function () {
     const ROCKS = [2.6, 0.16, 31, 0.070, 0.75, 0.13, 37, 0.080, 0.26, 0.10, 41, 0.090];
 
     let gl = null, atlas, raw, map, walk, shape, slope, look, U = {}, ready = false, flat = false, sized = false;
-    let W, H, T, pitch, earth, world = [], sun = REST;
+    let W, H, T, up, pitch, earth, world = [], sun = REST;         // H is the height the picture was composed for, up how far down the screen it begins
 
     // the direction a point of the screen looks in, where something in the land stands on the screen, and where a point of the screen meets the ground
     function ray(sx, sy) { const u = (sx * 2 - 1) * KX, v = (1 - sy * 2) * T, c = Math.cos(pitch), s = Math.sin(pitch); return [u, v * c - s, c + v * s]; }
@@ -122,18 +124,17 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
 
     // ---------- Where the six words stand ----------
 
-    let word4, word2, wides = [], shares = [], type = {};
+    // the measures of Archivo at its boldest, and how much of its strip each word fills: known beforehand, so nothing waits for the typeface
+    const type = { cap: 0.69, up: 0.67, asc: 0.88, desc: 0.21, fs: 300 * 0.545 / 0.69 }, shares = [0.38254, 0.17229, 0.67202, 0.43718, 0.39796, 0.58887];
+    let word4, word2;
     const FACE = 'Archivo, "Helvetica Neue", Arial, sans-serif';
     const RH = 300, AW = 2048;                                  // one word is one strip of the picture the letters are cut from
-    function measure() {
-        const x = document.createElement('canvas').getContext('2d'); x.font = '800 100px ' + FACE;
-        const m = x.measureText('H'); type = { cap: m.actualBoundingBoxAscent / 100, up: (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 100, asc: m.fontBoundingBoxAscent / 100, desc: m.fontBoundingBoxDescent / 100 }; type.fs = RH * 0.545 / type.cap;
-        shares = WORDS.map(function (w) { const q = x.measureText(w); return ((q.actualBoundingBoxLeft + q.actualBoundingBoxRight) * type.fs / 100 + 16) / AW; });
-        wides = shares.map(function (v) { return v * AW / (RH * 0.60 * 0.909); });
-    }
+    const wides = shares.map(function (v) { return v * AW / (RH * 0.60 * 0.909); });
     function plan() {
-        W = home.clientWidth; H = home.clientHeight; if (!W) return false;
-        T = KX * H / W; pitch = Math.atan((1 - 2 * HORIZON) * T); measure();
+        W = home.clientWidth; const h = home.clientHeight, r = window.MoonShape.pick(W, h); if (!W) return false;
+        // the horizon of the picture lies on the horizon of the screen, and everything else keeps its distance from it
+        window.MoonShape.use(r); H = r * W; up = HORIZON * (h - H);
+        T = KX * H / W; pitch = Math.atan((1 - 2 * HORIZON) * T);
         const cap = Math.min(CAP * H, WIDEST * W / Math.max.apply(null, wides));
         const stand = function (i, y) { const px = cap * wides[i], sx = Math.max(px / 2 + W * (i === 2 ? 0.105 : 0.062), Math.min(W * 0.938 - px / 2, SIDE[i] * W)) / W, f = foot(sx, y), depth = f[1] * Math.cos(pitch) + EYE * Math.sin(pitch), tall = cap / H * 2 * T * depth * 1.03, h = tall * 0.934; return { sx: sx, y: y, px: px, x: f[0], z: f[1], w: tall * wides[i], tall: tall, top: Math.min(seen(f[0], h, f[1]), seen(f[0], h, f[1] + Math.cos(YAW[i]) * DEEP * tall)) }; };
         const row = function (gap) { let from = FIRST; return WORDS.map(function (_, i) { const g = i ? gap * (1 + GROW * (i - 1)) : 0; let y = from + g + cap / H, q = stand(i, y); for (let k = 0; k < 8; k++) { y += from + g - q.top; q = stand(i, y); } from = y; return q; }); };
@@ -143,24 +144,13 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
         world.forEach(function (q, i) {
             word4.push(q.x, q.z, YAW[i], shares[i]); word2.push(q.w, q.tall);
             const l = links[i].style, c = Math.cos(YAW[i]) * q.w / 2, s = Math.sin(YAW[i]) * q.w / 2;      // how much its foot line leans on the screen
-            l.left = (q.sx * W - q.px / 2 - 8) + 'px'; l.width = (q.px + 16) + 'px'; l.height = room + 'px'; l.top = (q.y * H - cap / 2 - room / 2) + 'px';
+            l.left = (q.sx * W - q.px / 2 - 8) + 'px'; l.width = (q.px + 16) + 'px'; l.height = room + 'px'; l.top = (up + q.y * H - cap / 2 - room / 2) + 'px';
             l.fontSize = size.toFixed(2) + 'px'; l.lineHeight = (room + cap - type.up * size).toFixed(2) + 'px';
             l.transform = 'skewY(' + (Math.atan((seen(q.x + c, 0, q.z - s) - seen(q.x - c, 0, q.z + s)) * H / q.px)).toFixed(4) + 'rad)';
         });
-        hang();
-        home.classList.add('is-set');
+        // the Earth hangs in the corner of the sky as moon.css puts it there
+        earth = { x: globe.offsetLeft + globe.offsetWidth / 2, y: globe.offsetTop + globe.offsetHeight / 2, r: globe.offsetWidth / 2.08 };
         return true;
-    }
-
-    // The Earth hangs in the top right corner of the sky, level with the first line of the name and as large as the room there allows.
-    // Until the land is drawn a small still of it stands there (.earth); the drawing puts the real one in the same place
-    function hang() {
-        const box = name[0].parentNode, f = parseFloat(getComputedStyle(box).fontSize), room = W - 0.7 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-        const end = box.offsetLeft + name[0].offsetLeft + name[0].offsetWidth, cap = type.cap * f, d = Math.max(cap * 0.8, Math.min(cap * 1.6, room - end - 0.28 * f));
-        const base = box.offsetTop + name[0].offsetTop + (name[0].offsetHeight - (type.asc + type.desc) * f) / 2 + type.asc * f;
-        earth = { x: room - d / 2, y: base - cap / 2, r: d / 2 };
-        const s = globe.style, o = earth.r * 1.04;
-        s.left = (earth.x - o).toFixed(2) + 'px'; s.top = (earth.y - o).toFixed(2) + 'px'; s.width = s.height = (2 * o).toFixed(2) + 'px';
     }
 
     // ---------- Building the land and the letters ----------
@@ -245,7 +235,7 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
         let u = use(shape); gl.uniform1i(u('steps'), 2); gl.uniform4fv(u('wp'), word4); gl.uniform2fv(u('wr'), word2); gl.uniform4fv(u('pits'), PITS); gl.uniform4fv(u('rocks'), ROCKS); gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, raw); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, map.f);
         u = use(slope); gl.uniform1i(u('raw'), 3); gl.drawArrays(gl.TRIANGLES, 0, 3);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, map); lvh = cv.clientHeight;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, map); lvh = land.clientHeight - up; cv.style.top = up + 'px'; cv.style.height = lvh + 'px';
         return ready = true;
     }
 
@@ -269,7 +259,7 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
     }
     function view(D) {
         const span = Math.max(1, lvh / H);
-        return { w: Math.round(W * D), h: Math.round(H * span * D), span: span, earth: [2 * earth.x / W - 1, 1 - 2 * earth.y / H, 2 * earth.r / W] };
+        return { w: Math.round(W * D), h: Math.round(H * span * D), span: span, earth: [2 * earth.x / W - 1, 1 - 2 * (earth.y - up) / H, 2 * earth.r / W] };
     }
     // while a finger moves the Sun: one quick picture at a time, a little coarser, and coarser still on a phone that cannot keep up
     function quick() {
@@ -302,20 +292,30 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
 
     // ---------- The Sun ----------
 
-    let from = null, asked = 0;
+    let from = null, asked = 0, woken = false;
+    // The first drag brings the drawing to life over the picture, which shows the very same scene until then
+    function wake() {
+        if (woken || flat) return;
+        woken = true;
+        let ok = false;
+        try { ok = start(); } catch (e) { ok = false; }
+        if (!ok) { flatten(); return; }
+        document.fonts.load('800 100px Archivo').then(function (f) { if (!f.length) throw 0; return prepared(); }).then(gently).then(function () { quick(); home.classList.add('is-drawn'); sharp(); }).catch(flatten);
+    }
     home.addEventListener('pointerdown', function (e) { from = { x: e.clientX, v: sun, on: false, id: e.pointerId }; });
     home.addEventListener('pointermove', function (e) {
-        if (!from || !ready || !home.classList.contains('is-drawn') || home.classList.contains('is-away')) return;
+        if (!from || flat || home.classList.contains('is-away')) return;
         const d = e.clientX - from.x;
-        if (!from.on && Math.abs(d) > 7) { from.on = true; from.x = e.clientX; try { home.setPointerCapture(from.id); } catch (_) {} return; }
+        if (!from.on && Math.abs(d) > 7) { from.on = true; from.x = e.clientX; try { home.setPointerCapture(from.id); } catch (_) {} wake(); return; }
         if (!from.on) return;
         sun = Math.max(-1.25, Math.min(1.25, from.v + d / W * 2.2));
+        if (!ready) return;
         clearTimeout(fine); fine = setTimeout(sharp, 160);
         if (!asked) asked = requestAnimationFrame(function () { asked = 0; if (ready) quick(); });
     });
-    function up() { if (from && from.on) { home.dataset.drag = '1'; setTimeout(function () { delete home.dataset.drag; }, 60); } from = null; }
-    home.addEventListener('pointerup', up);
-    home.addEventListener('pointercancel', up);
+    function lift() { if (from && from.on) { home.dataset.drag = '1'; setTimeout(function () { delete home.dataset.drag; }, 60); } from = null; }
+    home.addEventListener('pointerup', lift);
+    home.addEventListener('pointercancel', lift);
     home.addEventListener('dragstart', function (e) { e.preventDefault(); });
     // the end of a drag is not a tap on the word under the finger
     home.addEventListener('click', function (e) { if (home.dataset.drag) { e.preventDefault(); e.stopPropagation(); } });
@@ -327,7 +327,7 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
     // A few steps up to the word, and a look up into the sky; the two overlap. Only the finished picture is moved,
     // which the graphics chip does by itself, however busy the page is with the section that opens
     function path(i) {
-        const q = world[i] || { sx: 0.5, y: 0.6 }, w = home.clientWidth, h = home.clientHeight, x = q.sx * w, y = (q.y - 0.02) * h, S = 1.5, D = 1.07 * h - (y + (HORIZON * h - y) * S), X = (w / 2 - x) * 0.3, keys = [];
+        const q = world[i] || { sx: 0.5, y: 0.6 }, w = home.clientWidth, h = home.clientHeight, x = q.sx * w, y = up + (q.y - 0.02) * H, S = 1.5, D = 1.07 * h - (y + (HORIZON * h - y) * S), X = (w / 2 - x) * 0.3, keys = [];
         const soft = function (t) { t = Math.min(1, Math.max(0, t)); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; };
         for (let j = 0; j <= 48; j++) { const t = j / 48, a = soft(t / 0.86), b = soft((t - 0.06) / 0.94), s = 1 + (S - 1) * a; keys.push({ transform: 'translate(' + (x * (1 - s) + X * a).toFixed(2) + 'px,' + (y * (1 - s) + D * b).toFixed(2) + 'px) scale(' + s.toFixed(4) + ')' }); }
         return keys;
@@ -397,23 +397,19 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
     // ---------- Start ----------
 
     let begun = false;
+    const still = land.querySelector('.still'), got = {};
+    function bring(u) { if (!got[u]) { const i = new Image(); i.src = u; got[u] = i.decode ? i.decode().catch(function () {}) : Promise.resolve(); } return got[u]; }
+    const FIRST_SEEN = { 'intro': 'images/circles.webp', 'research-work-and-projects': 'images/circles.webp', 'contact': 'images/astronaut-bg.jpg' };
     function flatten() { flat = true; ready = false; home.classList.add('is-flat'); home.classList.remove('is-drawn'); }
     function begin() {
         if (begun || !upright.matches) return;
         begun = true;
         const inside = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (inside) home.classList.add('is-skipped', 'is-away');
-        let ok = false;
-        try { ok = start(); } catch (e) { ok = false; }
-        const fonts = document.fonts && document.fonts.load ? document.fonts.load('800 100px Archivo') : Promise.resolve();
-        // the names stand there at once, in the phone's own typeface if theirs is still on its way, and are placed again when it comes
         plan();
-        const placed = Promise.race([fonts, new Promise(function (done) { setTimeout(done, 3000); })]).catch(function () {}).then(plan);
-        Promise.all([placed, ok ? prepared() : Promise.reject()]).then(gently).then(function () {
-            sharp(function () { home.classList.add('is-drawn'); });
-            fonts.then(function () { const was = shares.join(); measure(); if (shares.join() !== was && build()) sharp(); }, function () {});      // it came later after all
-        }).catch(flatten);
-        setTimeout(function () { if (!(navigator.connection && navigator.connection.saveData)) ['images/research/seyfert-galaxies.webp', 'images/astronaut-bg.jpg'].forEach(function (u) { new Image().src = u; }); }, 2500);
+        // the first pictures of the other pages come as soon as the Moon is there, so none of them is late
+        const next = function () { if (!(navigator.connection && navigator.connection.saveData)) ['images/circles.webp', 'images/astronaut-bg.jpg', 'images/research/seyfert-galaxies.webp'].forEach(bring); };
+        if (inside || !still || still.complete) setTimeout(next, 300); else still.addEventListener('load', function () { setTimeout(next, 300); }, { once: true });
     }
     begin();
     upright.addEventListener('change', begin);
@@ -425,19 +421,20 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
         w0 = window.innerWidth;
         h0 = window.innerHeight;
         trips.forEach(function (a) { a.cancel(); }); trips = []; goal = -1;
-        if (!ready) { plan(); return; }
+        if (!ready) { if (plan()) return; w0 = 0; return; }
         if (build()) sharp();
     });
     // phones sometimes take the graphics away from a page in the background, and give it back later
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); job++; clearTimeout(fine); ready = false; home.classList.remove('is-drawn'); });
     cv.addEventListener('webglcontextrestored', function () {
         if (!start()) { flatten(); return; }
-        prepared().then(gently).then(function () { sharp(function () { home.classList.add('is-drawn'); }); }).catch(flatten);
+        prepared().then(gently).then(function () { quick(); home.classList.add('is-drawn'); sharp(); }).catch(flatten);
     });
 
     return {
         on: function () { return upright.matches; },
         away: away,
+        ready: function (id) { return FIRST_SEEN[id] ? bring(FIRST_SEEN[id]) : null; },         // what a section shows first has arrived
         back: back
     };
 })();

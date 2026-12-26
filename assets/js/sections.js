@@ -29,7 +29,7 @@
     // The pictures on its first screen are unpacked before a section is shown, so none of them arrives late. Nobody waits long for it
     function pictures(section, ms) {
         const seen = Array.prototype.filter.call(section.querySelectorAll('img'), function (i) { const r = i.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < window.innerHeight; });
-        return Promise.race([Promise.all(seen.map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; })), wait(ms)]);
+        return Promise.race([Promise.all(seen.map(function (i) { return i.decode ? i.decode().catch(function () {}) : null; }).concat(window.Moon.on() ? window.Moon.ready(section.id) : null)), wait(ms)]);
     }
 
     // Which section an address belongs to, and which poem or project inside it
@@ -74,7 +74,7 @@
             }
             const was = current.id;
             current.classList.remove('is-open');
-            body.classList.remove('in-section');
+            body.classList.remove('in-section', 'is-changing');
             body.classList.add('is-leaving');                   // Saturn and the astronaut set off for home while the words still fade
             if (window.Moon.on()) window.Moon.back(was);        // phones: down from the sky to the Moon again, under the words that fade
             await wait(FADE);
@@ -118,10 +118,12 @@
         if (body.classList.contains('is-opening')) { body.classList.remove('is-opening'); body.classList.add('is-back'); }
         body.classList.add('is-article-visible');
         body.setAttribute('data-section', section.id);
-        if (current) current.classList.remove('is-open');
+        const phone = window.Moon.on();
+        if (current) { current.classList.remove('is-open'); body.classList.add('is-changing'); }
         // On phones the way to a section is a walk over the Moon and a look up, see moon.js. It goes on by itself,
         // so the section is made ready meanwhile, still unseen, and is there the moment the walk arrives
-        const walk = !current && window.Moon.on(), begun = performance.now(), way = walk ? window.Moon.away(section.id) : FADE;
+        const walk = !current && phone, begun = performance.now(), way = walk ? window.Moon.away(section.id) : phone ? 190 : FADE;
+        if (section.id === 'cosmic-vault') window.BlackHole.prepare(section.querySelector('.black-hole'));
         if (walk) await frame(); else await wait(way);
         if (stale()) return;
         window.BlackHole.rest();
@@ -138,6 +140,7 @@
         const rest = walk ? Math.max(0, way - (performance.now() - begun)) : 0;
         await Promise.all([pictures(section, rest + 260), wait(rest)]);
         if (stale()) return;
+        body.classList.remove('is-changing');
         body.classList.add('in-section');
         section.classList.add('is-open');
         window.Explore.settled();

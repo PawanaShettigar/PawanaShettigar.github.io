@@ -1118,7 +1118,7 @@ body.in-section {
     transform: translateX(0.5rem) rotate(45deg);
 }
 
-/* ---------- Poems: five windows ---------- */
+/* ---------- Poems: six windows ---------- */
 
 .poems.is-shown {
     min-height: 100svh;
@@ -1274,6 +1274,14 @@ body.in-section {
     -webkit-mask-image: linear-gradient(to right, #000 58%, rgba(0, 0, 0, 0.82) 70%, rgba(0, 0, 0, 0.4) 83%, rgba(0, 0, 0, 0.12) 92%, transparent);
     mask-image: linear-gradient(to right, #000 58%, rgba(0, 0, 0, 0.82) 70%, rgba(0, 0, 0, 0.4) 83%, rgba(0, 0, 0, 0.12) 92%, transparent);
     pointer-events: none;
+}
+
+/* the telescope stands to the right of its supernova, so this picture stays clear a little further before it fades */
+@media (min-aspect-ratio: 6/5) {
+    .is-poem:has(#poem-6.is-current) .windows {
+        -webkit-mask-image: linear-gradient(to right, #000 80%, rgba(0, 0, 0, 0.7) 88%, rgba(0, 0, 0, 0.24) 95%, transparent);
+        mask-image: linear-gradient(to right, #000 80%, rgba(0, 0, 0, 0.7) 88%, rgba(0, 0, 0, 0.24) 95%, transparent);
+    }
 }
 
 @keyframes settle {

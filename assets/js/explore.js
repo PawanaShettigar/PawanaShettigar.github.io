@@ -1,6 +1,6 @@
 // =========================================
 // EXPLORE
-// Poems are five windows that swell under your hand, Research is one long read whose
+// Poems are six windows that swell under your hand, Research is one long read whose
 // photograph changes with the words, and every poem and project you visit is a light for the Vault.
 // sections.js opens and closes the sections and calls Explore.enter and leave.
 // =========================================
@@ -93,7 +93,9 @@ window.Explore = (function () {
         // your gravity, the question, the dust storms, how I grew, the crater, the other question, the bolter
         'poem-4': [[0.5, 0.7, 1.2], [0.5, 0.5, 1], [0.36, 0.45, 1.25], [0.52, 0.5, 1.1], [0.52, 0.64, 1.35], [0.5, 0.5, 1.05], [0.54, 0.34, 1.25]],
         // two stars; the one in flames; crunching; forsaken; drift away; flare; too many of 'em; eject; gone; the moon and back; drifted; the runaway star
-        'poem-5': [[0.42, 0.5, 1], [0.3, 0.6, 1.3], [0.3, 0.6, 1.4], [0.5, 0.48, 1.3], [0.5, 0.5, 1.05], [0.4, 0.55, 1.2], [0.3, 0.6, 1.2], [0.5, 0.46, 1.35], [0.68, 0.38, 1.3], [0.5, 0.5, 1.05], [0.68, 0.36, 1.35], [0.7, 0.34, 1.5]]
+        'poem-5': [[0.42, 0.5, 1], [0.3, 0.6, 1.3], [0.3, 0.6, 1.4], [0.5, 0.48, 1.3], [0.5, 0.5, 1.05], [0.4, 0.55, 1.2], [0.3, 0.6, 1.2], [0.5, 0.46, 1.35], [0.68, 0.38, 1.3], [0.5, 0.5, 1.05], [0.68, 0.36, 1.35], [0.7, 0.34, 1.5]],
+        // everyone, past the lens, not for your eyes, one after another, the last one to explode, another cloud, the telescope that waits, the lighthouse
+        'poem-6': [[0.59, 0.5, 1], [0.5, 0.4, 1.05], [0.52, 0.34, 1.3], [0.5, 0.34, 1.15], [0.52, 0.34, 1.45], [0.44, 0.42, 1.2], [0.64, 0.58, 1.1], [0.59, 0.5, 1]]
     };
 
     // the poems' pictures wait until the home page has opened, so they never slow it down
@@ -260,7 +262,7 @@ window.Explore = (function () {
         if (i < 0) {
             run(wallStep);
             if (was && !small.matches && !reduce.matches && wall.animate) wall.animate([{ top: 0, width: '41vw', height: '100vh' }, {}], { duration: 900, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
-            // have all five ready, so pointing at one starts it at once
+            // have all of them ready, so pointing at one starts it at once
             if (!small.matches) setTimeout(function () { if (poems.classList.contains('is-shown')) windows.forEach(function (w, k) { load(k); }); }, 1500);
             return null;
         }
@@ -557,7 +559,7 @@ window.Explore = (function () {
         const words = !open || far < 120 || window.scrollY > 24 ? '' : open === research ? 'Scroll to read them one by one' : open === poems ? (reading ? 'Scroll to read the poem' : '') : open.id === 'CV' ? 'Scroll to read on' : '';
         clearTimeout(soon);
         if (!words) { hint.classList.remove('is-on'); return; }
-        soon = setTimeout(function () { hint.hidden = false; more.textContent = words; void hint.offsetWidth; hint.classList.add('is-on'); }, 700);
+        soon = setTimeout(function () { hint.hidden = false; more.textContent = words; void hint.offsetWidth; hint.classList.add('is-on'); }, window.Moon.on() ? 0 : 700);        // on phones it comes with the page, not after it
     }
     more.addEventListener('click', function () {
         const go = open => window.scrollBy({ top: open, behavior: still() ? 'auto' : 'smooth' });

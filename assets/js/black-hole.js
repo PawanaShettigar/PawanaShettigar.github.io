@@ -2,7 +2,7 @@
 // THE VAULT'S BLACK HOLE
 // Not a picture or a film: for every point on the screen, light is followed
 // along the curved path it really takes around the hole.
-// BlackHole.show(canvas) starts it; BlackHole.rest() stops it.
+// BlackHole.prepare(canvas) makes it ready, BlackHole.show(canvas) starts it; BlackHole.rest() stops it.
 // =========================================
 window.BlackHole = (function () {
 
@@ -14,6 +14,7 @@ window.BlackHole = (function () {
 
     // Leaving a section: everything that moves stops
     function rest() {
+        asked++;
         running.forEach(function (f) { f(); });
         running = [];
     }
@@ -80,29 +81,45 @@ window.BlackHole = (function () {
             gl_FragColor = vec4(pow(col, vec3(0.92)), 1.0);
         }`;
 
+    // The hole is made ready beside the page, which stays free meanwhile: sections.js asks for it when someone sets off for the vault
+    function prepare(canvas) {
+        if (canvas.made) return canvas.made;
+        const gl = canvas.getContext('webgl', { antialias: false, depth: false, powerPreference: 'low-power' });
+        if (!gl) return canvas.made = Promise.reject();
+        const pr = gl.createProgram(), side = gl.getExtension('KHR_parallel_shader_compile');
+        const parts = [[gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'], [gl.FRAGMENT_SHADER, HOLE]].map(function (x) {
+            const sh = gl.createShader(x[0]);
+            gl.shaderSource(sh, x[1]);
+            gl.compileShader(sh);
+            gl.attachShader(pr, sh);
+            return sh;
+        });
+        gl.linkProgram(pr);
+        canvas.made = new Promise(function (done, fail) {
+            (function ask() {
+                if (side && !gl.getProgramParameter(pr, side.COMPLETION_STATUS_KHR)) { setTimeout(ask, 30); return; }
+                if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.warn('Black hole:', gl.getShaderInfoLog(parts[1])); fail(); return; }
+                gl.useProgram(pr);
+                gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+                const at = gl.getAttribLocation(pr, 'a');
+                gl.enableVertexAttribArray(at);
+                gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+                canvas.hole = { gl: gl, t: 12 };
+                ['res', 'centre', 't', 'zoom', 'sky', 'warm', 'hot'].forEach(function (k) { canvas.hole[k + 'At'] = gl.getUniformLocation(pr, k); });
+                done();
+            })();
+        });
+        canvas.made.catch(function () {});
+        return canvas.made;
+    }
+
+    let asked = 0;
     function show(canvas) {
-        if (!canvas.hole) {
-            const gl = canvas.getContext('webgl', { antialias: false, depth: false, powerPreference: 'low-power' });
-            if (!gl) return;
-            const pr = gl.createProgram();
-            [[gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'], [gl.FRAGMENT_SHADER, HOLE]].forEach(function (x) {
-                const sh = gl.createShader(x[0]);
-                gl.shaderSource(sh, x[1]);
-                gl.compileShader(sh);
-                if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.warn('Black hole:', gl.getShaderInfoLog(sh));
-                gl.attachShader(pr, sh);
-            });
-            gl.linkProgram(pr);
-            if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-            gl.useProgram(pr);
-            gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-            gl.enableVertexAttribArray(0);
-            gl.bindAttribLocation(pr, 0, 'a');
-            gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0);
-            canvas.hole = { gl: gl, t: 12 };
-            ['res', 'centre', 't', 'zoom', 'sky', 'warm', 'hot'].forEach(function (k) { canvas.hole[k + 'At'] = gl.getUniformLocation(pr, k); });
-        }
+        const me = ++asked;
+        prepare(canvas).then(function () { if (me === asked) run(canvas); }, function () {});
+    }
+    function run(canvas) {
         const H = canvas.hole, gl = H.gl;
         let stop = false, last = null, drawn = 0, shape = '';
         const draw = function () {
@@ -138,5 +155,5 @@ window.BlackHole = (function () {
         running.push(function () { stop = true; });
     }
 
-    return { show: show, rest: rest, place: place };
+    return { prepare: prepare, show: show, rest: rest, place: place };
 })();

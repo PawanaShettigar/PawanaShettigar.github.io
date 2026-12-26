@@ -45,19 +45,35 @@
 		}
 		</script>
 		<link rel="preload" as="image" href="images/astronaut-bg.jpg" fetchpriority="high" media="(min-aspect-ratio: 6/5)" />
-		<link rel="preload" as="image" href="images/moon-land-228.webp" fetchpriority="high" media="(max-aspect-ratio: 4545/10000)" />
-		<link rel="preload" as="image" href="images/moon-land-216.webp" fetchpriority="high" media="(min-aspect-ratio: 10/22) and (max-aspect-ratio: 4761/10000)" />
-		<link rel="preload" as="image" href="images/moon-land-205.webp" fetchpriority="high" media="(min-aspect-ratio: 10/21) and (max-aspect-ratio: 4999/10000)" />
-		<link rel="preload" as="image" href="images/moon-land-195.webp" fetchpriority="high" media="(min-aspect-ratio: 1/2) and (max-aspect-ratio: 5263/10000)" />
-		<link rel="preload" as="image" href="images/moon-land-185.webp" fetchpriority="high" media="(min-aspect-ratio: 10/19) and (max-aspect-ratio: 5555/10000)" />
-		<link rel="preload" as="image" href="images/moon-land-175.webp" fetchpriority="high" media="(min-aspect-ratio: 10/18) and (max-aspect-ratio: 5882/10000)" />
-		<link rel="preload" as="image" href="images/moon-land-165.webp" fetchpriority="high" media="(min-aspect-ratio: 10/17) and (max-aspect-ratio: 6299/10000)" />
-		<link rel="preload" as="image" href="images/moon-land-149.webp" fetchpriority="high" media="(min-aspect-ratio: 63/100) and (max-aspect-ratio: 7142/10000)" />
-		<link rel="preload" as="image" href="images/moon-land-130.webp" fetchpriority="high" media="(min-aspect-ratio: 10/14) and (max-aspect-ratio: 6/5)" />
-		<link rel="preload" as="image" href="images/moon-earth.webp" media="(max-aspect-ratio: 6/5)" />
+		<script>
+		// Phones: the finished picture of the Moon for this shape of screen is on its way before anything else, and stays (assets/js/moon.js).
+		// The shapes are height by width. The tallest one that still fits is used, so nothing on it is ever cut off
+		var MoonShape = (function (page) {
+			var SHAPES = [2.2, 2.1, 2, 1.9, 1.8, 1.7, 1.6, 1.5, 1.4, 1.25, 1.1, 0.95, 0.83], now = 0, img = null;
+			function file() { return '/images/moon-' + Math.round(now * 100) + '.webp?v=1'; }
+			function put() {
+				if (!img || !now) return;
+				var me = file(), here = function () { if (me === file()) img.classList.add('is-here'); };
+				img.classList.remove('is-here');
+				img.onerror = function () { document.querySelector('.home').classList.add('is-bare'); };
+				img.src = me;
+				if (img.complete && img.naturalWidth) here(); else if (img.decode) img.decode().then(here, function () { if (img.complete && img.naturalWidth) here(); }); else img.onload = here;
+			}
+			var it = {
+				pick: function (w, h) { for (var i = 0; i < SHAPES.length; i++) if (SHAPES[i] <= h / w + 0.004) return SHAPES[i]; return 0.83; },
+				use: function (r) { if (r === now) return; now = r; page.style.setProperty('--r', r); put(); },
+				show: function (el) { img = el; put(); }
+			};
+			if (innerWidth / innerHeight <= 1.2) {
+				it.use(it.pick(innerWidth, innerHeight));
+				if (location.hash.length < 2) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = file(); l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); }
+			}
+			return it;
+		})(document.documentElement);
+		</script>
 		<link rel="stylesheet" href="assets/css/main.css?v=sections4" />
-		<link rel="stylesheet" href="assets/css/sections.css?v=6" />
-		<link rel="stylesheet" href="assets/css/moon.css?v=6" media="(max-aspect-ratio: 6/5)" />
+		<link rel="stylesheet" href="assets/css/sections.css?v=7" />
+		<link rel="stylesheet" href="assets/css/moon.css?v=7" media="(max-aspect-ratio: 6/5)" />
 		<script>document.documentElement.classList.add('js')</script>
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css?v=4" /></noscript>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -65,8 +81,8 @@
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Jost:ital,wght@0,400;0,500;1,400&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" media="(max-aspect-ratio: 6/5)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Jost:ital,wght@0,400;0,500;1,400&display=swap" media="(min-aspect-ratio: 6/5)" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" media="not all" onload="this.media='(max-aspect-ratio: 6/5)'">
 
 </head>
 	<body class="is-preload">
@@ -115,9 +131,9 @@
 
 				<!-- Phones: the home page is a pink Moon with the names built on it (assets/js/moon.js, assets/css/moon.css). Computers show the header above instead -->
 				<div class="home">
-					<div class="land" aria-hidden="true"><i class="earth"></i><canvas></canvas></div>
+					<div class="land" aria-hidden="true"><img class="still" alt="" decoding="sync" draggable="false"><i class="earth"></i><canvas></canvas></div>
 					<p class="home-name" role="heading" aria-level="1"><span>Pawana</span> <span>Shettigar</span></p>
-					<p class="home-tag">Existing somewhere between space research and poetries</p>
+					<p class="home-tag"><span>Existing somewhere between</span> <span>space research and poetries</span></p>
 					<nav aria-label="Sections">
 						<a href="#intro" draggable="false">Intro</a>
 						<a href="#CV" draggable="false">CV</a>
@@ -126,6 +142,7 @@
 						<a href="#cosmic-vault" draggable="false">Vault</a>
 						<a href="#contact" draggable="false">Contact</a>
 					</nav>
+					<script>MoonShape.show(document.querySelector('.still'))</script>
 				</div>
 
 <!-- Main: one article per section. The script in assets/js/sections.js opens them by their address (#intro, #poem-2, #ashesha ...) -->
@@ -378,7 +395,7 @@
 	</section>
 </article>
 
-<!-- Poems: five windows with a film each (made in ElevenLabs for these poems). Opening one puts its film on the left and the poem on the right.
+<!-- Poems: six windows with a film each (made in ElevenLabs for these poems). Opening one puts its film on the left and the poem on the right.
      The words are plain text here: change them freely. How the film moves with each stanza is in assets/js/explore.js -->
 <article id="poem" class="section poems" data-title="Poems">
 	<header class="poems-head">
@@ -386,29 +403,11 @@
 		<p>This is where I pour my feelings and let go of any bitterness by interconnecting my emotions metaphorically with space &lt;3</p>
 	</header>
 	<div class="windows">
-		<a class="window" href="#poem-1" style="--shift: 0%">
-			<span class="film"><video data-src="images/poems/cage.mp4" data-poster="images/poems/cage.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
-			<span class="window-name">Thought I finally seized the edge</span>
-			<span class="window-name window-name-large" aria-hidden="true">Thought I finally seized the edge</span>
-			<span class="window-name window-name-spine" aria-hidden="true">Thought I finally seized the edge</span>
-		</a>
-		<a class="window" href="#poem-2" style="--shift: 0%">
-			<span class="film"><video data-src="images/poems/galaxy.mp4" data-poster="images/poems/galaxy.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
-			<span class="window-name">The Whispers of the Galaxies</span>
-			<span class="window-name window-name-large" aria-hidden="true">The Whispers of the Galaxies</span>
-			<span class="window-name window-name-spine" aria-hidden="true">The Whispers of the Galaxies</span>
-		</a>
-		<a class="window" href="#poem-3" style="--shift: -3%">
-			<span class="film"><video data-src="images/poems/window.mp4" data-poster="images/poems/window.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
-			<span class="window-name">Could’ve been the Jupiter to my Earth</span>
-			<span class="window-name window-name-large" aria-hidden="true">Could’ve been the Jupiter to my Earth</span>
-			<span class="window-name window-name-spine" aria-hidden="true">Could’ve been the Jupiter to my Earth</span>
-		</a>
-		<a class="window" href="#poem-4" style="--shift: -2%">
-			<span class="film"><video data-src="images/poems/mars.mp4" data-poster="images/poems/mars.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
-			<span class="window-name">Critical to Escape</span>
-			<span class="window-name window-name-large" aria-hidden="true">Critical to Escape</span>
-			<span class="window-name window-name-spine" aria-hidden="true">Critical to Escape</span>
+		<a class="window" href="#poem-6" style="--shift: 0%">
+			<span class="film"><video data-src="images/poems/kenopsia.mp4" data-poster="images/poems/kenopsia.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">Supernova Kenopsia</span>
+			<span class="window-name window-name-large" aria-hidden="true">Supernova Kenopsia</span>
+			<span class="window-name window-name-spine" aria-hidden="true">Supernova Kenopsia</span>
 		</a>
 		<a class="window" href="#poem-5" style="--shift: 4%">
 			<span class="film"><video data-src="images/poems/stars.mp4" data-poster="images/poems/stars.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
@@ -416,145 +415,74 @@
 			<span class="window-name window-name-large" aria-hidden="true">The Star That Got A Way</span>
 			<span class="window-name window-name-spine" aria-hidden="true">The Star That Got A Way</span>
 		</a>
+		<a class="window" href="#poem-4" style="--shift: -2%">
+			<span class="film"><video data-src="images/poems/mars.mp4" data-poster="images/poems/mars.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">Critical to Escape</span>
+			<span class="window-name window-name-large" aria-hidden="true">Critical to Escape</span>
+			<span class="window-name window-name-spine" aria-hidden="true">Critical to Escape</span>
+		</a>
+		<a class="window" href="#poem-3" style="--shift: -3%">
+			<span class="film"><video data-src="images/poems/window.mp4" data-poster="images/poems/window.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">Could’ve been the Jupiter to my Earth</span>
+			<span class="window-name window-name-large" aria-hidden="true">Could’ve been the Jupiter to my Earth</span>
+			<span class="window-name window-name-spine" aria-hidden="true">Could’ve been the Jupiter to my Earth</span>
+		</a>
+		<a class="window" href="#poem-2" style="--shift: 0%">
+			<span class="film"><video data-src="images/poems/galaxy.mp4" data-poster="images/poems/galaxy.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">The Whispers of the Galaxies</span>
+			<span class="window-name window-name-large" aria-hidden="true">The Whispers of the Galaxies</span>
+			<span class="window-name window-name-spine" aria-hidden="true">The Whispers of the Galaxies</span>
+		</a>
+		<a class="window" href="#poem-1" style="--shift: 0%">
+			<span class="film"><video data-src="images/poems/cage.mp4" data-poster="images/poems/cage.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">Thought I finally seized the edge</span>
+			<span class="window-name window-name-large" aria-hidden="true">Thought I finally seized the edge</span>
+			<span class="window-name window-name-spine" aria-hidden="true">Thought I finally seized the edge</span>
+		</a>
 	</div>
 
-	<section class="poem" id="poem-1" aria-labelledby="poem-1-title">
+	<section class="poem" id="poem-6" aria-labelledby="poem-6-title">
 		<p class="back"><a href="#poem">All poems</a></p>
-		<h3 id="poem-1-title" tabindex="-1">Thought I finally seized the edge</h3>
+		<h3 id="poem-6-title" tabindex="-1">Supernova Kenopsia</h3>
 		<p class="stanza">
-			<span>In a cage, with key in the pocket wearing an attire with no pockets</span>
-			<span>They own the keys, they own the cage, they sit on their thrones with their rusty lockets</span>
+			<span>“Everyone say GALAXYYY”</span>
+			<span><em>Click! click!</em></span>
 		</p>
 		<p class="stanza">
-			<span>Ohh! Privilege of their sanctimonious greed</span>
-			<span>I can sense their witty smile; As I shed the tears of ordeal</span>
-			<span>Clawing through their bluest flames for the key</span>
-			<span>With my hopes dying in their cold decree</span>
+			<span>I slipped past your lens</span>
+			<span>Around the stars you call home</span>
 		</p>
 		<p class="stanza">
-			<span>Gazed at me with their sympathetic eyes</span>
-			<span>And gave the key as a frozen prize</span>
+			<span>I am a supernova behind a dust cloud</span>
+			<span>Not something your eyes can behold</span>
 		</p>
 		<p class="stanza">
-			<span>My heart whispered “<em>That’s a trick</em>”</span>
-			<span>Crept towards the lock with the freedom in my hands</span>
-			<span>only to realize the lock was my <em>biometric</em></span>
-		</p>
-		<p class="onward"><a class="next" href="#poem-2"><span>Next poem</span>The Whispers of the Galaxies</a></p>
-	</section>
-	<section class="poem" id="poem-2" aria-labelledby="poem-2-title">
-		<p class="back"><a href="#poem">All poems</a></p>
-		<h3 id="poem-2-title" tabindex="-1">The Whispers of the Galaxies</h3>
-		<p class="stanza">
-			<span>You hear my silent roar,</span>
-			<span>As the cosmic sinkhole within me gnaws at my core.</span>
+			<span>Once a star with the stars I called home</span>
+			<span>Home till our stellar deaths drew near</span>
+			<span>One after another</span>
+			<span>And we dwindled down to three</span>
+			<span>Then two and then the sky knew only me</span>
 		</p>
 		<p class="stanza">
-			<span>I’m the galaxy;</span>
-			<span>You ruminate to feed your space fantasy.</span>
+			<span>Being the last one to explode</span>
+			<span>I could see the remnants of our cherished moments</span>
+			<span>Pulsating with the echoes of our past</span>
+			<span>Striking me with this heavy beam of kenopsia</span>
 		</p>
 		<p class="stanza">
-			<span>You frame me as elliptical;</span>
-			<span>While the veins in my arms scream in a spiral.</span>
-			<span>Your telescope tries;</span>
-			<span>But your angle lies.</span>
+			<span>Slingshotted far enough that I found myself behind another cloud</span>
 		</p>
 		<p class="stanza">
-			<span>Fueled by passion, you bound to commit,</span>
-			<span>You pace with your pen and I pace in my orbit.</span>
-			<span>As I move away from my fellas, you take note</span>
-			<span>And verdict it as your final quote.</span>
+			<span>Now I’m here</span>
+			<span>Waiting for you to point your radio telescope at me</span>
+			<span><em>Click! Click!</em></span>
+			<span>Whoops, your lens was still chasing the others and never me</span>
 		</p>
 		<p class="stanza">
-			<span>Your ink screams in blue to its final extent;</span>
-			<span>Too far from me to ever know my present.</span>
-			<span>In aftermath; it turns out to be one of your illusions,</span>
-			<span>A forever relic to my past allusions.</span>
-		</p>
-		<p class="onward"><a class="next" href="#poem-3"><span>Next poem</span>Could’ve been the Jupiter to my Earth</a></p>
-	</section>
-	<section class="poem" id="poem-3" aria-labelledby="poem-3-title">
-		<p class="back"><a href="#poem">All poems</a></p>
-		<h3 id="poem-3-title" tabindex="-1">Could’ve been the Jupiter to my Earth</h3>
-		<p class="stanza">
-			<span>With the bill of my deferred dreams due</span>
-			<span>Knocked on a door carved to refuse</span>
-		</p>
-		<p class="stanza">
-			<span>Though with bricks laid to drown my screams</span>
-			<span>You lit up a path from your window, burning bright</span>
-			<span>When on the floor I cried, waiting for a guiding light</span>
-		</p>
-		<p class="stanza">
-			<span>Did you protect me from the hail storm of meteors?</span>
-			<span>Did you do it for me?</span>
-			<span>Or was it for the rest three?</span>
-			<span>Or was it for the ones that orbit around you?</span>
-		</p>
-		<p class="stanza">
-			<span>Can you see me while you are surrounded by the <em>ninety fives</em>?</span>
-			<span>Hello?</span>
-			<span>Where’d I go (4 u)?</span>
-		</p>
-		<p class="stanza">
-			<span>Passing right by you the meteor hit me hard</span>
-			<span>Leaving me eternally scarred</span>
-			<span>Scar turned into scars</span>
-			<span>But we were so afar</span>
-		</p>
-		<p class="stanza">
-			<span>I won’t confess that I waited for your shield</span>
-			<span>but would the debris of wax tears of my candle lie?</span>
-		</p>
-		<p class="stanza">
-			<span>Wondering if it really was the light from your lantern being refracted</span>
-			<span>or a reflection from the broken pieces of mirror in your room.</span>
-			<span>Maybe it was a mirage of illusions as my hope was being crushed</span>
-			<span>and swallowed by the blackholes in my mind.</span>
-		</p>
-		<p class="stanza">
-			<span>Yet at the last flicker of my candle I implored</span>
-			<span>Would you care if you saw my bruises?</span>
-			<span>Or would it just blend with the other ninety fives?</span>
-			<span>Though I wish you would, but I think it would</span>
-		</p>
-		<p class="onward"><a class="next" href="#poem-4"><span>Next poem</span>Critical to Escape</a></p>
-	</section>
-	<section class="poem" id="poem-4" aria-labelledby="poem-4-title">
-		<p class="back"><a href="#poem">All poems</a></p>
-		<h3 id="poem-4-title" tabindex="-1">Critical to Escape</h3>
-		<p class="stanza">
-			<span><em>“Stay for them, Stay for them”</em>, I implored</span>
-			<span>As I was being tied by your gravitational pull to be the Peter Pan of the cohort</span>
-		</p>
-		<p class="stanza">
-			<span>Must I really escape your orbit, while the rest remain stranded?</span>
-		</p>
-		<p class="stanza">
-			<span>Questioned the moon if it ever howls back at the wolves</span>
-			<span>But I yearned to see the apricity while being covered in your dust storms</span>
-			<span>If we were on Mars, then why so blue?</span>
-			<span>So selfish of me to plummet your views on how I should stay</span>
-			<span>cause of what you inculcated in me and the rest</span>
-		</p>
-		<p class="stanza">
-			<span>But I don’t know what I gained or how I grew;</span>
-			<span>The only thing that grew was my fraught to leave</span>
-			<span>and the only thing that syncopated was our existence.</span>
-		</p>
-		<p class="stanza">
-			<span>The rabbit from those old tales</span>
-			<span>except I refuse to rest my potential and let the tortoise win.</span>
-			<span>Propelled myself far enough to never look back</span>
-			<span>At the crater that was supposed to make me greater</span>
-		</p>
-		<p class="stanza">
-			<span>So tell me, was I at fault for leaving your orbit and the rest stranded?</span>
-		</p>
-		<p class="stanza">
-			<span>A sense of relief hit the ice in my veins</span>
-			<span>as I finally became the bolter;</span>
-			<span>Now away from your gravity all clean and bolder</span>
+			<span>Somewhere along the way,</span>
+			<span>I became a lighthouse</span>
+			<span>restlessly sweeping in the vastness of space</span>
+			<span>In the hope of finding them again</span>
 		</p>
 		<p class="onward"><a class="next" href="#poem-5"><span>Next poem</span>The Star That Got A Way</a></p>
 	</section>
@@ -619,7 +547,147 @@
 			<span>Cosmically yours,</span>
 			<span>The runaway star</span>
 		</p>
+		<p class="onward"><a class="next" href="#poem-4"><span>Next poem</span>Critical to Escape</a></p>
+	</section>
+	<section class="poem" id="poem-4" aria-labelledby="poem-4-title">
+		<p class="back"><a href="#poem">All poems</a></p>
+		<h3 id="poem-4-title" tabindex="-1">Critical to Escape</h3>
+		<p class="stanza">
+			<span><em>“Stay for them, Stay for them”</em>, I implored</span>
+			<span>As I was being tied by your gravitational pull to be the Peter Pan of the cohort</span>
+		</p>
+		<p class="stanza">
+			<span>Must I really escape your orbit, while the rest remain stranded?</span>
+		</p>
+		<p class="stanza">
+			<span>Questioned the moon if it ever howls back at the wolves</span>
+			<span>But I yearned to see the apricity while being covered in your dust storms</span>
+			<span>If we were on Mars, then why so blue?</span>
+			<span>So selfish of me to plummet your views on how I should stay</span>
+			<span>cause of what you inculcated in me and the rest</span>
+		</p>
+		<p class="stanza">
+			<span>But I don’t know what I gained or how I grew;</span>
+			<span>The only thing that grew was my fraught to leave</span>
+			<span>and the only thing that syncopated was our existence.</span>
+		</p>
+		<p class="stanza">
+			<span>The rabbit from those old tales</span>
+			<span>except I refuse to rest my potential and let the tortoise win.</span>
+			<span>Propelled myself far enough to never look back</span>
+			<span>At the crater that was supposed to make me greater</span>
+		</p>
+		<p class="stanza">
+			<span>So tell me, was I at fault for leaving your orbit and the rest stranded?</span>
+		</p>
+		<p class="stanza">
+			<span>A sense of relief hit the ice in my veins</span>
+			<span>as I finally became the bolter;</span>
+			<span>Now away from your gravity all clean and bolder</span>
+		</p>
+		<p class="onward"><a class="next" href="#poem-3"><span>Next poem</span>Could’ve been the Jupiter to my Earth</a></p>
+	</section>
+	<section class="poem" id="poem-3" aria-labelledby="poem-3-title">
+		<p class="back"><a href="#poem">All poems</a></p>
+		<h3 id="poem-3-title" tabindex="-1">Could’ve been the Jupiter to my Earth</h3>
+		<p class="stanza">
+			<span>With the bill of my deferred dreams due</span>
+			<span>Knocked on a door carved to refuse</span>
+		</p>
+		<p class="stanza">
+			<span>Though with bricks laid to drown my screams</span>
+			<span>You lit up a path from your window, burning bright</span>
+			<span>When on the floor I cried, waiting for a guiding light</span>
+		</p>
+		<p class="stanza">
+			<span>Did you protect me from the hail storm of meteors?</span>
+			<span>Did you do it for me?</span>
+			<span>Or was it for the rest three?</span>
+			<span>Or was it for the ones that orbit around you?</span>
+		</p>
+		<p class="stanza">
+			<span>Can you see me while you are surrounded by the <em>ninety fives</em>?</span>
+			<span>Hello?</span>
+			<span>Where’d I go (4 u)?</span>
+		</p>
+		<p class="stanza">
+			<span>Passing right by you the meteor hit me hard</span>
+			<span>Leaving me eternally scarred</span>
+			<span>Scar turned into scars</span>
+			<span>But we were so afar</span>
+		</p>
+		<p class="stanza">
+			<span>I won’t confess that I waited for your shield</span>
+			<span>but would the debris of wax tears of my candle lie?</span>
+		</p>
+		<p class="stanza">
+			<span>Wondering if it really was the light from your lantern being refracted</span>
+			<span>or a reflection from the broken pieces of mirror in your room.</span>
+			<span>Maybe it was a mirage of illusions as my hope was being crushed</span>
+			<span>and swallowed by the blackholes in my mind.</span>
+		</p>
+		<p class="stanza">
+			<span>Yet at the last flicker of my candle I implored</span>
+			<span>Would you care if you saw my bruises?</span>
+			<span>Or would it just blend with the other ninety fives?</span>
+			<span>Though I wish you would, but I think it would</span>
+		</p>
+		<p class="onward"><a class="next" href="#poem-2"><span>Next poem</span>The Whispers of the Galaxies</a></p>
+	</section>
+	<section class="poem" id="poem-2" aria-labelledby="poem-2-title">
+		<p class="back"><a href="#poem">All poems</a></p>
+		<h3 id="poem-2-title" tabindex="-1">The Whispers of the Galaxies</h3>
+		<p class="stanza">
+			<span>You hear my silent roar,</span>
+			<span>As the cosmic sinkhole within me gnaws at my core.</span>
+		</p>
+		<p class="stanza">
+			<span>I’m the galaxy;</span>
+			<span>You ruminate to feed your space fantasy.</span>
+		</p>
+		<p class="stanza">
+			<span>You frame me as elliptical;</span>
+			<span>While the veins in my arms scream in a spiral.</span>
+			<span>Your telescope tries;</span>
+			<span>But your angle lies.</span>
+		</p>
+		<p class="stanza">
+			<span>Fueled by passion, you bound to commit,</span>
+			<span>You pace with your pen and I pace in my orbit.</span>
+			<span>As I move away from my fellas, you take note</span>
+			<span>And verdict it as your final quote.</span>
+		</p>
+		<p class="stanza">
+			<span>Your ink screams in blue to its final extent;</span>
+			<span>Too far from me to ever know my present.</span>
+			<span>In aftermath; it turns out to be one of your illusions,</span>
+			<span>A forever relic to my past allusions.</span>
+		</p>
 		<p class="onward"><a class="next" href="#poem-1"><span>Next poem</span>Thought I finally seized the edge</a></p>
+	</section>
+	<section class="poem" id="poem-1" aria-labelledby="poem-1-title">
+		<p class="back"><a href="#poem">All poems</a></p>
+		<h3 id="poem-1-title" tabindex="-1">Thought I finally seized the edge</h3>
+		<p class="stanza">
+			<span>In a cage, with key in the pocket wearing an attire with no pockets</span>
+			<span>They own the keys, they own the cage, they sit on their thrones with their rusty lockets</span>
+		</p>
+		<p class="stanza">
+			<span>Ohh! Privilege of their sanctimonious greed</span>
+			<span>I can sense their witty smile; As I shed the tears of ordeal</span>
+			<span>Clawing through their bluest flames for the key</span>
+			<span>With my hopes dying in their cold decree</span>
+		</p>
+		<p class="stanza">
+			<span>Gazed at me with their sympathetic eyes</span>
+			<span>And gave the key as a frozen prize</span>
+		</p>
+		<p class="stanza">
+			<span>My heart whispered “<em>That’s a trick</em>”</span>
+			<span>Crept towards the lock with the freedom in my hands</span>
+			<span>only to realize the lock was my <em>biometric</em></span>
+		</p>
+		<p class="onward"><a class="next" href="#poem-6"><span>Next poem</span>Supernova Kenopsia</a></p>
 	</section>
 </article>
 
@@ -630,7 +698,7 @@
 	<div class="vault-text">
 		<h2 tabindex="-1">Cosmic Vault</h2>
 		<p class="lead vault-lead">Nothing gets out until you have seen everything.</p>
-		<p class="vault-how">Thirteen lights are scattered across this site: eight projects and five poems. Visit a project, or read a poem to its last line, and its light falls in here.</p>
+		<p class="vault-how">Fourteen lights are scattered across this site: eight projects and six poems. Visit a project, or read a poem to its last line, and its light falls in here.</p>
 		<p class="vault-count" role="status"></p>
 		<p class="vault-go"><a class="button" href="#poem"></a></p>
 	</div>
@@ -733,10 +801,10 @@
 			</button>
 
 		<!-- Scripts -->
-			<script src="assets/js/black-hole.js?v=3"></script>
-			<script src="assets/js/explore.js?v=4"></script>
-			<script src="assets/js/moon.js?v=5"></script>
-			<script src="assets/js/sections.js?v=5"></script>
+			<script src="assets/js/black-hole.js?v=4"></script>
+			<script src="assets/js/explore.js?v=5"></script>
+			<script src="assets/js/moon.js?v=6"></script>
+			<script src="assets/js/sections.js?v=6"></script>
 			<script src="assets/js/astronaut.js?v=3"></script>
 			<script src="assets/js/depth.js?v=1"></script>
 
