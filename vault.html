@@ -1,0 +1,1897 @@
+<!DOCTYPE HTML>
+<!--
+	Dimension by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<!-- Made by make-pages.py from index.html: change it there, then run it again -->
+		<title>Cosmic Vault, Pawana Shettigar</title>
+		<meta charset="utf-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="Fourteen lights are scattered across this site: eight projects and six poems. Visit a project, or read a poem to its last line, and its light falls in here." />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" type="image/png" href="/images/icon-192.png" sizes="192x192" />
+		<link rel="apple-touch-icon" href="/images/icon-180.png" />
+		<meta name="theme-color" content="#1e0b11" media="(max-aspect-ratio: 6/5)" />
+		<meta name="theme-color" content="#201919" />
+		<link rel="canonical" href="https://pawanashettigar.github.io/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Pawana Shettigar" />
+		<meta property="og:title" content="Cosmic Vault, Pawana Shettigar" />
+		<meta property="og:description" content="Fourteen lights are scattered across this site: eight projects and six poems. Visit a project, or read a poem to its last line, and its light falls in here." />
+		<meta property="og:url" content="https://pawanashettigar.github.io/vault" />
+		<meta property="og:image" content="https://pawanashettigar.github.io/images/share.jpg" />
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="The name Pawana Shettigar between Saturn and a floating astronaut, above a spiral galaxy" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@type": "Person",
+			"name": "Pawana Shettigar",
+			"url": "https://pawanashettigar.github.io/",
+			"description": "I’m Pawana, a physics student. I read galaxies for research, and write poems about them for everything else.",
+			"jobTitle": "Physics student",
+			"affiliation": { "@type": "CollegeOrUniversity", "name": "B.K. Birla College of Arts, Science and Commerce, Kalyan" },
+			"knowsAbout": ["Seyfert galaxies", "Active galactic nuclei", "Astrophysics", "Poetry"],
+			"sameAs": [
+				"https://www.linkedin.com/in/pawana-shettigar-182087374",
+				"https://github.com/PawanaShettigar",
+				"https://orcid.org/0009-0002-8161-0048"
+			]
+		}
+		</script>
+		<script>
+		// Every poem's link says its name. Links from before, when the poems had numbers, still open the right one
+		var OldLinks = {
+			'poem-1': 'thought-i-finally-seized-the-edge',
+			'poem-2': 'the-whispers-of-the-galaxies',
+			'poem-3': 'couldve-been-the-jupiter-to-my-earth',
+			'poem-4': 'critical-to-escape',
+			'poem-5': 'the-star-that-got-a-way',
+			'poem-6': 'supernova-kenopsia'
+		};
+		// What the address says and how it changes. Every section, poem and project has an address of its own: /cv, /poems,
+		// /supernova-kenopsia. make-pages.py makes the file behind each of them. "addresschange" says the address has moved
+		var Address = (function () {
+			var HOST = 'https://pawanashettigar.github.io', last = null, travelled = false;
+			var PAGES = { 'intro': 'intro', 'CV': 'cv', 'research-work-and-projects': 'research', 'poem': 'poems', 'cosmic-vault': 'vault', 'contact': 'contact' }, SECTIONS = {};
+			Object.keys(PAGES).forEach(function (id) { SECTIONS[PAGES[id]] = id; });
+			function own(id) { return /^[a-z-]+$/.test(id) && !!document.querySelector('.window[href="/' + id + '"], .works a[href="/' + id + '"]'); }
+			function url(id) { return PAGES[id] ? '/' + PAGES[id] : own(id) ? '/' + id : id ? '/#' + id : '/'; }
+			// what a link, or the address itself, leads to: a section, a poem, a project, '' for the home page, null for anything else
+			function of(a) {
+				if (a.origin !== location.origin) return null;
+				var name = a.hash.slice(1), page = a.pathname.slice(1);
+				try { name = decodeURIComponent(name); } catch (e) {}
+				if (name) return OldLinks[name] || SECTIONS[name] || name;      // links from before: /#CV, /#supernova-kenopsia
+				if (!page || page === 'index.html') return '';
+				return SECTIONS[page] || (own(page) ? page : null);
+			}
+			function id() { return of(location) || ''; }
+			function say() { window.dispatchEvent(new Event('addresschange')); }
+			// the address follows what is on the screen, without a step for the back button
+			function show(name) {
+				last = name;
+				if (location.pathname + location.hash !== url(name)) history.replaceState(null, '', url(name));
+				// what a phone shares. For search engines, which never travel, the sections stay parts of the home page
+				if (travelled || own(name)) document.querySelector('link[rel="canonical"]').href = HOST + url(name);
+			}
+			function go(name) {
+				travelled = true;
+				if (name !== id()) history.pushState(null, '', url(name));
+				show(name);
+				setTimeout(say, 0);
+			}
+			// the back button, or an address typed by hand: some browsers report it twice
+			function moved() { var before = last; travelled = true; show(id()); if (last !== before) say(); }
+			window.addEventListener('popstate', moved);
+			window.addEventListener('hashchange', moved);
+			return { id: id, of: of, url: url, show: show, go: go };
+		})();
+		</script>
+		<link rel="preload" as="image" href="images/astronaut-bg.jpg" fetchpriority="high" media="(min-aspect-ratio: 6/5)" />
+		<script>
+		// Phones: the finished picture of the Moon for this shape of screen is on its way before anything else, and stays (assets/js/moon.js).
+		// The shapes are height by width. The tallest one that still fits is used, so nothing on it is ever cut off
+		var MoonShape = (function (page) {
+			var SHAPES = [2.2, 2.1, 2, 1.9, 1.8, 1.7, 1.6, 1.5, 1.4, 1.25, 1.1, 0.95, 0.83], now = 0, img = null;
+			function file() { return '/images/moon-' + Math.round(now * 100) + '.webp?v=1'; }
+			function put() {
+				if (!img || !now) return;
+				var me = file(), here = function () { if (me === file()) img.classList.add('is-here'); };
+				img.classList.remove('is-here');
+				img.onerror = function () { document.querySelector('.home').classList.add('is-bare'); };
+				img.src = me;
+				if (img.complete && img.naturalWidth) here(); else if (img.decode) img.decode().then(here, function () { if (img.complete && img.naturalWidth) here(); }); else img.onload = here;
+			}
+			var it = {
+				pick: function (w, h) { for (var i = 0; i < SHAPES.length; i++) if (SHAPES[i] <= h / w + 0.004) return SHAPES[i]; return 0.83; },
+				use: function (r) { if (r === now) return; now = r; page.style.setProperty('--r', r); put(); },
+				show: function (el) { img = el; put(); }
+			};
+			if (innerWidth / innerHeight <= 1.2) {
+				it.use(it.pick(innerWidth, innerHeight));
+				if (!Address.id()) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = file(); l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l); }
+			}
+			return it;
+		})(document.documentElement);
+		</script>
+		<link rel="stylesheet" href="assets/css/main.css?v=sections4" />
+		<link rel="stylesheet" href="assets/css/sections.css?v=9" />
+		<link rel="stylesheet" href="assets/css/moon.css?v=9" media="(max-aspect-ratio: 6/5)" />
+		<script>document.documentElement.classList.add('js')</script>
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css?v=4" /><style>html body #main #cosmic-vault.section { display: block; opacity: 1; margin: 0 } html body #header, html body #footer { display: none } html body #wrapper { display: block; padding: 0 }</style></noscript>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Jost:ital,wght@0,400;0,500;1,400&display=swap" media="(min-aspect-ratio: 6/5)" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" media="not all" onload="this.media='(max-aspect-ratio: 6/5)'">
+
+</head>
+	<body class="is-preload">
+		<!-- Shown while a section is open -->
+		<nav class="topbar" aria-label="Sections" hidden>
+			<a class="topbar-name" href="/">Pawana Shettigar</a>
+			<ul>
+				<li><a href="/intro">Intro</a></li>
+				<li><a href="/cv">CV</a></li>
+				<li><a href="/research">Research</a></li>
+				<li><a href="/poems">Poems</a></li>
+				<li><a href="/vault">Vault</a></li>
+				<li><a href="/contact">Contact</a></li>
+			</ul>
+			<a class="lights" href="/vault" hidden></a>
+			<a class="topbar-home" href="/" aria-label="Back to the home page"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
+		</nav>
+		<!-- Tells people that there is more below, until they scroll -->
+		<p class="scroll-hint" hidden><button type="button"></button></p>
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Header -->
+					<header id="header">
+						<div class="logo">
+							<span class="icon fa-gem"></span>
+						</div>
+						<div class="content">
+							<div class="inner">
+								<h1 style="text-transform: none;">Pawana Shettigar</h1>
+								<p class="typewriter">Existing somewhere between space research and poetries</p>
+							</div>
+						</div>
+						<nav>
+							<ul>
+								<li><a href="/intro">Intro</a></li>
+								<li><a href="/cv">CV</a></li>
+								<li><a href="/research">Research</a></li>
+								<li><a href="/poems">Poems</a></li>
+								<li><a href="/vault">Vault</a></li>
+								<li><a href="/contact">Contact</a></li>
+							</ul>
+						</nav>
+					</header>
+
+				<!-- Phones: the home page is a pink Moon with the names built on it (assets/js/moon.js, assets/css/moon.css). Computers show the header above instead -->
+				<div class="home">
+					<div class="land" aria-hidden="true"><img class="still" alt="" decoding="sync" draggable="false"><i class="earth"></i><canvas></canvas></div>
+					<p class="home-name" role="heading" aria-level="1"><span>Pawana</span> <span>Shettigar</span></p>
+					<p class="home-tag"><span>Existing somewhere between</span> <span>space research and poetries</span></p>
+					<nav aria-label="Sections">
+						<a href="/intro" draggable="false">Intro</a>
+						<a href="/cv" draggable="false">CV</a>
+						<a href="/research" draggable="false">Research</a>
+						<a href="/poems" draggable="false">Poems</a>
+						<a href="/vault" draggable="false">Vault</a>
+						<a href="/contact" draggable="false">Contact</a>
+					</nav>
+					<script>MoonShape.show(document.querySelector('.still'))</script>
+				</div>
+
+<!-- Main: one article per section. The script in assets/js/sections.js opens them by their address (#intro, #supernova-kenopsia, #ashesha ...) -->
+<main id="main" hidden>
+
+<!-- Intro -->
+<article id="intro" class="section intro" data-title="Intro">
+	<div class="intro-text">
+		<h2 tabindex="-1">The far, and the humanly close</h2>
+		<p class="lead">I’m Pawana, a physics student. I read galaxies for research, and write poems about them for everything else.</p>
+		<p>Some days it is Seyfert galaxies: can a label drawn from a spectrum really be only about the angle we see it from? Other days it is the astronauts, and how we care for the ones we send beyond earth.</p>
+		<p>There are already footprints on the Moon, so I don’t see the sky as a limit. I would like us to keep walking, or as I say it, to take stardust to the stars.</p>
+		<ul class="paths">
+			<li><a href="/research"><i class="lens lens-research"></i>My research</a></li>
+			<li><a href="/poems"><i class="lens lens-poems"></i>My poems</a></li>
+			<li><a href="/contact"><i class="lens lens-hello"></i>Say hello</a></li>
+		</ul>
+	</div>
+</article>
+
+<!-- CV -->
+<article id="CV" class="section cv" data-title="CV">
+	<header class="section-head">
+		<h2 tabindex="-1">CV</h2>
+		<p>Second-year physics student, working on galaxies, planets and the people we send to space.</p>
+		<p><a class="button" href="/contact" data-note="cv">Request the full CV</a></p>
+	</header>
+	<div class="cv-body">
+		<section class="cv-group">
+			<h3>Education</h3>
+			<ul>
+				<li>
+					<p class="when">2025 to now</p>
+					<div><p class="what">B.Sc. Physics, minor in Mathematics</p><p>B.K. Birla College of Arts, Science and Commerce, Kalyan. CGPA 9.74 out of 10 after three semesters.</p></div>
+				</li>
+			</ul>
+		</section>
+		<section class="cv-group">
+			<h3>Research and leadership</h3>
+			<ul>
+				<li>
+					<p class="when">Nov 2026</p>
+					<div><p class="what">Team lead, NASA Space Apps Challenge</p><p>Led Team Selenites on the SPHEREx challenge, and built the interface and sky viewer of <a href="/ashesha">Ashesha</a>, named a Global Nominee.</p></div>
+				</li>
+				<li>
+					<p class="when">Aug 2026 to now</p>
+					<div><p class="what">Project administrator, space policy team paper</p><p>A comparative study of <a href="/satellite-policy">close-approach satellite activity</a>.</p></div>
+				</li>
+				<li>
+					<p class="when">Jul 2026 to now</p>
+					<div><p class="what">Reading the craters of the lunar south pole</p><p>Undergraduate research project. Manuscript in preparation.</p></div>
+				</li>
+				<li>
+					<p class="when">May to Sep 2026</p>
+					<div><p class="what">Teaching assistant, SHE ORBITS Space Exploration Summer School</p><p>Taught black holes, massive-star evolution, AGN and celestial coordinates, and supervised two student teams on galaxy morphology and exoplanet detection.</p></div>
+				</li>
+				<li>
+					<p class="when">2025 to now</p>
+					<div><p class="what">Research team lead and program director, Project Prova</p><p>Leading a misinformation-verification platform and running its internship program.</p></div>
+				</li>
+			</ul>
+		</section>
+		<section class="cv-group">
+			<h3>Publications</h3>
+			<ul>
+				<li>
+					<p class="when">2026</p>
+					<div><p class="what"><a href="https://doi.org/10.5281/zenodo.22261143" target="_blank" rel="noopener">Understanding the Cosmochemistry behind the Elemental Abundance of Seyfert Galaxies: A Review</a></p><p>The Journal of Rising Scientists (Research Girl), 1(1), A17.</p></div>
+				</li>
+			</ul>
+		</section>
+		<section class="cv-group">
+			<h3>Talks</h3>
+			<ul>
+				<li>
+					<p class="when">Feb 2026</p>
+					<div><p class="what">How Black Holes Decide the Fate of Galaxies</p><p>Oral talk, ICRAP-2026, VSSUT.</p></div>
+				</li>
+				<li>
+					<p class="when">Nov 2025</p>
+					<div><p class="what"><a href="https://www.researchgate.net/publication/397880685_Space_Habitat_Event_2025_Book_of_Abstracts" target="_blank" rel="noopener">Colour Psychology in Space Dynamics</a></p><p>Space Habitat Event 2025, Habitat Marte.</p></div>
+				</li>
+			</ul>
+		</section>
+		<section class="cv-group">
+			<h3>Awards and selected programs</h3>
+			<ul>
+				<li>
+					<p class="when">2026</p>
+					<div><p class="what">HARMAN New Face of Tech Scholarship</p><p>US$1,500 from the 1,000 Dreams Fund.</p></div>
+				</li>
+				<li>
+					<p class="when">2026</p>
+					<div><p class="what">ICTS Summer School for Women in Physics, Bengaluru</p><p>One of 60 selected nationwide.</p></div>
+				</li>
+				<li>
+					<p class="when">2026</p>
+					<div><p class="what">SHE ORBITS Spring School in Space Science</p><p>Led Team Aurora to second place.</p></div>
+				</li>
+				<li>
+					<p class="when">2025</p>
+					<div><p class="what">IAAC Silver Honour</p><p>International Astronomy and Astrophysics Competition, top 10% worldwide.</p></div>
+				</li>
+				<li>
+					<p class="when">2025</p>
+					<div><p class="what">National Space Week Quiz, Nehru Science Centre</p><p>Third prize.</p></div>
+				</li>
+				<li>
+					<p class="when">2025</p>
+					<div><p class="what">Virtual analog astronaut</p><p>Habitat Marte Mission 217, Brazil, and MMAARS Level 1, grade A+.</p></div>
+				</li>
+			</ul>
+		</section>
+		<section class="cv-group">
+			<h3>Skills</h3>
+			<ul>
+				<li>
+					<p class="when">Research</p>
+					<div><p class="plain">Systematic literature review, scientific writing, remote sensing (NASA ARSET)</p></div>
+				</li>
+				<li>
+					<p class="when">Computing</p>
+					<div><p class="plain">Python with NumPy, pandas and Matplotlib (basic), C++ (basic), LaTeX</p></div>
+				</li>
+				<li>
+					<p class="when">Languages</p>
+					<div><p class="plain">English, Hindi, Marathi and Tulu, and basic Russian</p></div>
+				</li>
+			</ul>
+		</section>
+	</div>
+</article>
+
+<!-- Research: one long read. The photograph on the left belongs to the part being read (assets/js/explore.js changes it) -->
+<article id="research-work-and-projects" class="section research" data-title="Research">
+	<div class="stage"></div>
+	<p class="credit stage-credit" aria-hidden="true"></p>
+	<header class="research-head">
+		<h2 tabindex="-1">Research work and projects</h2>
+		<p class="lead">I am interested in active galaxies: what their centres are made of, and how much of what we call them depends on where we look from.</p>
+		<ul class="works">
+			<li><a href="/seyfert-galaxies"><i class="lens" style="--view: url(/images/research/seyfert-galaxies.webp) 50% 50%  / cover"></i><span>Seyfert galaxies<small>Review, published</small></span></a></li>
+			<li><a href="/lagrange-points"><i class="lens" style="--view: url(/images/research/lagrange-points.webp) 8% 50% / cover"></i><span>Lagrange points<small>Paper, submitted</small></span></a></li>
+			<li><a href="/ashesha"><i class="lens" style="--view: url(/images/research/ashesha.webp) 50% 50%  / cover"></i><span>Ashesha<small>Space Apps Global Nominee</small></span></a></li>
+			<li><a href="/lunar-craters"><i class="lens" style="--view: url(/images/research/lunar-craters.webp) 72% 50% / cover"></i><span>Lunar south pole craters<small>Paper, in preparation</small></span></a></li>
+			<li><a href="/satellite-policy"><i class="lens" style="--view: url(/images/research/satellite-policy.webp) 50% 55% / cover"></i><span>Close-approach satellites<small>Paper, in progress</small></span></a></li>
+			<li><a href="/colour-mind-space"><i class="lens" style="--view: url(/images/research/colour-mind-space.webp) 50% 50%  / cover"></i><span>Colour, Mind &amp; Space<small>Review, in progress</small></span></a></li>
+			<li><a href="/prova"><i class="lens" style="--view: url(/images/research/prova.webp) 30% 70% / cover"></i><span>Project Prova<small>Misinformation project, prototype online</small></span></a></li>
+			<li><a href="/lames"><i class="lens" style="--view: url(/images/research/lames.webp) 62% 50% / cover"></i><span>LAMES<small>Astronaut support, early ideas</small></span></a></li>
+		</ul>
+		<p class="go"><a class="button" href="/contact" data-note="research">Get in touch about research</a> <a class="plain" href="/cv">See the CV</a></p>
+	</header>
+
+	<section class="story" id="seyfert-galaxies" data-name="Seyfert galaxies" data-alt="A spiral galaxy with a bright centre and pink star-forming clouds along its arms" data-at="50% 50%" aria-labelledby="seyfert-galaxies-title">
+		<p class="story-status">Published in September 2026</p>
+		<h3 id="seyfert-galaxies-title" tabindex="-1">Understanding the Cosmochemistry behind the Elemental Abundance of Seyfert Galaxies: A Review</h3>
+		<p>What is the centre of an active galaxy made of, and what does that tell us about how galaxies evolve? This review brings together what optical, ultraviolet and infrared spectra have measured so far, with the help of photoionisation models.</p>
+		<p>Oxygen is the best traced element. Nitrogen, neon and sulphur are still poorly known, and there is no agreed way yet to calibrate metallicity so close to an accreting black hole.</p>
+		<dl class="facts">
+			<div><dt>Journal</dt><dd>The Journal of Rising Scientists, 1(1), A17</dd></div>
+			<div><dt>My part</dt><dd>Sole author</dd></div>
+			<div><dt>Talk</dt><dd>How Black Holes Decide the Fate of Galaxies, ICRAP-2026</dd></div>
+		</dl>
+		<p class="go"><a class="button" href="https://doi.org/10.5281/zenodo.22261143" target="_blank" rel="noopener">Read the review<span class="visually-hidden"> (opens in a new tab)</span></a> <button class="plain cite" type="button" data-cite="Shettigar, P. (2026). Understanding the cosmochemistry behind the elemental abundance of Seyfert galaxies: A review. The Journal of Rising Scientists, 1(1), A17. https://doi.org/10.5281/zenodo.22261143">Copy the citation</button></p>
+		<p class="onward"><a class="next next-down" href="/lagrange-points"><span>Next</span>Lagrange points</a></p>
+		<p class="credit">Messier 77, one of the nearest and brightest Seyfert galaxies<br>Photo: NASA, ESA and A. van der Hoeven</p>
+	</section>
+	<section class="story" id="lagrange-points" data-name="Lagrange points" data-alt="The James Webb Space Telescope, still folded, floating away above the edge of the Earth" data-at="12% 50%" aria-labelledby="lagrange-points-title">
+		<p class="story-status">Submitted for publication</p>
+		<h3 id="lagrange-points-title" tabindex="-1">Strategic Deployment at Lagrange Points: Optimising Station-Keeping Dynamics for Deep-Space Observatories</h3>
+		<p>A group paper on how an observatory far from Earth is kept in its place, written during the SHE ORBITS Spring School in Space Science.</p>
+		<dl class="facts">
+			<div><dt>Team</dt><dd>Team Aurora, second place at the school</dd></div>
+			<div><dt>My part</dt><dd>Team lead</dd></div>
+			<div><dt>Field</dt><dd>Orbital dynamics, mission design</dd></div>
+		</dl>
+		<p class="onward"><a class="next next-down" href="/ashesha"><span>Next</span>Ashesha</a></p>
+		<p class="credit">The last look at the James Webb Space Telescope as it left for the Lagrange point L2<br>Photo: Arianespace, ESA, NASA, CSA, CNES (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>)</p>
+	</section>
+	<section class="story" id="ashesha" data-name="Ashesha" data-alt="A comet with a short, fading tail among coloured stars" data-at="50% 46%" aria-labelledby="ashesha-title">
+		<p class="story-status">Project, Global Nominee at NASA Space Apps 2026</p>
+		<h3 id="ashesha-title" tabindex="-1">Ashesha: Follow a Comet Through SPHEREx</h3>
+		<p>An accessible web viewer that plays NASA’s SPHEREx survey back like a flipbook, built so that blind, low-vision and colour-blind visitors can follow the interstellar comet 3I/ATLAS too.</p>
+		<dl class="facts">
+			<div><dt>Team</dt><dd>Team Selenites</dd></div>
+			<div><dt>My part</dt><dd>Team lead. I designed the interface and built the sky viewer</dd></div>
+			<div><dt>Data</dt><dd>SPHEREx</dd></div>
+		</dl>
+		<p class="go"><a class="button" href="https://team-selenites.github.io/ashesha/" target="_blank" rel="noopener">Visit Ashesha<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+		<p class="onward"><a class="next next-down" href="/lunar-craters"><span>Next</span>Lunar south pole craters</a></p>
+		<p class="credit">Comet 3I/ATLAS from Gemini South, August 2025<br>Photo: International Gemini Observatory/NOIRLab/NSF/AURA/Shadow the Scientist (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</p>
+	</section>
+	<section class="story" id="lunar-craters" data-name="Lunar south pole craters" data-alt="A round crater half in shadow, in a landscape of black hollows and bright ridges" data-at="72% 50%; filter: sepia(0.3)" aria-labelledby="lunar-craters-title">
+		<p class="story-status">Manuscript in preparation</p>
+		<h3 id="lunar-craters-title" tabindex="-1">Reading the Craters of the Lunar South Pole</h3>
+		<p>A data-driven look at the cratered surface near the Moon’s south pole. The details will follow once it is published.</p>
+		<dl class="facts">
+			<div><dt>Kind</dt><dd>Undergraduate research project</dd></div>
+			<div><dt>Field</dt><dd>Planetary science</dd></div>
+			<div><dt>Tools</dt><dd>Python</dd></div>
+		</dl>
+		<p class="onward"><a class="next next-down" href="/satellite-policy"><span>Next</span>Close-approach satellites</a></p>
+		<p class="credit">Shackleton crater, at the south pole of the Moon<br>Photo: NASA/KARI/Arizona State University</p>
+	</section>
+	<section class="story" id="satellite-policy" data-name="Close-approach satellites" data-alt="A spacecraft seen nose-on from another one close by, against black space" data-at="50% 50%" aria-labelledby="satellite-policy-title">
+		<p class="story-status">Writing in progress</p>
+		<h3 id="satellite-policy-title" tabindex="-1">Governing Close-Approach Satellite Activity: A Comparative Policy Study</h3>
+		<p>How well do space law and policy keep pace with new kinds of on-orbit activity? The details will follow once it is published.</p>
+		<dl class="facts">
+			<div><dt>Team</dt><dd>Interdisciplinary</dd></div>
+			<div><dt>My part</dt><dd>Project administrator</dd></div>
+			<div><dt>Field</dt><dd>Space law, space policy</dd></div>
+		</dl>
+		<p class="onward"><a class="next next-down" href="/colour-mind-space"><span>Next</span>Colour, Mind &amp; Space</a></p>
+		<p class="credit">Gemini 7 seen from Gemini 6 in December 1965, the first time two crewed spacecraft met in orbit<br>Photo: NASA</p>
+	</section>
+	<section class="story" id="colour-mind-space" data-name="Colour, Mind &amp; Space" data-alt="Seven windows of a space station module, filled with the pink light of a desert on Earth" data-at="50% 50%" aria-labelledby="colour-mind-space-title">
+		<p class="story-status">Writing in progress</p>
+		<h3 id="colour-mind-space-title" tabindex="-1">Colour, Mind &amp; Space</h3>
+		<p>A systematic review of how colour affects the psychological well-being of astronauts, and of people on analog missions in space habitats.</p>
+		<dl class="facts">
+			<div><dt>Method</dt><dd>Systematic literature review</dd></div>
+			<div><dt>Talk</dt><dd><a href="https://www.researchgate.net/publication/397880685_Space_Habitat_Event_2025_Book_of_Abstracts" target="_blank" rel="noopener">Colour Psychology in Space Dynamics</a>, Space Habitat Event 2025</dd></div>
+			<div><dt>Field</dt><dd>Human factors, space psychology</dd></div>
+		</dl>
+		<p class="onward"><a class="next next-down" href="/prova"><span>Next</span>Project Prova</a></p>
+		<p class="credit">One of the first views through the Cupola, the window astronauts on the space station go to for Earth<br>Photo: NASA</p>
+	</section>
+	<section class="story" id="prova" data-name="Project Prova" data-alt="City lights spread across the night side of the Earth, under a thin golden line of air" data-at="50% 62%" aria-labelledby="prova-title">
+		<p class="story-status">Project, prototype online</p>
+		<h3 id="prova-title" tabindex="-1">Project Prova: Pause, Prove and Protect</h3>
+		<p>Prova helps Gen Z pause, verify and think, breaking the scroll-and-share cycle of blind consumption.</p>
+		<dl class="facts">
+			<div><dt>My part</dt><dd>Research team lead and program director</dd></div>
+			<div><dt>Field</dt><dd>Misinformation, proposal writing</dd></div>
+		</dl>
+		<p class="go"><a class="button" href="https://pro-va.vercel.app/" target="_blank" rel="noopener">View the prototype<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+		<p class="onward"><a class="next next-down" href="/lames"><span>Next</span>LAMES</a></p>
+		<p class="credit">Night lights of South Africa from the space station: every light, people with something to share<br>Photo: NASA</p>
+	</section>
+	<section class="story" id="lames" data-name="LAMES" data-alt="An astronaut beside a split boulder on the Moon, with the rover waiting further off" data-at="79% 50%" aria-labelledby="lames-title">
+		<p class="story-status">Project, early ideas</p>
+		<h3 id="lames-title" tabindex="-1">LAMES: Lunar and Mars Escort System</h3>
+		<p>A personal research initiative towards an “escort” support system for astronauts on the Moon and Mars.</p>
+		<dl class="facts">
+			<div><dt>Field</dt><dd>System design</dd></div>
+		</dl>
+		<p class="credit">Harrison Schmitt and the rover at the Taurus-Littrow valley, Apollo 17, December 1972<br>Photo: NASA/Eugene Cernan</p>
+	</section>
+	<section class="research-end">
+		<h3>Is your work close to any of this?</h3>
+		<p>I would love to hear about it, and to learn from you.</p>
+		<p class="go"><a class="button" href="/contact" data-note="research">Get in touch about research</a></p>
+	</section>
+</article>
+
+<!-- Poems: six windows with a film each (made in ElevenLabs for these poems). Opening one puts its film on the left and the poem on the right.
+     The words are plain text here: change them freely, then run make-pages.py, which makes the page each poem and project has for itself. How the film moves with each stanza is in assets/js/explore.js -->
+<article id="poem" class="section poems" data-title="Poems">
+	<header class="poems-head">
+		<h2 tabindex="-1">The Gravity of Cosmic Emotions</h2>
+		<p>This is where I pour my feelings and let go of any bitterness by interconnecting my emotions metaphorically with space &lt;3</p>
+	</header>
+	<div class="windows">
+		<a class="window" href="/supernova-kenopsia" style="--shift: 0%">
+			<span class="film"><video data-src="images/poems/kenopsia.mp4?v=4" data-poster="images/poems/kenopsia.webp?v=4" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">Supernova Kenopsia</span>
+		</a>
+		<a class="window" href="/the-star-that-got-a-way" style="--shift: 4%">
+			<span class="film"><video data-src="images/poems/stars.mp4" data-poster="images/poems/stars.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">The Star That Got A Way</span>
+		</a>
+		<a class="window" href="/critical-to-escape" style="--shift: -2%">
+			<span class="film"><video data-src="images/poems/mars.mp4" data-poster="images/poems/mars.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">Critical to Escape</span>
+		</a>
+		<a class="window" href="/couldve-been-the-jupiter-to-my-earth" style="--shift: -3%">
+			<span class="film"><video data-src="images/poems/window.mp4" data-poster="images/poems/window.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">Could’ve been the Jupiter to my Earth</span>
+		</a>
+		<a class="window" href="/the-whispers-of-the-galaxies" style="--shift: 0%">
+			<span class="film"><video data-src="images/poems/galaxy.mp4" data-poster="images/poems/galaxy.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">The Whispers of the Galaxies</span>
+		</a>
+		<a class="window" href="/thought-i-finally-seized-the-edge" style="--shift: 0%">
+			<span class="film"><video data-src="images/poems/cage.mp4" data-poster="images/poems/cage.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="window-name">Thought I finally seized the edge</span>
+		</a>
+	</div>
+
+	<section class="poem" id="supernova-kenopsia" aria-labelledby="supernova-kenopsia-title">
+		<p class="back"><a href="/poems">All poems</a></p>
+		<h3 id="supernova-kenopsia-title" tabindex="-1">Supernova Kenopsia</h3>
+		<p class="stanza">
+			<span>“Everyone say GALAXYYY!”</span>
+			<span><em>Click! click!</em></span>
+		</p>
+		<p class="stanza">
+			<span>I slipped past your lens,</span>
+			<span>Around the stars you call home.</span>
+		</p>
+		<p class="stanza">
+			<span>I am a supernova behind a dust cloud,</span>
+			<span>Not something your eyes can behold.</span>
+		</p>
+		<p class="stanza">
+			<span>Once a star with the stars I called home,</span>
+			<span>Home till our stellar deaths drew near,</span>
+			<span>One after another, all they did was disappear,</span>
+			<span>And we dwindled down to three,</span>
+			<span>Then two, and then the sky knew only me.</span>
+		</p>
+		<p class="stanza">
+			<span>Being the last one to explode,</span>
+			<span>I could see the remnants of our every cherished episode,</span>
+			<span>Pulsating with the afterglow of nostalgia,</span>
+			<span>Striking me with this heavy beam of kenopsia.</span>
+		</p>
+		<p class="stanza">
+			<span>Slingshotted far enough that I found myself behind another cloud.</span>
+		</p>
+		<p class="stanza">
+			<span>Now I’m here,</span>
+			<span>Waiting for you to point your radio telescope at me.</span>
+			<span><em>Click! Click!</em></span>
+			<span>Whoops, your lens was still chasing the others and never me.</span>
+		</p>
+		<p class="stanza">
+			<span>Somewhere along the way,</span>
+			<span>I became a lighthouse,</span>
+			<span>restlessly sweeping in the vastness of space,</span>
+			<span>In the hope of finding them again.</span>
+		</p>
+		<p class="onward"><a class="next" href="/the-star-that-got-a-way"><span>Next poem</span>The Star That Got A Way</a></p>
+	</section>
+	<section class="poem" id="the-star-that-got-a-way" aria-labelledby="the-star-that-got-a-way-title">
+		<p class="back"><a href="/poems">All poems</a></p>
+		<h3 id="the-star-that-got-a-way-title" tabindex="-1">The Star That Got A Way</h3>
+		<div class="letter-head">
+			<p>From: therunawaystar@binarystars.com</p>
+			<p>To: thecompanionstar@binarystars.com</p>
+		</div>
+		<p class="stanza">
+			<span>My dear friend,</span>
+		</p>
+		<p class="stanza">
+			<span>You were fretting over your sweat</span>
+			<span>When I was the one in flames</span>
+		</p>
+		<p class="stanza">
+			<span>The weight of my buried emotions was crunching my soul</span>
+			<span>And I know it’s better to express than to suppress</span>
+			<span>But did you take heed when I told you I was maimed too?</span>
+		</p>
+		<p class="stanza">
+			<span>Is there a way to palliate the gash of my sorrow being forsaken</span>
+			<span>Or expunging thee is the only road to be taken?</span>
+		</p>
+		<p class="stanza">
+			<span>I have a way, I will drift away</span>
+			<span>Away like that one star from the binary star system</span>
+		</p>
+		<p class="stanza">
+			<span>I know you’ll crave my presence snarling in my absence</span>
+			<span>Memories will flare through your nerves</span>
+			<span>Of the times when I was the one in your orbit when there was none</span>
+		</p>
+		<p class="stanza">
+			<span>Now you have one, two, too many of 'em</span>
+			<span>I will be close enough to witness</span>
+			<span>But not close enough to experience</span>
+		</p>
+		<p class="stanza">
+			<span>Lost more than half of the weight</span>
+			<span>The gravitational binding between us has weakened</span>
+			<span>Weakened enough to let me eject</span>
+			<span>The external perturbations have stirred something in me</span>
+			<span>Stirred enough that I finally chose to flee</span>
+		</p>
+		<p class="stanza">
+			<span>The natal kick has me petrified as I catapult all alone</span>
+			<span>Nevertheless, I’m finally gone</span>
+			<span>Yet a part of me still lingers;</span>
+			<span>Quietly anxious by the flames you can get on</span>
+		</p>
+		<p class="stanza">
+			<span>Loved you to the moon and back, it’s facts</span>
+			<span>But not when the mutuality lacks</span>
+		</p>
+		<p class="stanza">
+			<span>I had a way, I drifted away</span>
+		</p>
+		<p class="stanza">
+			<span>Cosmically yours,</span>
+			<span>The runaway star</span>
+		</p>
+		<p class="onward"><a class="next" href="/critical-to-escape"><span>Next poem</span>Critical to Escape</a></p>
+	</section>
+	<section class="poem" id="critical-to-escape" aria-labelledby="critical-to-escape-title">
+		<p class="back"><a href="/poems">All poems</a></p>
+		<h3 id="critical-to-escape-title" tabindex="-1">Critical to Escape</h3>
+		<p class="stanza">
+			<span><em>“Stay for them, Stay for them”</em>, I implored</span>
+			<span>As I was being tied by your gravitational pull to be the Peter Pan of the cohort</span>
+		</p>
+		<p class="stanza">
+			<span>Must I really escape your orbit, while the rest remain stranded?</span>
+		</p>
+		<p class="stanza">
+			<span>Questioned the moon if it ever howls back at the wolves</span>
+			<span>But I yearned to see the apricity while being covered in your dust storms</span>
+			<span>If we were on Mars, then why so blue?</span>
+			<span>So selfish of me to plummet your views on how I should stay</span>
+			<span>cause of what you inculcated in me and the rest</span>
+		</p>
+		<p class="stanza">
+			<span>But I don’t know what I gained or how I grew;</span>
+			<span>The only thing that grew was my fraught to leave</span>
+			<span>and the only thing that syncopated was our existence.</span>
+		</p>
+		<p class="stanza">
+			<span>The rabbit from those old tales</span>
+			<span>except I refuse to rest my potential and let the tortoise win.</span>
+			<span>Propelled myself far enough to never look back</span>
+			<span>At the crater that was supposed to make me greater</span>
+		</p>
+		<p class="stanza">
+			<span>So tell me, was I at fault for leaving your orbit and the rest stranded?</span>
+		</p>
+		<p class="stanza">
+			<span>A sense of relief hit the ice in my veins</span>
+			<span>as I finally became the bolter;</span>
+			<span>Now away from your gravity all clean and bolder</span>
+		</p>
+		<p class="onward"><a class="next" href="/couldve-been-the-jupiter-to-my-earth"><span>Next poem</span>Could’ve been the Jupiter to my Earth</a></p>
+	</section>
+	<section class="poem" id="couldve-been-the-jupiter-to-my-earth" aria-labelledby="couldve-been-the-jupiter-to-my-earth-title">
+		<p class="back"><a href="/poems">All poems</a></p>
+		<h3 id="couldve-been-the-jupiter-to-my-earth-title" tabindex="-1">Could’ve been the Jupiter to my Earth</h3>
+		<p class="stanza">
+			<span>With the bill of my deferred dreams due</span>
+			<span>Knocked on a door carved to refuse</span>
+		</p>
+		<p class="stanza">
+			<span>Though with bricks laid to drown my screams</span>
+			<span>You lit up a path from your window, burning bright</span>
+			<span>When on the floor I cried, waiting for a guiding light</span>
+		</p>
+		<p class="stanza">
+			<span>Did you protect me from the hail storm of meteors?</span>
+			<span>Did you do it for me?</span>
+			<span>Or was it for the rest three?</span>
+			<span>Or was it for the ones that orbit around you?</span>
+		</p>
+		<p class="stanza">
+			<span>Can you see me while you are surrounded by the <em>ninety fives</em>?</span>
+			<span>Hello?</span>
+			<span>Where’d I go (4 u)?</span>
+		</p>
+		<p class="stanza">
+			<span>Passing right by you the meteor hit me hard</span>
+			<span>Leaving me eternally scarred</span>
+			<span>Scar turned into scars</span>
+			<span>But we were so afar</span>
+		</p>
+		<p class="stanza">
+			<span>I won’t confess that I waited for your shield</span>
+			<span>but would the debris of wax tears of my candle lie?</span>
+		</p>
+		<p class="stanza">
+			<span>Wondering if it really was the light from your lantern being refracted</span>
+			<span>or a reflection from the broken pieces of mirror in your room.</span>
+			<span>Maybe it was a mirage of illusions as my hope was being crushed</span>
+			<span>and swallowed by the blackholes in my mind.</span>
+		</p>
+		<p class="stanza">
+			<span>Yet at the last flicker of my candle I implored</span>
+			<span>Would you care if you saw my bruises?</span>
+			<span>Or would it just blend with the other ninety fives?</span>
+			<span>Though I wish you would, but I think it would</span>
+		</p>
+		<p class="onward"><a class="next" href="/the-whispers-of-the-galaxies"><span>Next poem</span>The Whispers of the Galaxies</a></p>
+	</section>
+	<section class="poem" id="the-whispers-of-the-galaxies" aria-labelledby="the-whispers-of-the-galaxies-title">
+		<p class="back"><a href="/poems">All poems</a></p>
+		<h3 id="the-whispers-of-the-galaxies-title" tabindex="-1">The Whispers of the Galaxies</h3>
+		<p class="stanza">
+			<span>You hear my silent roar,</span>
+			<span>As the cosmic sinkhole within me gnaws at my core.</span>
+		</p>
+		<p class="stanza">
+			<span>I’m the galaxy;</span>
+			<span>You ruminate to feed your space fantasy.</span>
+		</p>
+		<p class="stanza">
+			<span>You frame me as elliptical;</span>
+			<span>While the veins in my arms scream in a spiral.</span>
+			<span>Your telescope tries;</span>
+			<span>But your angle lies.</span>
+		</p>
+		<p class="stanza">
+			<span>Fueled by passion, you bound to commit,</span>
+			<span>You pace with your pen and I pace in my orbit.</span>
+			<span>As I move away from my fellas, you take note</span>
+			<span>And verdict it as your final quote.</span>
+		</p>
+		<p class="stanza">
+			<span>Your ink screams in blue to its final extent;</span>
+			<span>Too far from me to ever know my present.</span>
+			<span>In aftermath; it turns out to be one of your illusions,</span>
+			<span>A forever relic to my past allusions.</span>
+		</p>
+		<p class="onward"><a class="next" href="/thought-i-finally-seized-the-edge"><span>Next poem</span>Thought I finally seized the edge</a></p>
+	</section>
+	<section class="poem" id="thought-i-finally-seized-the-edge" aria-labelledby="thought-i-finally-seized-the-edge-title">
+		<p class="back"><a href="/poems">All poems</a></p>
+		<h3 id="thought-i-finally-seized-the-edge-title" tabindex="-1">Thought I finally seized the edge</h3>
+		<p class="stanza">
+			<span>In a cage, with key in the pocket wearing an attire with no pockets</span>
+			<span>They own the keys, they own the cage, they sit on their thrones with their rusty lockets</span>
+		</p>
+		<p class="stanza">
+			<span>Ohh! Privilege of their sanctimonious greed</span>
+			<span>I can sense their witty smile; As I shed the tears of ordeal</span>
+			<span>Clawing through their bluest flames for the key</span>
+			<span>With my hopes dying in their cold decree</span>
+		</p>
+		<p class="stanza">
+			<span>Gazed at me with their sympathetic eyes</span>
+			<span>And gave the key as a frozen prize</span>
+		</p>
+		<p class="stanza">
+			<span>My heart whispered “<em>That’s a trick</em>”</span>
+			<span>Crept towards the lock with the freedom in my hands</span>
+			<span>only to realize the lock was my <em>biometric</em></span>
+		</p>
+		<p class="onward"><a class="next" href="/supernova-kenopsia"><span>Next poem</span>Supernova Kenopsia</a></p>
+	</section>
+</article>
+
+<!-- Cosmic vault: opens once someone has found every light (assets/js/explore.js keeps count in their own browser) -->
+<article id="cosmic-vault" class="section vault" data-title="Cosmic Vault">
+	<canvas class="black-hole" aria-hidden="true"></canvas>
+	<ul class="orbit" aria-label="The lights of this site"></ul>
+	<div class="vault-text">
+		<h2 tabindex="-1">Cosmic Vault</h2>
+		<p class="lead vault-lead">Nothing gets out until you have seen everything.</p>
+		<p class="vault-how">Fourteen lights are scattered across this site: eight projects and six poems. Visit a project, or read a poem to its last line, and its light falls in here.</p>
+		<p class="vault-count" role="status"></p>
+		<p class="vault-go"><a class="button" href="/poems"></a></p>
+	</div>
+	<div class="constellation" hidden>
+		<canvas></canvas>
+		<div class="constellation-text">
+			<h3 tabindex="-1">The constellation you drew</h3>
+			<p>Each star is something you visited, joined in the order you found them. Hardly anyone explores in the same order, so this one is most likely only yours.</p>
+			<p><button class="button constellation-save" type="button">Save it as a picture</button></p>
+			<p><button class="plain constellation-again" type="button">Let the lights go and start again</button></p>
+		</div>
+	</div>
+</article>
+
+<!-- Contact: name, email and message together on one page. The form goes to Formspree, which sends it on by email -->
+<article id="contact" class="section contact" data-title="Contact">
+	<div class="ring-lights" aria-hidden="true"></div>
+	<div class="hello-side">
+		<form class="hello" method="post" action="https://formspree.io/f/xpwlkknk" novalidate>
+			<h2 tabindex="-1">Write to Pawana</h2>
+			<input type="hidden" name="_subject" value="Message from the website">
+			<div class="asks">
+				<div class="ask">
+					<label for="name">Your name<i class="spark"></i></label>
+					<input type="text" name="name" id="name" autocomplete="name" required aria-describedby="name-wrong" data-missing="Please add your name.">
+					<p class="wrong" id="name-wrong"></p>
+				</div>
+				<div class="ask">
+					<label for="email">Your email<i class="spark"></i></label>
+					<input type="email" name="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required aria-describedby="email-wrong" data-missing="Please add an email address for the reply, like name@example.com.">
+					<p class="wrong" id="email-wrong"></p>
+				</div>
+				<div class="ask ask-message">
+					<label for="message">Your message<i class="spark"></i></label>
+					<textarea name="message or suggestions" id="message" rows="5" required aria-describedby="message-wrong" data-missing="Please write a message. Even one line is enough."></textarea>
+					<p class="wrong" id="message-wrong"></p>
+				</div>
+			</div>
+			<div class="sent" hidden>
+				<p class="goodbye" tabindex="-1">Thank you<span class="who"></span>!</p>
+				<p>Your message is on its way to Pawana.</p>
+			</div>
+			<p class="hello-go"><button class="button" type="submit">Send message</button> <button class="plain" type="button" hidden>Write another message</button></p>
+			<p class="hello-status" role="status"></p>
+		</form>
+		<div class="elsewhere">
+			<p>Or reach Pawana here</p>
+			<ul>
+				<li><a class="icon solid fa-envelope" href="mailto:teampawana@gmail.com?subject=Hello%20Pawana">Email</a></li>
+				<li><a class="icon brands fa-linkedin" href="https://www.linkedin.com/in/pawana-shettigar-182087374" target="_blank" rel="noopener">LinkedIn</a></li>
+				<li><a class="icon brands fa-github" href="https://github.com/PawanaShettigar" target="_blank" rel="noopener">GitHub</a></li>
+				<li><a class="icon brands fa-orcid" href="https://orcid.org/0009-0002-8161-0048" target="_blank" rel="noopener">ORCID</a></li>
+			</ul>
+			<p class="rights">&copy; 2026 Pawana Shettigar<br> <span class="licence"> Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener" style="border-bottom: none;">CC BY-NC-ND 4.0</a> </span></p>
+		</div>
+	</div>
+</article>
+
+</main>
+
+				<!-- Phones: every section ends on the ground again, and the ground leads home -->
+				<a class="ground" href="/"><span>Back to the Moon</span></a>
+
+				<!-- Footer -->
+<footer id="footer">
+    <!-- Social Icons: Visible immediately on the main screen -->
+    <ul class="icons">
+        <li><a href="mailto:teampawana@gmail.com?subject=Hello%20Pawana" class="icon solid fa-envelope" aria-label="Email"><span class="label">Email</span></a></li>
+		<li><a href="https://www.linkedin.com/in/pawana-shettigar-182087374" rel="me" class="icon brands fa-linkedin" aria-label="LinkedIn"><span class="label">LinkedIn</span></a></li>
+		<li><a href="https://github.com/PawanaShettigar" rel="me" class="icon brands fa-github" aria-label="GitHub"><span class="label">GitHub</span></a></li>
+		<li><a href="https://orcid.org/0009-0002-8161-0048" rel="me" class="icon brands fa-orcid" aria-label="ORCID"><span class="label">ORCID</span></a></li>
+	</ul>
+
+    <!-- Clean Copyright & License Info -->
+    <p class="copyright">
+        &copy; 2026 Pawana Shettigar<br>
+        <span class="licence">
+            Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="license noopener" style="border-bottom: none;">CC BY-NC-ND 4.0</a>
+        </span>
+    </p>
+</footer>
+
+
+			</div>
+
+		<!-- BG -->
+			<div id="bg">
+				<!-- On wide screens the planet (from the still) sits at the left edge and the video's astronaut at the right edge -->
+				<div class="bg-planet" aria-hidden="true"></div>
+				<canvas class="bg-planet-gl" aria-hidden="true"></canvas>
+				<!-- Astronaut loop. Started by the script below so reduced motion and data saver are respected. -->
+				<div id="bg-video" aria-hidden="true">
+					<video id="bg-film" muted loop playsinline preload="none" poster="images/astronaut-bg.jpg" tabindex="-1">
+						<source src="images/astronaut-bg.mp4" type="video/mp4" />
+					</video>
+				</div>
+			</div>
+			<button type="button" id="bg-video-toggle" class="bg-video-toggle" aria-pressed="false" aria-label="Pause animations" title="Pause animations" hidden>
+				<span class="icon solid fa-pause" aria-hidden="true"></span>
+			</button>
+
+		<!-- Scripts -->
+			<script src="assets/js/black-hole.js?v=4"></script>
+			<script src="assets/js/explore.js?v=12"></script>
+			<script src="assets/js/moon.js?v=8"></script>
+			<script src="assets/js/sections.js?v=9"></script>
+			<script src="assets/js/astronaut.js?v=3"></script>
+			<script src="assets/js/depth.js?v=1"></script>
+
+<script>
+// =========================================
+// ASTRONAUT BACKGROUND VIDEO
+// Plays unless the visitor prefers reduced motion or has data saver on.
+// The pause button remembers the visitor's own choice, which always wins.
+// =========================================
+(function () {
+
+    const video = document.getElementById('bg-film');
+    const toggle = document.getElementById('bg-video-toggle');
+
+    if (!video || !toggle) return;
+
+    const icon = toggle.querySelector('.icon');
+    const STORAGE_KEY = 'bgVideoPaused';
+
+    const prefersReducedMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+
+    let savedChoice = null;
+    try { savedChoice = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+
+    const startPaused = savedChoice !== null
+        ? savedChoice === '1'
+        : (prefersReducedMotion || saveData);
+
+    // On phones the film is only seen in the Intro: anywhere else it waits, without the button saying so
+    const upright = window.matchMedia('(max-aspect-ratio: 6/5)');
+    function inView() { return !upright.matches || document.body.getAttribute('data-section') === 'intro'; }
+    let paused = startPaused;
+
+    function showState(now) {
+        paused = now;
+        const label = paused ? 'Play animations' : 'Pause animations';
+        // Saturn and the galaxy in the menu follow the same switch
+        document.body.classList.toggle('motion-paused', paused);
+        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        toggle.setAttribute('aria-label', label);
+        toggle.title = label;
+        icon.classList.toggle('fa-pause', !paused);
+        icon.classList.toggle('fa-play', paused);
+    }
+
+    // The button always shows what the video is really doing.
+    video.addEventListener('play', function () { showState(false); });
+    video.addEventListener('pause', function () { if (inView()) showState(true); });
+
+    function play() {
+        const attempt = video.play();
+        // Some phones block autoplay (for example in low power mode): the button then offers Play.
+        if (attempt && attempt.catch) attempt.catch(function () { if (inView()) showState(video.paused); });
+    }
+
+    function pause() {
+        video.pause();
+    }
+
+    // It starts once the Intro stands still, so it never holds up the walk there
+    let soon = 0;
+    function sync() {
+        clearTimeout(soon);
+        if (paused || !inView()) pause();
+        else if (video.paused) soon = setTimeout(play, upright.matches ? 700 : 0);
+    }
+
+    showState(startPaused);
+    toggle.hidden = false;
+    sync();
+    upright.addEventListener('change', sync);
+    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['data-section'] });
+
+    toggle.addEventListener('click', function () {
+        const pausing = !paused;
+        showState(pausing);
+        sync();
+        try { localStorage.setItem(STORAGE_KEY, pausing ? '1' : '0'); } catch (e) {}
+    });
+
+})();
+
+// =========================================
+// SATURN IN MOTION
+// On wide screens, Saturn is drawn from the still image with gentle motion:
+// the cloud bands sway and swirl like wind, and a soft light slides along the
+// ring. It stops with the pause button, while a section is open, and for
+// reduced motion. Without WebGL the still planet simply stays.
+// =========================================
+(function () {
+
+    const bg = document.getElementById('bg');
+    const canvas = bg && bg.querySelector('.bg-planet-gl');
+    if (!canvas) return;
+
+    const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+    if (!gl) return;
+
+    const wide = window.matchMedia('(min-aspect-ratio: 6/5)');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
+    const FRAG = [
+        'precision mediump float;',
+        'uniform sampler2D u_img;',
+        'uniform vec2 u_view;',     // screen size in px
+        'uniform vec2 u_size;',     // image size in px
+        'uniform float u_t;',       // seconds
+        'uniform vec2 u_look;',     // where the cursor is, -1 to 1 on each axis (depth.js)
+        // Saturn's disc in the image (fitted to its edge) and the line where the front ring crosses it
+        'const vec2 C = vec2(33.4, 289.6);',
+        'const float R = 408.0;',
+        'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+        'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);',
+        '  return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);}',
+        'void main(){',
+        '  vec2 frag = vec2(gl_FragCoord.x, u_view.y - gl_FragCoord.y);',
+        // a hair larger while the scene moves, so its edge never shows
+        '  float s = max(u_view.x / u_size.x, u_view.y / u_size.y) * (1.0 + 0.013 * max(abs(u_look.x), abs(u_look.y)));',
+        '  vec2 p = (frag - 0.5 * u_view) / s + 0.5 * u_size;',
+        // Saturn drifts a few pixels toward the cursor: less than the astronaut, more than the stars. It is a ball,
+        // so its middle, nearer to you, moves a little more than its rim and the rings
+        '  vec2 d0 = (p - C) / R;',
+        '  float r0 = length(d0);',
+        '  float ball = sqrt(max(0.0, 1.0 - r0 * r0)) * (1.0 - smoothstep(0.86, 0.98, r0)) * (1.0 - smoothstep(350.0 + 0.6 * p.x, 382.0 + 0.6 * p.x, p.y));',
+        '  p -= u_look * vec2(6.0, 4.0) * (1.0 + 0.6 * ball) / s;',
+        '  vec2 q = p;',
+        '  vec2 d = (p - C) / R;',
+        '  float r = length(d);',
+        '  float ringTop = 390.0 + 0.6 * p.x;',
+        // clouds move only on the disc, above the front ring, and not at the very edge
+        '  float w = (1.0 - smoothstep(0.80, 0.94, r)) * (1.0 - smoothstep(ringTop - 45.0, ringTop - 10.0, p.y));',
+        '  if (w > 0.0) {',
+        '    float z = sqrt(max(0.0, 1.0 - r * r));',
+        '    float sway = sin(d.y * 16.0 + u_t * 0.35) * 0.7 + sin(d.y * 6.0 - u_t * 0.22) * 0.8;',
+        '    vec2 n = vec2(noise(p * 0.010 + vec2(u_t * 0.06, 0.0)), noise(p * 0.010 + vec2(7.3, u_t * 0.05))) - 0.5;',
+        '    q += (vec2(sway * 3.0 * z, 0.0) + n * vec2(9.0, 4.0)) * w;',
+        '  }',
+        '  vec4 col = texture2D(u_img, q / u_size);',
+        // a soft light slides along the front ring, left to right
+        '  float band = p.y - ringTop;',
+        '  float inRing = smoothstep(-6.0, 4.0, band) * (1.0 - smoothstep(70.0, 85.0, band)) * step(p.x, 620.0);',
+        '  float lum = dot(col.rgb, vec3(0.299, 0.587, 0.114));',
+        '  float glint = exp(-pow((p.x - mod(u_t * 70.0, 900.0) + 150.0) / 60.0, 2.0));',
+        '  col.rgb += inRing * smoothstep(0.35, 0.7, lum) * glint * 0.16;',
+        '  gl_FragColor = vec4(col.rgb, 1.0);',
+        '}'
+    ].join('\n');
+
+    function shader(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
+    }
+
+    const vs = shader(gl.VERTEX_SHADER, VERT);
+    const fs = shader(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return;
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'a');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const uView = gl.getUniformLocation(prog, 'u_view');
+    const uSize = gl.getUniformLocation(prog, 'u_size');
+    const uT = gl.getUniformLocation(prog, 'u_t');
+    const uLook = gl.getUniformLocation(prog, 'u_look');
+    const NONE = { x: 0, y: 0 };
+    let drawnLook = '0,0';
+    const look = function () { const d = window.sceneDepth || NONE; return d.x.toFixed(4) + ',' + d.y.toFixed(4); };
+
+    const img = new Image();
+    img.onload = function () {
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+        gl.uniform2f(uSize, img.naturalWidth, img.naturalHeight);
+        bg.classList.add('has-planet-gl');
+        requestAnimationFrame(frame);
+    };
+    const fetchIt = function () { if (wide.matches && !img.src) img.src = 'images/astronaut-bg.jpg'; };
+    fetchIt();
+    wide.addEventListener('change', fetchIt);
+
+    let t = 0;          // animation time in seconds, only advances while moving
+    let lastNow = null;
+    let lastDraw = 0;
+    let drawn = false;
+
+    function draw() {
+        const w = Math.round(window.innerWidth * 0.6);
+        const h = window.innerHeight;
+        if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+            gl.viewport(0, 0, w, h);
+            drawn = false;
+        }
+        gl.uniform2f(uView, window.innerWidth, h);
+        gl.uniform1f(uT, t);
+        const d = window.sceneDepth || NONE;
+        gl.uniform2f(uLook, d.x, d.y);
+        drawnLook = look();
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        drawn = true;
+    }
+
+    function frame(now) {
+        requestAnimationFrame(frame);
+        if (!wide.matches) { lastNow = null; return; }
+
+        const still = reduceMotion.matches ||
+            document.body.classList.contains('motion-paused') ||
+            document.body.classList.contains('is-article-visible');
+
+        if (still) {
+            lastNow = null;
+            if (!drawn || canvas.width !== Math.round(window.innerWidth * 0.6) || canvas.height !== window.innerHeight || look() !== drawnLook) draw();
+            return;
+        }
+
+        if (lastNow !== null) t += (now - lastNow) / 1000;
+        lastNow = now;
+
+        // about 30 frames a second is plenty for slow clouds, and kinder to laptops
+        if (now - lastDraw < 33) return;
+        lastDraw = now;
+        draw();
+    }
+
+})();
+
+// =========================================
+// LAYOUT AROUND THE SCENE
+// The name, tagline, menu and footer are placed in the open sky between Saturn
+// and the astronaut, so no text ever sits on either of them, and everything
+// fits on one screen. The menu is a spiral galaxy: the six sections sit on its
+// two arms, and stardust streams slowly inwards along them.
+// The outlines below were measured from the image and video (in image pixels,
+// one value every 8 rows, with a safety margin): how far right Saturn reaches,
+// and how far left the astronaut reaches at any moment of the video.
+// =========================================
+(function () {
+
+    const OUTLINE = {
+        step: 8, w: 1280, h: 720,
+        saturn: [333,341,348,355,362,368,374,380,385,391,395,400,405,409,413,416,420,423,427,429,432,435,437,439,442,443,445,447,448,449,450,451,452,453,453,453,453,453,453,453,452,452,451,450,449,447,446,444,484,480,475,471,468,466,463,463,463,463,452,449,457,464,472,480,488,495,502,510,517,524,531,531,531,531,559,566,572,578,584,590,596,601,607,612,612,612,625,629,629,629],
+        astronaut: [1280,1280,1280,964,944,931,931,931,931,931,943,901,894,894,894,894,894,826,826,826,818,818,818,818,818,818,818,818,817,817,817,817,817,826,826,891,896,905,905,913,898,884,877,877,877,877,877,892,1018,1018,1021,1021,1026,1070,1070,1070,1072,1073,1073,1079,1082,1085,1088,1093,1105,1118,1129,1143,1152,1159,1167,1178,1195,1201,1199,1199,1199,1199,1199,1203,1280,1280,1280,1280,1280,1280,1280,1280,1280,1280]
+    };
+    const PAD = 18;  // clear space kept between text and the scene, in screen pixels
+
+    const header = document.getElementById('header');
+    const wrapper = document.getElementById('wrapper');
+    const footer = document.getElementById('footer');
+    const content = header && header.querySelector('.content');
+    const h1 = content && content.querySelector('h1');
+    const tag = content && content.querySelector('.typewriter');
+    const nav = header && header.querySelector('nav');
+    const ul = nav && nav.querySelector('ul');
+    const footIcons = footer && footer.querySelector('ul.icons');
+    const footCopy = footer && footer.querySelector('.copyright');
+    if (!h1 || !tag || !ul || !footIcons || !footCopy || ul.children.length !== 6) return;
+
+    const lis = Array.prototype.slice.call(ul.children);
+    const names = lis.map(function (li) { return li.querySelector('a'); });
+    const wide = window.matchMedia('(min-aspect-ratio: 6/5)');
+
+    // ---------- The open sky ----------
+
+    // Where Saturn ends and the astronaut begins on a screen row, using the same placement as the CSS.
+    // On wide screens the astronaut is a smaller layer at the right edge; otherwise both come from one picture.
+    function edge(outline, Y, height, left, top) {
+        const s = height / OUTLINE.h, i = Math.round((Y - top) / s / OUTLINE.step);
+        return i < 0 || i >= outline.length ? null : left + outline[i] * s;
+    }
+
+    function openSky(y0, y1) {
+        const vw = window.innerWidth, vh = window.innerHeight;
+        // upright screens: the scene is a film of its own at the top, and the sky below it is open from side to side
+        if (!wide.matches) return [12, vw - 12];
+        const full = Math.max(vh, vw * OUTLINE.h / OUTLINE.w), aspect = OUTLINE.w / OUTLINE.h;
+        const small = wide.matches ? Math.min(0.85 * vh, 0.5 * vw) : full;
+        const fullLeft = (vw - full * aspect) / 2, smallLeft = wide.matches ? vw - small * aspect : fullLeft;
+        let L = 0, R = vw;
+        for (let Y = y0; Y <= y1; Y += 4) {
+            const s = edge(OUTLINE.saturn, Y, full, fullLeft, (vh - full) / 2);
+            const a = edge(OUTLINE.astronaut, Y, small, smallLeft, (vh - small) / 2);
+            if (s !== null) L = Math.max(L, s);
+            if (a !== null) R = Math.min(R, a);
+        }
+        return [L + PAD, R - PAD];
+    }
+
+    // The same beside the footer, where the pause button can be in the way too
+    function footSky(y0, y1) {
+        const sky = openSky(y0, y1), pause = document.getElementById('bg-video-toggle');
+        const p = pause && !pause.hidden ? pause.getBoundingClientRect() : null;
+        if (p && p.width && p.top < y1 && p.bottom > y0) sky[1] = Math.min(sky[1], p.left - PAD);
+        return sky;
+    }
+
+    // The place on screen of what is inside an element, not of its box
+    function inside(first, last) {
+        const r = document.createRange();
+        r.setStartBefore(first);
+        r.setEndAfter(last);
+        return r.getBoundingClientRect();
+    }
+
+    // ---------- Name and tagline (wide screens) ----------
+
+    // The tagline types itself in, so its box is not its real width: measure the text itself
+    const ruler = document.createElement('canvas').getContext('2d');
+    function textWidth(el) {
+        const cs = getComputedStyle(el);
+        ruler.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        const text = el.textContent.trim();
+        return ruler.measureText(text).width + (parseFloat(cs.letterSpacing) || 0) * text.length;
+    }
+
+    function resetName() {
+        content.style.transform = '';
+        content.style.removeProperty('--name-size');
+        content.style.removeProperty('--tag-size');
+        tag.classList.remove('tagline-wrap');
+        tag.style.removeProperty('--tag-max');
+        tag.style.transform = '';
+    }
+
+    // The tagline is centred in the open sky at its height, and the name sits over it, or as near to that as its own
+    // stretch of sky allows. Each is made smaller only if the gap is too narrow.
+    // The tagline never goes below a readable size: if it still does not fit, it wraps onto two lines.
+    function fitName() {
+        const MIN_TAG = 15;
+        let nameSize = parseFloat(getComputedStyle(h1).fontSize);
+        let tagSize = parseFloat(getComputedStyle(tag).fontSize);
+        let shift = 0, tagShift = 0;
+        for (let k = 0; k < 6; k++) {
+            const nr = inside(h1.firstChild, h1.lastChild), tr = tag.getBoundingClientRect();
+            const skyName = openSky(nr.top, nr.bottom), skyTag = openSky(tr.top, tr.bottom);
+            const tagWidth = skyTag[1] - skyTag[0], tagCentre = (skyTag[0] + skyTag[1]) / 2;
+            const lo = skyName[0] + nr.width / 2, hi = skyName[1] - nr.width / 2;
+            const centre = lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, tagCentre));
+            const wrapped = tag.classList.contains('tagline-wrap');
+            const fitH1 = (skyName[1] - skyName[0]) / nr.width;
+            const fitTag = wrapped ? 1 : tagWidth / textWidth(tag);
+            shift = centre - window.innerWidth / 2;
+            tagShift = tagCentre - centre;
+            if (wrapped) tag.style.setProperty('--tag-max', Math.max(120, tagWidth) + 'px');
+            if (fitH1 >= 0.995 && fitTag >= 0.995) break;
+            if (fitH1 < 0.995) { nameSize *= fitH1; content.style.setProperty('--name-size', nameSize + 'px'); }
+            if (fitTag < 0.995) {
+                tagSize = Math.max(MIN_TAG, tagSize * fitTag);
+                content.style.setProperty('--tag-size', tagSize + 'px');
+                if (tagSize === MIN_TAG) tag.classList.add('tagline-wrap');
+            }
+        }
+        tag.style.transform = tagShift ? 'translateX(' + tagShift + 'px)' : '';
+        content.style.transform = 'translateX(' + shift + 'px)';
+    }
+
+    // ---------- One screen ----------
+
+    // The menu takes whatever height is left above the footer, so the page never needs scrolling
+    function fitHeight() {
+        const vh = window.innerHeight;
+        nav.style.height = '';
+        const padBottom = parseFloat(getComputedStyle(wrapper).paddingBottom) || 0;
+        const overflow = footer.getBoundingClientRect().bottom + (window.scrollY || 0) + padBottom - vh;
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const least = Math.min(15 * rem, Math.max(8.5 * rem, vh * 0.4));
+        nav.style.height = Math.max(least, nav.getBoundingClientRect().height - overflow - 6) + 'px';
+        // anything still below the screen's edge comes off the menu too
+        const rest = document.documentElement.scrollHeight - vh;
+        if (rest > 0) nav.style.height = Math.max(least, nav.getBoundingClientRect().height - rest - 2) + 'px';
+    }
+
+    // ---------- The galaxy's shape ----------
+
+    // Seen face on, each arm is a logarithmic spiral, r = R0 exp(K (th - TH0)), and the second arm is the first
+    // turned half way round. Seen at a slant, that becomes the stretch and lean fitted in placeNames.
+    const SP = { K: 0.3, R0: 0.58, TH0: 178 * Math.PI / 180, IN: 0.1, OUT: 1.5 };
+    function spiralPoint(r, arm) {
+        const th = SP.TH0 + Math.log(r / SP.R0) / SP.K;
+        const x = -r * Math.cos(th), y = r * Math.sin(th);
+        return arm ? [-x, -y] : [x, y];
+    }
+    // One arm runs outwards through Poems, CV and Intro, the other through Research, Vault and Contact
+    const SPOTS = (function () {
+        const r = [178, 232, 300].map(function (deg) { return SP.R0 * Math.exp(SP.K * (deg * Math.PI / 180 - SP.TH0)); });
+        return [[2, 0], [1, 0], [0, 1], [0, 0], [1, 1], [2, 1]].map(function (p) { return spiralPoint(r[p[0]], p[1]); });
+    })();
+    const TALL = Math.max.apply(null, SPOTS.map(function (p) { return Math.abs(p[1]); }));
+
+    // Where the six names go at their present size, and whether that works
+    function placeNames() {
+        const box = nav.getBoundingClientRect(), top = box.top + (window.scrollY || 0);
+        const sizes = names.map(function (a) { return [a.offsetWidth, a.offsetHeight]; });
+        const tallest = Math.max.apply(null, sizes.map(function (s) { return s[1]; }));
+        const below = 12;       // a little air between Contact and the icons
+        const cy = top + (box.height - below) / 2, b = (box.height - below - tallest) / 2 / TALL;
+        const limits = SPOTS.map(function (p, i) {
+            const y = cy + b * p[1], sky = openSky(y - sizes[i][1] / 2 - 2, y + sizes[i][1] / 2 + 2);
+            return [sky[0] + sizes[i][0] / 2, sky[1] - sizes[i][0] / 2];
+        });
+
+        // The widest galaxy (a), and how far it leans (s), that keeps all six names in the open sky and, as far as
+        // possible, the middle of Vault and Contact (where the icons go) above the middle of the copyright line,
+        // which is wide and low and cannot go far left, beside Saturn's rings.
+        const c = inside(footCopy.firstChild, footCopy.lastChild);
+        const line = footSky(c.top, c.bottom)[0] + c.width / 2;
+        const mx = (SPOTS[4][0] + SPOTS[5][0]) / 2, my = (SPOTS[4][1] + SPOTS[5][1]) / 2;
+        let best = null;
+        for (let a = b * 2.6; a >= b * 0.4; a -= 5) {
+            for (let s = -b; s <= b * 1.6; s += 8) {
+                let lo = -Infinity, hi = Infinity;
+                for (let i = 0; i < 6; i++) {
+                    const dx = a * SPOTS[i][0] + s * SPOTS[i][1];
+                    lo = Math.max(lo, limits[i][0] - dx);
+                    hi = Math.min(hi, limits[i][1] - dx);
+                }
+                if (hi < lo) continue;
+                const ideal = line - a * mx - s * my;       // galaxy centre that lines the two up
+                const cx = Math.max((lo + hi) / 2, Math.min(hi, ideal));
+                const score = a - 0.3 * Math.abs(s) + Math.min(hi - lo, 50) * 0.6 - 1.1 * Math.max(0, ideal - cx);
+                if (!best || score > best.score) best = { score: score, a: a, s: s, cx: cx };
+            }
+        }
+        const why = [];
+        if (!best) {
+            why.push('sky');
+            best = { a: b * 0.7, s: 0, cx: (limits[2][0] + limits[3][1]) / 2 };
+        }
+        const boxes = SPOTS.map(function (p, i) {
+            const x = Math.max(limits[i][0], Math.min(limits[i][1], best.cx + best.a * p[0] + best.s * p[1]));
+            return [x - sizes[i][0] / 2, cy + b * p[1] - sizes[i][1] / 2, sizes[i][0], sizes[i][1]];
+        });
+        for (let i = 0; i < 6; i++) {
+            for (let j = i + 1; j < 6; j++) {
+                const p = boxes[i], q = boxes[j];
+                if (p[0] < q[0] + q[2] + 24 && q[0] < p[0] + p[2] + 24 && p[1] < q[1] + q[3] + 4 && q[1] < p[1] + p[3] + 4) why.push('touch' + i + j);
+            }
+        }
+        // the galaxy's centre needs room between Research and Poems
+        if (boxes[3][0] - (boxes[2][0] + boxes[2][2]) < (wide.matches ? 110 : 40)) why.push('core');
+        return { why: why, boxes: boxes, left: box.left, top: top, W: box.width, H: box.height,
+                 a: best.a, s: best.s, b: b, cx: best.cx, cy: cy };
+    }
+
+    // Phones: the names sit on the galaxy's two arms, as on a wide screen. The galaxy is centred under the name, wider
+    // than it is tall, and as large as keeps every name a margin from the screen's edges (only the faintest ends of the
+    // arms fade out at the edge). The names are made smaller only if the core would have no room between Research and Poems.
+    const ARM = [];
+    for (let r = SP.IN; r <= SP.OUT; r += 0.02) ARM.push(spiralPoint(r, 0), spiralPoint(r, 1));
+    function placeArms() {
+        const vw = window.innerWidth, M = Math.round(Math.max(16, Math.min(40, vw * 0.065)));
+        const box = nav.getBoundingClientRect(), top = box.top + (window.scrollY || 0);
+        let g = null;
+        for (let k = 0; k < 8; k++) {
+            const sizes = names.map(function (n) { return [n.offsetWidth, n.offsetHeight]; });
+            const tallest = Math.max.apply(null, sizes.map(function (q) { return q[1]; }));
+            const H = box.height - 12, cx = vw / 2, cy = top + H / 2;
+            const boxesAt = function (a, b, s) {
+                return SPOTS.map(function (p, i) {
+                    return [cx + a * p[0] + s * p[1] - sizes[i][0] / 2, cy + b * p[1] - sizes[i][1] / 2, sizes[i][0], sizes[i][1]];
+                });
+            };
+            const fits = function (a, b, s) {
+                if (boxesAt(a, b, s).some(function (n) { return n[0] < M || n[0] + n[2] > vw - M; })) return false;
+                return ARM.every(function (p) { return Math.abs(a * p[0] + s * p[1]) <= vw / 2 + 8; });
+            };
+            let b = (H - tallest) / 2 / TALL, a = 0, s = 0;
+            for (let n = 0; n < 4; n++) {
+                s = -0.15 * b;
+                a = b * 3;
+                while (a > b * 0.4 && !fits(a, b, s)) a -= 2;
+                if (b <= 0.8 * a + 0.5) break;
+                b = 0.8 * a;               // a tall phone: the galaxy keeps its shape and the spare sky is shared above and below
+            }
+            const boxes = boxesAt(a, b, s);
+            g = { why: [], boxes: boxes, left: box.left, top: top, W: box.width, H: box.height, a: a, s: s, b: b, cx: cx, cy: cy };
+            if (boxes[3][0] - (boxes[2][0] + boxes[2][2]) >= 40 && fits(a, b, s)) break;
+            const size = parseFloat(getComputedStyle(names[0]).fontSize) * 0.94;
+            if (size < 19) { g.why.push('core'); break; }
+            nav.style.setProperty('--menu-size', size + 'px');
+        }
+        nav.setAttribute('data-fit', g.why.length ? 'tight ' + g.why.join(' ') : 'arms');
+        g.boxes.forEach(function (q, i) {
+            lis[i].style.left = ((q[0] - g.left) / g.W * 100).toFixed(2) + '%';
+            lis[i].style.top = ((q[1] - g.top) / g.H * 100).toFixed(2) + '%';
+        });
+        drawGalaxy(g);
+    }
+
+    function placeMenu() {
+        nav.style.removeProperty('--menu-size');
+        if (!wide.matches) return placeArms();
+        const least = window.innerHeight < 400 ? 20 : window.innerHeight < 520 ? 22 : 28;     // the names never go below a size that still reads well
+        let g = null;
+        for (let k = 0; k < 10; k++) {
+            g = placeNames();
+            if (!g.why.length) break;
+            const size = parseFloat(getComputedStyle(names[0]).fontSize) * 0.94;
+            if (size < least) break;
+            nav.style.setProperty('--menu-size', size + 'px');
+        }
+        if (g.W < 10 || g.H < 10) return;
+        nav.setAttribute('data-fit', g.why.length ? 'tight ' + g.why.join(' ') : 'ok');
+        g.boxes.forEach(function (b, i) {
+            lis[i].style.left = ((b[0] - g.left) / g.W * 100).toFixed(2) + '%';
+            lis[i].style.top = ((b[1] - g.top) / g.H * 100).toFixed(2) + '%';
+        });
+        drawGalaxy(g);
+    }
+
+    // ---------- Footer ----------
+
+    // The copyright wraps onto more lines if one does not fit beside Saturn's rings (phones and tablets)
+    function fitCopyright() {
+        footCopy.style.maxWidth = '';
+        const bottom = window.innerHeight - (parseFloat(getComputedStyle(wrapper).paddingBottom) || 0);
+        for (let k = 0; k < 4; k++) {
+            const r = inside(footCopy.firstChild, footCopy.lastChild), sky = footSky(bottom - r.height - 10, bottom);
+            const room = Math.floor(sky[1] - sky[0]);
+            if (r.width <= room) break;
+            footCopy.style.maxWidth = room + 'px';
+        }
+    }
+
+    // The icons are centred between Vault and Contact, and the copyright line sits under them, or as near to
+    // that as Saturn's rings, the astronaut and the pause button allow
+    function placeFooter() {
+        [footIcons, footCopy].forEach(function (el) { el.style.removeProperty('--slide'); });
+        const v = names[4].getBoundingClientRect(), c = names[5].getBoundingClientRect();
+        const target = wide.matches ? (v.left + v.right + c.left + c.right) / 4 : window.innerWidth / 2;
+        const links = footIcons.querySelectorAll('a');
+        const rows = [[footIcons, inside(links[0], links[links.length - 1])], [footCopy, inside(footCopy.firstChild, footCopy.lastChild)]];
+        rows.map(function (q) {
+            const r = q[1], sky = footSky(r.top, r.bottom), lo = sky[0] - r.left, hi = sky[1] - r.right;
+            return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, target - (r.left + r.right) / 2));
+        }).forEach(function (slide, i) { rows[i][0].style.setProperty('--slide', slide.toFixed(1) + 'px'); });
+    }
+
+    // ---------- Stardust ----------
+
+    // The dust is drawn by the graphics chip: each speck's place and brightness is worked out there, every frame
+    const REACH_UP = 24, REACH_DOWN = 10;       // the dust may reach this far above and below the menu
+    const ROWS = 48;
+    const VERT = `
+        precision highp float;
+        attribute vec4 p, q;
+        attribute float hue;
+        uniform float t, dpr;
+        uniform vec2 size;
+        uniform vec4 gal;                       // a, s, b, centre x
+        uniform vec4 spiral;                    // K, R0, TH0, centre y
+        uniform vec2 ends;                      // where the arms begin and end
+        uniform vec4 holes[6];
+        uniform vec2 sky[${ROWS}];
+        uniform vec3 hover;
+        uniform float born;                     // the opening: 0 scattered, 1 a galaxy
+        varying vec4 colour;
+        varying float radius, box;
+
+        void main() {
+            float a = q.y * (0.6 + 0.4 * sin(t * q.w + q.z));
+            vec2 f;
+            if (p.x < 0.5) {
+                // the arms stay where they are; the dust streams slowly inwards along them
+                float span = ends.y - ends.x;
+                float r = ends.x + mod(p.y - t * 0.007, span);
+                float th = spiral.z + log(r / spiral.y) / spiral.x;
+                f = r * vec2(-cos(th), sin(th)) * (1.0 + p.w) * (p.z > 0.5 ? -1.0 : 1.0);
+                a = min(0.95, a * (0.85 + 0.5 * r)) * min(1.0, min((r - ends.x) / 0.08, (ends.y - r) / 0.4));
+            } else {
+                float th = p.z + t * 0.012 / (0.15 + p.y);
+                f = p.y * vec2(cos(th), -sin(th));
+            }
+            // while the page opens, the whole galaxy is there at once and turns gently into place
+            float come = 1.0 - (1.0 - born) * (1.0 - born) * (1.0 - born);
+            float turn = 0.4 * (1.0 - come), c0 = cos(turn), s0 = sin(turn);
+            f = mat2(c0, -s0, s0, c0) * f * (1.0 + 0.1 * (1.0 - come));
+            a *= min(1.0, born * 5.0);
+
+            vec2 at = vec2(gal.w + gal.x * f.x + gal.y * f.y, spiral.w + gal.z * f.y);
+
+            // only in the open sky, fading towards its edges
+            float row = clamp(at.y / size.y, 0.0, 0.9999) * float(${ROWS - 1});
+            int i0 = int(row);
+            vec2 m = mix(sky[i0], sky[i0 + 1], fract(row));
+            a *= clamp(min(min(at.x - m.x, m.y - at.x) / 45.0, min(at.y, size.y - at.y) / 24.0), 0.0, 1.0);
+            // and thinning out behind the names, so the letters stay clear
+            for (int i = 0; i < 6; i++) {
+                vec2 d = (at - holes[i].xy) / holes[i].zw;
+                d *= d; d *= d;
+                a *= mix(0.1, 1.0, clamp((d.x + d.y - 1.0) / 2.0, 0.0, 1.0));
+            }
+            // a name being pointed at makes the dust around it shimmer a little
+            if (hover.z > 0.5 && distance(at, hover.xy) < 140.0) a = min(0.95, a * 1.8);
+
+            vec3 c = hue < 0.5 ? vec3(1.0, 0.969, 0.98) : hue < 1.5 ? vec3(1.0, 0.808, 0.886) : hue < 2.5 ? vec3(1.0, 0.878, 0.8) : vec3(1.0, 0.588, 0.745);
+            colour = vec4(c, a);
+            radius = q.x * dpr * 0.5;
+            box = ceil(radius * 2.0) + 2.0;
+            gl_PointSize = box;
+            gl_Position = a < 0.01 ? vec4(2.0, 2.0, 0.0, 1.0) : vec4(at.x / size.x * 2.0 - 1.0, 1.0 - at.y / size.y * 2.0, 0.0, 1.0);
+        }`;
+    const FRAG = `
+        precision mediump float;
+        varying vec4 colour;
+        varying float radius, box;
+        void main() {
+            float a = colour.a * clamp(radius + 0.5 - length(gl_PointCoord - 0.5) * box, 0.0, 1.0);
+            gl_FragColor = vec4(colour.rgb * a, a);
+        }`;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let dust = null;
+
+    // One pair of canvases for the life of the page: a faint haze, and the dust above it
+    function startDust() {
+        const layer = function (name) {
+            const c = document.createElement('canvas');
+            c.className = 'galaxy-canvas ' + name;
+            c.setAttribute('aria-hidden', 'true');
+            nav.insertBefore(c, nav.firstChild);
+            return c;
+        };
+        dust = { canvas: layer('is-dust'), haze: layer('is-haze'), gl: null, key: '', count: 0, t: 0, last: null, lastDraw: 0, drawn: false, hover: null, born: 0 };
+        watchDust();
+        compileDust();
+        names.forEach(function (a, i) {
+            const on = function () { dust.hover = i; dust.drawn = false; };
+            const off = function () { dust.hover = null; dust.drawn = false; };
+            a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+            a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
+        });
+        requestAnimationFrame(dustFrame);
+        // assets/js/sections.js says when the page opens, and whether it does so quickly
+        document.addEventListener('opening', function (ev) {
+            dust.opening = true;
+            if (ev.detail.quick || document.body.classList.contains('motion-paused')) dust.born = 1;
+            dust.drawn = false;
+        });
+        // the page may have opened already, on a section or over a slow connection: then the galaxy is simply there
+        if (!document.body.classList.contains('is-preload')) { dust.opening = true; dust.born = 1; }
+    }
+
+    function compileDust() {
+        const gl = dust.canvas.getContext('webgl', { antialias: false, depth: false, powerPreference: 'low-power' });
+        if (!gl) return;                          // no graphics support: the names and the haze are still there
+        const pr = gl.createProgram();
+        [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(function (x) {
+            const sh = gl.createShader(x[0]);
+            gl.shaderSource(sh, x[1]);
+            gl.compileShader(sh);
+            gl.attachShader(pr, sh);
+        });
+        gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+            console.warn('Galaxy shader:', gl.getProgramInfoLog(pr));
+            return;
+        }
+        gl.useProgram(pr);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        [['p', 4, 0], ['q', 4, 16], ['hue', 1, 32]].forEach(function (x) {
+            const loc = gl.getAttribLocation(pr, x[0]);
+            gl.enableVertexAttribArray(loc);
+            gl.vertexAttribPointer(loc, x[1], gl.FLOAT, false, 36, x[2]);
+        });
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        dust.at = {};
+        ['t', 'dpr', 'size', 'gal', 'spiral', 'ends', 'holes', 'sky', 'hover', 'born'].forEach(function (n) { dust.at[n] = gl.getUniformLocation(pr, n); });
+        dust.gl = gl;
+    }
+
+    // The browser can take the graphics away, for example when many tabs are open. If it does not give them
+    // back, the dust is drawn again on a new canvas.
+    function watchDust() {
+        const canvas = dust.canvas;
+        canvas.addEventListener('webglcontextlost', function (ev) {
+            ev.preventDefault();
+            dust.gl = null;
+            dust.count = 0;                       // nothing to draw until the specks are laid out again
+            const renew = function () {
+                if (dust.gl || dust.canvas !== canvas) return;
+                if (document.hidden) { document.addEventListener('visibilitychange', renew, { once: true }); return; }
+                const fresh = canvas.cloneNode(false);
+                canvas.replaceWith(fresh);
+                dust.canvas = fresh;
+                watchDust();
+                compileDust();
+                dust.key = '';
+                schedule();
+            };
+            setTimeout(renew, 1500);
+        });
+        canvas.addEventListener('webglcontextrestored', function () {
+            if (dust.canvas !== canvas) return;
+            compileDust();
+            dust.key = '';
+            schedule();
+        });
+    }
+
+    function gauss() { let s = 0; for (let i = 0; i < 4; i++) s += Math.random(); return (s - 2) / 0.58; }
+
+    function drawGalaxy(g) {
+        if (!dust) startDust();
+        // the layout runs several times while the page opens: keep the dust if nothing has moved
+        const key = [].concat.apply([g.left, g.top, g.W, g.H, window.innerWidth, window.innerHeight, window.devicePixelRatio * 100], g.boxes)
+            .map(Math.round).join();
+        if (dust.key === key) return;
+        dust.key = key;
+        dust.drawn = false;
+
+        // the open sky, row by row, so the dust fades out before Saturn and the astronaut
+        const y0 = g.top - REACH_UP, H = g.H + REACH_UP + REACH_DOWN, step = H / (ROWS - 1), sky = [];
+        for (let i = 0; i < ROWS; i++) sky.push(openSky(y0 + (i - 1) * step, y0 + (i + 1) * step));
+        // canvas coordinates: x from the sky's leftmost point, y from a little above the menu
+        const x0 = Math.floor(Math.max(0, Math.min.apply(null, sky.map(function (k) { return k[0]; }))));
+        const W = Math.ceil(Math.min(window.innerWidth, Math.max.apply(null, sky.map(function (k) { return k[1]; })))) - x0;
+        const rows = sky.map(function (k) { return [k[0] - x0, k[1] - x0]; });
+        const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1, Math.sqrt(3e6 / (W * H))));
+        [dust.canvas, dust.haze].forEach(function (c) {
+            c.style.left = x0 - g.left + 'px';
+            c.style.top = -REACH_UP + 'px';
+            c.style.width = W + 'px';
+            c.style.height = H + 'px';
+            c.width = Math.round(W * dpr);
+            c.height = Math.round(H * dpr);
+        });
+        const G = { a: g.a, s: g.s, b: g.b, cx: g.cx - x0, cy: g.cy - y0 };
+        dust.centres = g.boxes.map(function (b) { return [b[0] - x0 + b[2] / 2, b[1] - y0 + b[3] / 2]; });
+        drawHaze(G, rows, step, W, H, dpr);
+
+        const gl = dust.gl, at = dust.at;
+        if (!gl) return;
+
+        // every speck: its place (four numbers), then its size, brightness and twinkle, then its colour
+        const out = [];
+        const add = function (place, strength, hue) {
+            const bright = Math.random() < 0.035;
+            out.push(place[0], place[1], place[2], place[3],
+                bright ? 1.5 + Math.random() * 0.9 : 0.6 + Math.pow(Math.random(), 3) * 1.2,
+                Math.min(0.95, (bright ? 0.6 + Math.random() * 0.3 : 0.12 + Math.pow(Math.random(), 2) * 0.5) * strength),
+                Math.random() * 6.283, 0.6 + Math.random() * 1.6,
+                hue === undefined ? [0, 0, 1, 2][(Math.random() * 4) | 0] : hue);
+        };
+        const n = Math.max(0.45, Math.min(1.4, Math.sqrt(G.a * G.b) / 250)), span = SP.OUT - SP.IN;
+        // the arms: crisp along their inner edge, softer behind
+        for (let i = 0; i < 6600 * n; i++) {
+            add([0, Math.random() * span, i % 2, gauss() * 0.055 + (Math.random() < 0.35 ? Math.random() * 0.2 : 0)], 1.15);
+        }
+        // pink knots along them, where new stars form
+        for (let i = 0; i < 30; i++) {
+            const r = Math.random() * span, off = gauss() * 0.04;
+            for (let j = 0; j < 20 * n; j++) {
+                add([0, (r + gauss() * 0.012 + span) % span, i % 2, off + gauss() * 0.022], 1.3, j % 3 ? 3 : 1);
+            }
+        }
+        // a thin scatter between the arms, and the warm centre
+        for (let i = 0; i < 1000 * n; i++) add([1, 0.1 + Math.sqrt(Math.random()) * 1.15, Math.random() * 6.283, 0], 0.55);
+        for (let i = 0; i < 800 * n; i++) add([1, Math.abs(gauss()) * 0.065, Math.random() * 6.283, 0], 1.15, 2);
+        dust.count = out.length / 9;
+
+        const holes = [];
+        g.boxes.forEach(function (b, i) { holes.push(dust.centres[i][0], dust.centres[i][1], b[2] / 2 + 5, b[3] / 2 - 2); });
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.STATIC_DRAW);
+        gl.viewport(0, 0, dust.canvas.width, dust.canvas.height);
+        gl.uniform2f(at.size, W, H);
+        gl.uniform1f(at.dpr, dpr);
+        gl.uniform4f(at.gal, G.a, G.s, G.b, G.cx);
+        gl.uniform4f(at.spiral, SP.K, SP.R0, SP.TH0, G.cy);
+        gl.uniform2f(at.ends, SP.IN, SP.OUT);
+        gl.uniform4fv(at.holes, new Float32Array(holes));
+        gl.uniform2fv(at.sky, new Float32Array([].concat.apply([], rows)));
+    }
+
+    // A very faint haze along the arms and at the centre, fading out with the dust. Drawn once per layout.
+    function drawHaze(G, rows, step, W, H, dpr) {
+        const hc = dust.haze.getContext('2d'), mask = document.createElement('canvas'), mc = mask.getContext('2d');
+        mask.width = dust.haze.width;
+        mask.height = dust.haze.height;
+        hc.setTransform(dpr, 0, 0, dpr, 0, 0);
+        mc.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const puff = function (x, y, r, colour, alpha) {
+            hc.save();
+            hc.transform(G.a, 0, G.s, G.b, G.cx, G.cy);
+            const gr = hc.createRadialGradient(x, y, 0, x, y, r);
+            gr.addColorStop(0, 'rgba(' + colour + ',' + alpha + ')');
+            gr.addColorStop(1, 'rgba(' + colour + ',0)');
+            hc.fillStyle = gr;
+            hc.fillRect(x - r, y - r, 2 * r, 2 * r);
+            hc.restore();
+        };
+        for (let arm = 0; arm < 2; arm++) {
+            for (let r = 0.14; r < SP.OUT; r += 0.02) {
+                const p = spiralPoint(r, arm);
+                puff(p[0], p[1], 0.07 + r * 0.1, '255,196,214', 0.011);
+            }
+        }
+        puff(0, 0, 0.3, '255,222,204', 0.1);
+        puff(0, 0, 0.12, '255,232,216', 0.12);
+
+        const fade = function (x0, y0, x1, y1, share) {
+            const gr = mc.createLinearGradient(x0, y0, x1, y1);
+            [[0, 0], [share, 1], [1 - share, 1], [1, 0]].forEach(function (s) { gr.addColorStop(s[0], 'rgba(0,0,0,' + s[1] + ')'); });
+            return gr;
+        };
+        rows.forEach(function (m, i) {
+            const w = m[1] - m[0];
+            if (w <= 2) return;
+            mc.fillStyle = fade(m[0], 0, m[1], 0, Math.min(0.45, 50 / w));
+            mc.fillRect(m[0], (i - 0.5) * step, w, step + 0.5);
+        });
+        mc.globalCompositeOperation = 'destination-in';
+        mc.fillStyle = fade(0, 0, 0, H, Math.min(0.3, 24 / H));
+        mc.fillRect(0, 0, W, H);
+        hc.setTransform(1, 0, 0, 1, 0, 0);
+        hc.globalCompositeOperation = 'destination-in';
+        hc.drawImage(mask, 0, 0);
+    }
+
+    function drawDust() {
+        const gl = dust.gl, h = dust.hover === null ? null : dust.centres[dust.hover];
+        dust.drawn = true;
+        if (!gl || !dust.count) return;
+        gl.uniform1f(dust.at.t, dust.t);
+        gl.uniform1f(dust.at.born, dust.born);
+        gl.uniform3f(dust.at.hover, h ? h[0] : 0, h ? h[1] : 0, h ? 1 : 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.POINTS, 0, dust.count);
+    }
+
+    // about 30 pictures a second; none while paused, while a section is open, or if the visitor prefers less motion
+    function dustFrame(now) {
+        requestAnimationFrame(dustFrame);
+        const still = !wide.matches || reduceMotion.matches ||
+            document.body.classList.contains('motion-paused') ||
+            document.body.classList.contains('is-article-visible');
+        if (still) {
+            dust.last = null;
+            // paused, or a section opened, during the opening: the galaxy is complete, never half there
+            if (dust.opening && dust.born < 1) { dust.born = 1; dust.drawn = false; }
+            if (!dust.drawn) drawDust();
+            return;
+        }
+        if (now - dust.lastDraw < (dust.born < 1 ? 14 : 30) && dust.drawn) return;
+        if (dust.opening && dust.born < 1) dust.born = Math.min(1, dust.born + (dust.last === null ? 0 : Math.min(0.05, (now - dust.last) / 2400)));
+        if (dust.last !== null) dust.t += Math.min(0.1, (now - dust.last) / 1000);
+        dust.last = now;
+        dust.lastDraw = now;
+        drawDust();
+    }
+
+    // ---------- Putting it together ----------
+
+    function layout() {
+        document.body.classList.add('fits-screen');
+        document.body.classList.toggle('has-scene-layout', wide.matches);
+        resetName();
+        fitCopyright();
+        fitHeight();            // the name's height on the page depends on the menu's, so settle that first
+        if (wide.matches) {
+            fitName();
+            fitHeight();
+        }
+        placeMenu();
+        placeFooter();
+    }
+
+    let queued = false, laidOut = false;
+    function schedule() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () {
+            queued = false;
+            if (!wide.matches || document.body.classList.contains('is-article-visible')) return;     // runs again when the section closes; phones have the Moon instead
+            // while the header grows back to full size after a section closes, measurements would be off:
+            // keep the layout there is and come back in a moment
+            const tf = getComputedStyle(header).transform;
+            const moving = tf !== 'none' && tf !== 'matrix(1, 0, 0, 1, 0, 0)';
+            if (moving) setTimeout(schedule, 100);
+            if (moving && laidOut) return;
+            layout();
+            laidOut = true;
+        });
+    }
+
+    // on a phone the browser's own bars come and go, which is no reason to lay the sky out again
+    let seenW = window.innerWidth, seenH = window.innerHeight;
+    window.addEventListener('resize', function () {
+        const bars = !wide.matches && window.innerWidth === seenW && Math.abs(window.innerHeight - seenH) < 160;
+        if (bars) return;
+        seenW = window.innerWidth;
+        seenH = window.innerHeight;
+        schedule();
+    });
+    // run once the typefaces are in, and again after the page's opening reveal has settled
+    if (document.fonts && document.fonts.load) {
+        document.fonts.ready.then(schedule);
+        [h1, tag, names[0]].forEach(function (el) {
+            const cs = getComputedStyle(el);
+            document.fonts.load(cs.fontStyle + ' ' + cs.fontWeight + ' 48px ' + cs.fontFamily).then(schedule, schedule);
+        });
+    }
+    // the page opens once the typefaces are in, everything is in its place and Saturn can be shown
+    window.sceneReady = Promise.all([h1, tag, names[0]].map(function (el) {
+        const cs = getComputedStyle(el);
+        return document.fonts && document.fonts.load ? document.fonts.load(cs.fontStyle + ' ' + cs.fontWeight + ' 48px ' + cs.fontFamily).catch(function () {}) : null;
+    }).concat([new Promise(function (done) { if (!wide.matches) { done(); return; } const i = new Image(); i.onload = i.onerror = done; i.src = 'images/astronaut-bg.jpg'; })])).then(function () {
+        schedule();
+        return new Promise(function (done) { requestAnimationFrame(function () { requestAnimationFrame(done); }); });
+    });
+    window.addEventListener('load', function () { schedule(); setTimeout(schedule, 1400); });
+    // the header also grows back to full size when a section closes: measure again once it has
+    header.addEventListener('transitionend', function (ev) { if (ev.target === header) schedule(); });
+    // when the opening reveal ends or a section closes, the header settles again: re-check then
+    let state = '';
+    new MutationObserver(function () {
+        const b = document.body.classList;
+        const now = b.contains('is-preload') + '|' + b.contains('is-article-visible');
+        if (now !== state) { state = now; schedule(); setTimeout(schedule, 700); }
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    schedule();
+
+})();
+</script>
+	</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

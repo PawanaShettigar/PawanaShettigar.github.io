@@ -412,13 +412,13 @@ window.Explore = (function () {
         lean.s += (clamp(r.top / window.innerHeight, -0.6, 0.6) - lean.s) * k;
         stage.style.transform = 'translate3d(' + (-lean.x * 22).toFixed(1) + 'px,' + (-lean.y * 16 + lean.s * 26).toFixed(1) + 'px,0) scale(1.08)';
     }
-    // Every link to a section, a poem or a project opens it right here. The windows and the list of works carry the address
-    // of the page a poem or project has for itself (/supernova-kenopsia), for search engines and new tabs
+    // Every link to a section, a poem or a project opens it right here. The addresses themselves (/cv, /supernova-kenopsia)
+    // are for search engines, new tabs and visitors without scripts
     document.addEventListener('click', function (ev) {
         const a = ev.target.closest('a[href^="#"], a[href^="/"]');
         if (!a || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
-        const id = a.getAttribute('href').slice(1), to = id && document.getElementById(id);
-        if (id && !to) return;
+        const id = window.Address.of(a), to = id && document.getElementById(id);
+        if (id === null || (id && !to)) return;
         ev.preventDefault();
         // already there: back to its top. In the research the words step aside instead of rushing past
         if (id === window.Address.id() && !(research.classList.contains('is-open') && research.contains(to))) window.scrollTo(0, 0);
@@ -444,7 +444,7 @@ window.Explore = (function () {
     const vault = $('.vault'), orbit = $('.orbit'), box = $('.constellation'), go = $('.vault-go a');
     const dots = ALL.map(function (id) {
         const li = document.createElement('li'), a = document.createElement('a');
-        a.href = '#' + id;
+        a.href = window.Address.url(id);
         a.innerHTML = '<span></span>';
         $('span', a).textContent = label(id);
         li.appendChild(a);
@@ -463,7 +463,7 @@ window.Explore = (function () {
         $('.vault-how').hidden = !left.length;
         $('.vault-count').textContent = !found.length ? 'None found yet.' : left.length ? 'You have found ' + found.length + ', so ' + left.length + (left.length === 1 ? ' is' : ' are') + ' still out there.' : 'The vault can open now.';
         go.textContent = !left.length ? 'Open the vault' : found.length ? 'Find the next one' : 'Find the first one';
-        go.href = left.length ? '#' + left[Math.floor(Math.random() * left.length)] : '#cosmic-vault';
+        go.href = window.Address.url(left.length ? left[Math.floor(Math.random() * left.length)] : 'cosmic-vault');
     }
     // the lights circle the hole in the plane of its disc; the ones passing behind it go dark
     function orbitStep(dt, now) {

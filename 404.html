@@ -11,6 +11,10 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Jost:wght@400;500&display=swap">
+		<script>
+		// /CV, /Poems/ and the like: the same address in small letters, without a slash at its end
+		(function () { var p = location.pathname, q = p.toLowerCase().replace(/\/+$/, ''); if (q && q !== p) location.replace(q + location.search + location.hash); })();
+		</script>
 		<style>
 			html { background: #1c1a1f url("/images/stars.png") 0 0 / 480px 480px; color: #f3dde6; }
 			body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 2rem; box-sizing: border-box; text-align: center; font-family: Jost, system-ui, sans-serif; }

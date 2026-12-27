@@ -1,10 +1,11 @@
-"""Makes a page for every poem and every project, so that search engines can find each one by its name.
+"""Makes a page for every poem and every project, so that search engines can find each one by its name,
+and the file behind the address of every section (/cv, /poems).
 
-The words come from index.html. After changing a poem or a project there, run
+The words come from index.html. After ANY change to index.html, run
 
     python make-pages.py
 
-and its page, the site map and any missing share picture are made again. Needs Pillow only for a new share picture.
+and all pages, the site map and any missing share picture are made again. Needs Pillow only for a new share picture.
 A new poem also needs a line in POEMS below, a new project a line in PROJECTS.
 """
 import datetime
@@ -16,7 +17,7 @@ import subprocess
 
 SITE = 'https://pawanashettigar.github.io'
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = 2     # of page.css and page.js: one more whenever they change
+VERSION = 3     # of page.css and page.js: one more whenever they change
 
 # film, the spot in the middle of what is seen of it, what the picture shows, the line search engines may show
 POEMS = {
@@ -35,6 +36,15 @@ POEMS = {
 }
 # where a page of its own shows another part of the photograph than the main page: here the astronaut beside the boulder
 LOOK = {'lames': '7% 50%'}
+# the sections and their addresses, the same as in Address in index.html, and how the words begin that a shared link shows
+SECTIONS = {
+    'intro': ('intro', 'I’m Pawana, a physics student.'),
+    'CV': ('cv', 'Second-year physics student'),
+    'research-work-and-projects': ('research', 'I am interested in active galaxies'),
+    'poem': ('poems', 'This is where I pour my feelings'),
+    'cosmic-vault': ('vault', 'Fourteen lights are scattered'),
+    'contact': ('contact', None),
+}
 PROJECTS = ['seyfert-galaxies', 'lagrange-points', 'ashesha', 'lunar-craters', 'satellite-policy', 'colour-mind-space', 'prova', 'lames']
 
 
@@ -62,11 +72,6 @@ def one(pattern, text):
     return found[0]
 
 
-def links(piece):
-    """Links that stay on the main page need its address in front of them."""
-    return re.sub(r'href="#', 'href="/#', piece)
-
-
 def share_picture(slug, at):
     """1200 by 630, the size that shared links show, cut out around the spot the site looks at."""
     name = f'images/research/{slug}-share.jpg'
@@ -82,9 +87,9 @@ def share_picture(slug, at):
 
 
 def page(slug, kind, title, name, about, share, alt, data, preload, picture, words, body=''):
-    group = {'poem': ('/#poem', 'Poems', 'Back to all poems'), 'project': ('/#research-work-and-projects', 'Research', 'Back to all research')}[kind]
+    group = {'poem': ('/poems', 'Poems', 'Back to all poems'), 'project': ('/research', 'Research', 'Back to all research')}[kind]
     menu = ''.join(f'\n\t\t\t\t<li><a href="{h}"{" aria-current=" + chr(34) + "true" + chr(34) if t == group[1] else ""}>{t}</a></li>' for h, t in (
-        ('/#intro', 'Intro'), ('/#CV', 'CV'), ('/#research-work-and-projects', 'Research'), ('/#poem', 'Poems'), ('/#cosmic-vault', 'Vault'), ('/#contact', 'Contact')))
+        ('/intro', 'Intro'), ('/cv', 'CV'), ('/research', 'Research'), ('/poems', 'Poems'), ('/vault', 'Vault'), ('/contact', 'Contact')))
     ld = json.dumps(data, ensure_ascii=False, indent='\t').replace('\n', '\n\t\t')
     pause = '''
 		<button type="button" class="pause" aria-pressed="false" aria-label="Pause the film" hidden>
@@ -147,17 +152,44 @@ def person():
     return {'@type': 'Person', 'name': 'Pawana Shettigar', 'url': SITE + '/', 'sameAs': 'https://orcid.org/0009-0002-8161-0048'}
 
 
+def section_files(main):
+    """The whole site again under the address of each section, so that it can be refreshed, shared and opened in a new tab.
+    Its canonical address stays the home page: to a search engine these are the same page."""
+    def swap(pattern, new, text):
+        out, n = re.subn(pattern, lambda m: m[1] + new + m[2], text)
+        assert n == 1, (pattern, n)
+        return out
+    assert 'href="#' not in main, 'a link in index.html still has the old kind of address'
+    for id, (slug, start) in SECTIONS.items():
+        assert f"'{id}': '{slug}'" in main, id     # Address knows it too
+        tag, inside = re.search(rf'<article id="{id}"([^>]*)>(.*?)</article>', main, re.S).groups()
+        name = html.unescape(one(r'data-title="([^"]*)"', tag)) + ', Pawana Shettigar'
+        out = main.replace('<head>', f'<head>\n\t\t<!-- Made by make-pages.py from index.html: change it there, then run it again -->', 1)
+        out = swap(r'(<title>)[^<]*(</title>)', attr(name), out)
+        out = swap(r'(<meta property="og:title" content=")[^"]*(" />)', attr(name), out)
+        out = swap(r'(<meta property="og:url" content=")[^"]*(" />)', f'{SITE}/{slug}', out)
+        if start:
+            about = next(t for t in map(plain, re.findall(r'<p[^>]*>(.*?)</p>', inside, re.S)) if t.startswith(start))
+            out = swap(r'(<meta name="description" content=")[^"]*(" />)', attr(about), out)
+            out = swap(r'(<meta property="og:description" content=")[^"]*(" />)', attr(about), out)
+        # without scripts the section still opens
+        out = swap(r'(<noscript><link rel="stylesheet" href="assets/css/noscript.css[^>]*>)(</noscript>)',
+                   f'<style>html body #main #{id}.section {{ display: block; opacity: 1; margin: 0 }} html body #header, html body #footer {{ display: none }} html body #wrapper {{ display: block; padding: 0 }}</style>', out)
+        write(slug + '.html', out)
+
+
 def make():
     main = read('index.html')
+    section_files(main)
     names = {s: plain(one(rf'<h3 id="{s}-title"[^>]*>(.*?)</h3>', main)) for s in list(POEMS) + PROJECTS}
     inside = {s: one(rf'<section class="(?:poem|story)" id="{s}"[^>]*>(.*?)\n\t</section>', main) for s in names}
 
     for i, (slug, (film, x, alt, line)) in enumerate(POEMS.items()):
         after = list(POEMS)[(i + 1) % len(POEMS)]
-        assert f'class="next" href="#{after}"' in inside[slug], slug        # the same order as on the main page
+        assert f'class="next" href="/{after}"' in inside[slug], slug        # the same order as on the main page
         verses = re.search(r'</h3>\n(.*)\n\t\t<p class="onward">', inside[slug], re.S)[1]
         film_file, still, loop = re.search(rf'data-src="(images/poems/{film}\.mp4[^"]*)" data-poster="([^"]+)" muted( loop)? playsinline', main).groups('')     # the supernova explodes once: no loop
-        words = (f'\t\t<article class="poem">\n\t\t<p class="back"><a href="/#poem">All poems by Pawana Shettigar</a></p>\n\t\t<h1>{names[slug]}</h1>\n{verses}\n'
+        words = (f'\t\t<article class="poem">\n\t\t<p class="back"><a href="/poems">All poems by Pawana Shettigar</a></p>\n\t\t<h1>{names[slug]}</h1>\n{verses}\n'
                  f'\t\t<p class="onward"><a class="next poem-next" href="/{after}"><span>Next poem</span>{names[after]}</a></p>\n\t\t</article>')
         assert all(part in plain(re.sub(r'</span>', ' ', verses)) for part in line.strip('“”').split(' / ')), slug     # word for word
         about = f'{line} A poem by Pawana Shettigar, from The Gravity of Cosmic Emotions.'
@@ -175,9 +207,9 @@ def make():
         alt, at = html.unescape(one(r'data-alt="([^"]*)"', tag)), LOOK.get(slug) or one(r'data-at="([^"]*)"', tag)
         status, credit = plain(one(r'<p class="story-status">(.*?)</p>', text)), one(r'<p class="credit">(.*?)</p>', text)
         rest = re.search(r'</h3>\n(.*?)(?=\n\t\t<p class="onward">|\n\t\t<p class="credit">)', text, re.S)[1]
-        rest = re.sub(r'<button class="plain cite"', '<button class="cite"', links(rest).replace('\t\t<p>', '\t\t<p class="story-text">'))
+        rest = re.sub(r'<button class="plain cite"', '<button class="cite"', rest.replace('\t\t<p>', '\t\t<p class="story-text">'))
         short = html.unescape(re.search(rf'<section class="story" id="{after}" data-name="([^"]*)"', main)[1])
-        words = (f'\t\t<article class="story">\n\t\t<p class="back"><a href="/#research-work-and-projects">All research by Pawana Shettigar</a></p>\n'
+        words = (f'\t\t<article class="story">\n\t\t<p class="back"><a href="/research">All research by Pawana Shettigar</a></p>\n'
                  f'\t\t<p class="story-status">{attr(status)}</p>\n\t\t<h1>{html.escape(names[slug], quote=False)}</h1>\n{rest}\n'
                  f'\t\t<p class="onward"><a class="next" href="/{after}"><span>Next</span>{html.escape(short, quote=False)}</a></p>\n\t\t<p class="credit">{credit}</p>\n\t\t</article>')
         about = plain(re.search(r'<p class="story-text">(.*?)</p>', rest, re.S)[1])
@@ -198,7 +230,7 @@ def make():
     for file, url in [('index.html', SITE + '/')] + [(s + '.html', f'{SITE}/{s}') for s in list(POEMS) + PROJECTS]:
         rows += f'\t<url>\n\t\t<loc>{url}</loc>\n\t\t<lastmod>{today if file in changed or url not in old else old[url]}</lastmod>\n\t</url>\n'
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + '</urlset>\n')
-    print(len(POEMS), 'poems and', len(PROJECTS), 'projects have their pages')
+    print(len(POEMS), 'poems,', len(PROJECTS), 'projects and', len(SECTIONS), 'sections have their pages')
 
 
 if __name__ == '__main__':

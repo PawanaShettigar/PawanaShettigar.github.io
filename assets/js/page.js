@@ -5,7 +5,7 @@
     const bar = document.querySelector('.topbar'), film = document.querySelector('.film video'), pause = document.querySelector('.pause');
 
     // Refreshed on the main page, a poem comes back as this page. The back button then leads to the main page again,
-    // and a section's link opened from there in a new tab (/supernova-kenopsia#CV) belongs to it too
+    // and so does a link from before that ends in a section (/supernova-kenopsia#CV)
     const here = location.pathname;
     window.addEventListener('popstate', function () { if (location.pathname !== here) location.reload(); });
     if (location.hash.length > 1) location.replace('/' + location.hash);
@@ -22,7 +22,7 @@
     // so it is called off there before the browser has to give up on it
     window.addEventListener('pageswap', function (ev) {
         const to = ev.activation && ev.activation.entry && ev.activation.entry.url;
-        if (!ev.viewTransition || !to || new URL(to).pathname !== '/') return;
+        if (!ev.viewTransition || !to || !/^\/(intro|cv|research|poems|vault|contact)?$/.test(new URL(to).pathname)) return;
         [ev.viewTransition.ready, ev.viewTransition.finished].forEach(function (p) { p.catch(function () {}); });
         ev.viewTransition.skipTransition();
     });

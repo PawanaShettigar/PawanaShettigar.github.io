@@ -1,7 +1,7 @@
 // =========================================
 // SECTIONS
 // Opens and closes the sections by their address, so every section, poem and
-// project has a link of its own: /#CV, /#poem, /supernova-kenopsia, /ashesha
+// project has a link of its own: /cv, /poems, /supernova-kenopsia, /ashesha
 // (see Address in index.html).
 // The home page reacts to body.is-article-visible (see the layout script in
 // index.html) and the sky to body[data-section] (see sections.css and, for phones, moon.css).
@@ -14,7 +14,7 @@
     const home = [document.getElementById('header'), document.getElementById('footer')];
     const sections = Array.prototype.slice.call(main.children);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const siteTitle = document.title;
+    const siteTitle = document.querySelector('meta[property="og:site_name"]').content;
     const FADE = 350;
 
     let current = null;          // the open section
@@ -46,7 +46,8 @@
     const cross = bar.querySelector('.topbar-home');
     const PAGES = { poem: 'Back to all poems', 'research-work-and-projects': 'Back to all research', 'cosmic-vault': 'Back to the vault' };
     cross.addEventListener('click', function (ev) {
-        if (cross.hash.length < 2 || cross.hash.slice(1) !== window.Address.id() || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        const to = window.Address.of(cross);
+        if (!to || to !== window.Address.id() || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
         ev.preventDefault();                                // the address already says so, only the screen has to follow
         go();
     });
@@ -55,11 +56,11 @@
         const label = item && (item.dataset.name || item.querySelector('h3').textContent.trim());
         document.title = (label || section.dataset.title) + ', ' + siteTitle;
         bar.querySelectorAll('li a').forEach(function (a) {
-            if (a.getAttribute('href') === '#' + section.id) a.setAttribute('aria-current', 'page');
+            if (window.Address.of(a) === section.id) a.setAttribute('aria-current', 'page');
             else a.removeAttribute('aria-current');
         });
         const page = (item || inside) && PAGES[section.id];
-        cross.setAttribute('href', page ? '#' + section.id : '#');
+        cross.setAttribute('href', window.Address.url(page ? section.id : ''));
         cross.setAttribute('aria-label', page || 'Back to the home page');
     }
 
@@ -106,7 +107,7 @@
             body.classList.remove('is-article-visible', 'is-leaving');
             body.removeAttribute('data-section');
             // the keyboard comes back to the name that opened the section, not to the top of the page
-            const from = document.querySelector((window.Moon.on() ? '.home' : '#header') + ' nav a[href="#' + was + '"]');
+            const from = Array.from(document.querySelectorAll((window.Moon.on() ? '.home' : '#header') + ' nav a')).find(function (a) { return window.Address.of(a) === was; });
             if (from) from.focus({ preventScroll: true });
             return;
         }
@@ -181,14 +182,14 @@
         const sky = document.querySelector('.ring-lights'), wide = window.matchMedia('(min-aspect-ratio: 6/5)'), message = fields[fields.length - 1];
         let lights = [];
 
-        // ---- Some buttons bring the message along, for the visitor to read and change: <a href="#contact" data-note="cv"> ----
+        // ---- Some buttons bring the message along, for the visitor to read and change: <a href="/contact" data-note="cv"> ----
         const NOTES = {
             cv: { subject: 'Full CV request', text: 'Hi Pawana, I found your website and would like to read your full CV. Could you send it to me?' },
             research: { subject: 'About your research', text: 'Hi Pawana, I read about your research on your website and would like to talk to you about it.' }
         };
         const subject = form.querySelector('[name="_subject"]');
         let asked = null, note = null;
-        document.addEventListener('click', function (ev) { const a = ev.target.closest('a[href="#contact"]'); if (a) asked = a.dataset.note || null; });
+        document.addEventListener('click', function (ev) { const a = ev.target.closest('a[href]'); if (a && window.Address.of(a) === 'contact') asked = a.dataset.note || null; });
         function bring() {
             const n = NOTES[asked] || null;
             asked = null;

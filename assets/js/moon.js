@@ -322,7 +322,7 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
 
     // ---------- There and back ----------
 
-    const place = function (id) { return Math.max(0, links.findIndex(function (a) { return a.hash === '#' + id; })); };
+    const place = function (id) { return Math.max(0, links.findIndex(function (a) { return window.Address.of(a) === id; })); };
 
     // A few steps up to the word, and a look up into the sky; the two overlap. Only the finished picture is moved,
     // which the graphics chip does by itself, however busy the page is with the section that opens
