@@ -156,7 +156,7 @@ def make():
         after = list(POEMS)[(i + 1) % len(POEMS)]
         assert f'class="next" href="#{after}"' in inside[slug], slug        # the same order as on the main page
         verses = re.search(r'</h3>\n(.*)\n\t\t<p class="onward">', inside[slug], re.S)[1]
-        film_file, still = re.search(rf'data-src="(images/poems/{film}\.mp4[^"]*)" data-poster="([^"]+)"', main).groups()
+        film_file, still, loop = re.search(rf'data-src="(images/poems/{film}\.mp4[^"]*)" data-poster="([^"]+)" muted( loop)? playsinline', main).groups('')     # the supernova explodes once: no loop
         words = (f'\t\t<article class="poem">\n\t\t<p class="back"><a href="/#poem">All poems by Pawana Shettigar</a></p>\n\t\t<h1>{names[slug]}</h1>\n{verses}\n'
                  f'\t\t<p class="onward"><a class="next poem-next" href="/{after}"><span>Next poem</span>{names[after]}</a></p>\n\t\t</article>')
         assert all(part in plain(re.sub(r'</span>', ' ', verses)) for part in line.strip('“”').split(' / ')), slug     # word for word
@@ -165,7 +165,7 @@ def make():
         data = {'@context': 'https://schema.org', '@type': 'CreativeWork', 'name': names[slug], 'genre': 'Poetry', 'inLanguage': 'en', 'author': person(),
                 'isPartOf': {'@type': 'CreativeWork', 'name': 'The Gravity of Cosmic Emotions'}, 'url': f'{SITE}/{slug}', 'image': f'{SITE}/{share}'}
         picture = (f'<div class="picture film" style="--x: {x}"><img src="/{still}" alt="{attr(alt)}" width="1280" height="720" />'
-                   f'<video data-src="/{film_file}" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>')
+                   f'<video data-src="/{film_file}" muted{loop} playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>')
         write(slug + '.html', page(slug, 'poem', f'{names[slug]}, a poem by Pawana Shettigar', names[slug], about, share, alt, data, '/' + still, picture, words,
                                    ' class="is-kenopsia"' if film == 'kenopsia' else ''))
 

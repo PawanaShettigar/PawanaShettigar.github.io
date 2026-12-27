@@ -108,14 +108,19 @@ window.Explore = (function () {
         if (v.dataset.src) { v.src = v.dataset.src; v.removeAttribute('data-src'); v.preload = 'auto'; }
         return v;
     }
+    // A film without "loop" (the supernova) tells its story once and then rests on its last picture, which is also its first.
+    // It is told again only when its poem is opened, or when someone comes back to the poems
+    function rewind(v) { if (!v.loop && v.currentTime > v.duration * 0.6) v.currentTime = 0; }
     // one film runs at a time
-    function play(i) {
+    function play(i, again) {
         if (still()) i = -1;
-        if (i === playing) return;
-        if (playing >= 0) film(playing).pause();
+        if (i === playing && !again) return;
+        if (playing >= 0 && playing !== i) film(playing).pause();
         playing = i;
         if (i < 0) return;
-        const p = load(i).play();
+        const v = load(i);
+        if (again) rewind(v); else if (v.ended) return;
+        const p = v.play();
         if (p && p.catch) p.catch(function () { if (playing === i) playing = -1; });
     }
 
@@ -249,7 +254,7 @@ window.Explore = (function () {
         v.style.transform = 'scale(' + first[2] * 1.12 + ')';
         void v.offsetWidth;
         v.style.transition = '';
-        if (!still()) { const p = v.play(); if (p && p.catch) p.catch(function () {}); playing = i; }
+        if (!still()) { rewind(v); const p = v.play(); if (p && p.catch) p.catch(function () {}); playing = i; }
         under = setTimeout(function () {
             windows.forEach(function (w, k) { if (k === i) return; w.classList.remove('is-under'); film(k).pause(); film(k).style.transform = ''; w.style.setProperty('--g', 0); });
         }, 1700);
@@ -287,7 +292,7 @@ window.Explore = (function () {
         });
         if (i < 0) {
             alive = was ? was.i : 0;
-            if (!was) wide.fill(1);
+            if (!was) { wide.fill(1); windows.forEach(function (w, k) { rewind(film(k)); }); }
             rest(900);
             run(wallStep);
             if (was && !small.matches && !reduce.matches && wall.animate) wall.animate([{ top: 0, width: '41vw', height: '100vh' }, {}], { duration: 900, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
@@ -296,7 +301,7 @@ window.Explore = (function () {
             return null;
         }
         run(null);
-        play(i);
+        play(i, true);
         begin(id, i);
         return document.getElementById(id);
     }
@@ -642,7 +647,7 @@ window.Explore = (function () {
     // the pause button stops the films too
     new MutationObserver(function () {
         if (!poems.classList.contains('is-shown')) return;
-        if (still()) play(-1); else if (reading) play(reading.i);
+        if (still()) play(-1); else if (reading && playing !== reading.i) play(reading.i, true);
     }).observe(body, { attributes: true, attributeFilter: ['class'] });
 
     return { enter: enter, turn: turn, leave: leave, settled: function () { settle(); read(); tell(); stepBack(); } };
