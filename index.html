@@ -44,6 +44,22 @@
 			]
 		}
 		</script>
+		<script>
+		// Every poem's link says its name. Links from before, when the poems had numbers, still open the right one
+		var OldLinks = {
+			'poem-1': 'thought-i-finally-seized-the-edge',
+			'poem-2': 'the-whispers-of-the-galaxies',
+			'poem-3': 'couldve-been-the-jupiter-to-my-earth',
+			'poem-4': 'critical-to-escape',
+			'poem-5': 'the-star-that-got-a-way',
+			'poem-6': 'supernova-kenopsia'
+		};
+		(function () {
+			function rename() { var name = OldLinks[location.hash.slice(1)]; if (name) history.replaceState(null, '', '#' + name); }
+			rename();
+			window.addEventListener('hashchange', rename);
+		})();
+		</script>
 		<link rel="preload" as="image" href="images/astronaut-bg.jpg" fetchpriority="high" media="(min-aspect-ratio: 6/5)" />
 		<script>
 		// Phones: the finished picture of the Moon for this shape of screen is on its way before anything else, and stays (assets/js/moon.js).
@@ -72,8 +88,8 @@
 		})(document.documentElement);
 		</script>
 		<link rel="stylesheet" href="assets/css/main.css?v=sections4" />
-		<link rel="stylesheet" href="assets/css/sections.css?v=8" />
-		<link rel="stylesheet" href="assets/css/moon.css?v=8" media="(max-aspect-ratio: 6/5)" />
+		<link rel="stylesheet" href="assets/css/sections.css?v=9" />
+		<link rel="stylesheet" href="assets/css/moon.css?v=9" media="(max-aspect-ratio: 6/5)" />
 		<script>document.documentElement.classList.add('js')</script>
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css?v=4" /></noscript>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -145,7 +161,7 @@
 					<script>MoonShape.show(document.querySelector('.still'))</script>
 				</div>
 
-<!-- Main: one article per section. The script in assets/js/sections.js opens them by their address (#intro, #poem-2, #ashesha ...) -->
+<!-- Main: one article per section. The script in assets/js/sections.js opens them by their address (#intro, #supernova-kenopsia, #ashesha ...) -->
 <main id="main" hidden>
 
 <!-- Intro -->
@@ -407,35 +423,35 @@
 		<p>This is where I pour my feelings and let go of any bitterness by interconnecting my emotions metaphorically with space &lt;3</p>
 	</header>
 	<div class="windows">
-		<a class="window" href="#poem-6" style="--shift: 0%">
+		<a class="window" href="#supernova-kenopsia" style="--shift: 0%">
 			<span class="film"><video data-src="images/poems/kenopsia.mp4?v=4" data-poster="images/poems/kenopsia.webp?v=4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
 			<span class="window-name">Supernova Kenopsia</span>
 		</a>
-		<a class="window" href="#poem-5" style="--shift: 4%">
+		<a class="window" href="#the-star-that-got-a-way" style="--shift: 4%">
 			<span class="film"><video data-src="images/poems/stars.mp4" data-poster="images/poems/stars.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
 			<span class="window-name">The Star That Got A Way</span>
 		</a>
-		<a class="window" href="#poem-4" style="--shift: -2%">
+		<a class="window" href="#critical-to-escape" style="--shift: -2%">
 			<span class="film"><video data-src="images/poems/mars.mp4" data-poster="images/poems/mars.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
 			<span class="window-name">Critical to Escape</span>
 		</a>
-		<a class="window" href="#poem-3" style="--shift: -3%">
+		<a class="window" href="#couldve-been-the-jupiter-to-my-earth" style="--shift: -3%">
 			<span class="film"><video data-src="images/poems/window.mp4" data-poster="images/poems/window.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
 			<span class="window-name">Could’ve been the Jupiter to my Earth</span>
 		</a>
-		<a class="window" href="#poem-2" style="--shift: 0%">
+		<a class="window" href="#the-whispers-of-the-galaxies" style="--shift: 0%">
 			<span class="film"><video data-src="images/poems/galaxy.mp4" data-poster="images/poems/galaxy.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
 			<span class="window-name">The Whispers of the Galaxies</span>
 		</a>
-		<a class="window" href="#poem-1" style="--shift: 0%">
+		<a class="window" href="#thought-i-finally-seized-the-edge" style="--shift: 0%">
 			<span class="film"><video data-src="images/poems/cage.mp4" data-poster="images/poems/cage.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
 			<span class="window-name">Thought I finally seized the edge</span>
 		</a>
 	</div>
 
-	<section class="poem" id="poem-6" aria-labelledby="poem-6-title">
+	<section class="poem" id="supernova-kenopsia" aria-labelledby="supernova-kenopsia-title">
 		<p class="back"><a href="#poem">All poems</a></p>
-		<h3 id="poem-6-title" tabindex="-1">Supernova Kenopsia</h3>
+		<h3 id="supernova-kenopsia-title" tabindex="-1">Supernova Kenopsia</h3>
 		<p class="stanza">
 			<span>“Everyone say GALAXYYY!”</span>
 			<span><em>Click! click!</em></span>
@@ -476,11 +492,11 @@
 			<span>restlessly sweeping in the vastness of space,</span>
 			<span>In the hope of finding them again.</span>
 		</p>
-		<p class="onward"><a class="next" href="#poem-5"><span>Next poem</span>The Star That Got A Way</a></p>
+		<p class="onward"><a class="next" href="#the-star-that-got-a-way"><span>Next poem</span>The Star That Got A Way</a></p>
 	</section>
-	<section class="poem" id="poem-5" aria-labelledby="poem-5-title">
+	<section class="poem" id="the-star-that-got-a-way" aria-labelledby="the-star-that-got-a-way-title">
 		<p class="back"><a href="#poem">All poems</a></p>
-		<h3 id="poem-5-title" tabindex="-1">The Star That Got A Way</h3>
+		<h3 id="the-star-that-got-a-way-title" tabindex="-1">The Star That Got A Way</h3>
 		<div class="letter-head">
 			<p>From: therunawaystar@binarystars.com</p>
 			<p>To: thecompanionstar@binarystars.com</p>
@@ -539,11 +555,11 @@
 			<span>Cosmically yours,</span>
 			<span>The runaway star</span>
 		</p>
-		<p class="onward"><a class="next" href="#poem-4"><span>Next poem</span>Critical to Escape</a></p>
+		<p class="onward"><a class="next" href="#critical-to-escape"><span>Next poem</span>Critical to Escape</a></p>
 	</section>
-	<section class="poem" id="poem-4" aria-labelledby="poem-4-title">
+	<section class="poem" id="critical-to-escape" aria-labelledby="critical-to-escape-title">
 		<p class="back"><a href="#poem">All poems</a></p>
-		<h3 id="poem-4-title" tabindex="-1">Critical to Escape</h3>
+		<h3 id="critical-to-escape-title" tabindex="-1">Critical to Escape</h3>
 		<p class="stanza">
 			<span><em>“Stay for them, Stay for them”</em>, I implored</span>
 			<span>As I was being tied by your gravitational pull to be the Peter Pan of the cohort</span>
@@ -577,11 +593,11 @@
 			<span>as I finally became the bolter;</span>
 			<span>Now away from your gravity all clean and bolder</span>
 		</p>
-		<p class="onward"><a class="next" href="#poem-3"><span>Next poem</span>Could’ve been the Jupiter to my Earth</a></p>
+		<p class="onward"><a class="next" href="#couldve-been-the-jupiter-to-my-earth"><span>Next poem</span>Could’ve been the Jupiter to my Earth</a></p>
 	</section>
-	<section class="poem" id="poem-3" aria-labelledby="poem-3-title">
+	<section class="poem" id="couldve-been-the-jupiter-to-my-earth" aria-labelledby="couldve-been-the-jupiter-to-my-earth-title">
 		<p class="back"><a href="#poem">All poems</a></p>
-		<h3 id="poem-3-title" tabindex="-1">Could’ve been the Jupiter to my Earth</h3>
+		<h3 id="couldve-been-the-jupiter-to-my-earth-title" tabindex="-1">Could’ve been the Jupiter to my Earth</h3>
 		<p class="stanza">
 			<span>With the bill of my deferred dreams due</span>
 			<span>Knocked on a door carved to refuse</span>
@@ -624,11 +640,11 @@
 			<span>Or would it just blend with the other ninety fives?</span>
 			<span>Though I wish you would, but I think it would</span>
 		</p>
-		<p class="onward"><a class="next" href="#poem-2"><span>Next poem</span>The Whispers of the Galaxies</a></p>
+		<p class="onward"><a class="next" href="#the-whispers-of-the-galaxies"><span>Next poem</span>The Whispers of the Galaxies</a></p>
 	</section>
-	<section class="poem" id="poem-2" aria-labelledby="poem-2-title">
+	<section class="poem" id="the-whispers-of-the-galaxies" aria-labelledby="the-whispers-of-the-galaxies-title">
 		<p class="back"><a href="#poem">All poems</a></p>
-		<h3 id="poem-2-title" tabindex="-1">The Whispers of the Galaxies</h3>
+		<h3 id="the-whispers-of-the-galaxies-title" tabindex="-1">The Whispers of the Galaxies</h3>
 		<p class="stanza">
 			<span>You hear my silent roar,</span>
 			<span>As the cosmic sinkhole within me gnaws at my core.</span>
@@ -655,11 +671,11 @@
 			<span>In aftermath; it turns out to be one of your illusions,</span>
 			<span>A forever relic to my past allusions.</span>
 		</p>
-		<p class="onward"><a class="next" href="#poem-1"><span>Next poem</span>Thought I finally seized the edge</a></p>
+		<p class="onward"><a class="next" href="#thought-i-finally-seized-the-edge"><span>Next poem</span>Thought I finally seized the edge</a></p>
 	</section>
-	<section class="poem" id="poem-1" aria-labelledby="poem-1-title">
+	<section class="poem" id="thought-i-finally-seized-the-edge" aria-labelledby="thought-i-finally-seized-the-edge-title">
 		<p class="back"><a href="#poem">All poems</a></p>
-		<h3 id="poem-1-title" tabindex="-1">Thought I finally seized the edge</h3>
+		<h3 id="thought-i-finally-seized-the-edge-title" tabindex="-1">Thought I finally seized the edge</h3>
 		<p class="stanza">
 			<span>In a cage, with key in the pocket wearing an attire with no pockets</span>
 			<span>They own the keys, they own the cage, they sit on their thrones with their rusty lockets</span>
@@ -679,7 +695,7 @@
 			<span>Crept towards the lock with the freedom in my hands</span>
 			<span>only to realize the lock was my <em>biometric</em></span>
 		</p>
-		<p class="onward"><a class="next" href="#poem-6"><span>Next poem</span>Supernova Kenopsia</a></p>
+		<p class="onward"><a class="next" href="#supernova-kenopsia"><span>Next poem</span>Supernova Kenopsia</a></p>
 	</section>
 </article>
 
@@ -794,7 +810,7 @@
 
 		<!-- Scripts -->
 			<script src="assets/js/black-hole.js?v=4"></script>
-			<script src="assets/js/explore.js?v=7"></script>
+			<script src="assets/js/explore.js?v=8"></script>
 			<script src="assets/js/moon.js?v=6"></script>
 			<script src="assets/js/sections.js?v=7"></script>
 			<script src="assets/js/astronaut.js?v=3"></script>

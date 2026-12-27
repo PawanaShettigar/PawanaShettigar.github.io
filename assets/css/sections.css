@@ -948,7 +948,7 @@ body.in-section {
     }
 }
 
-/* the browser's own jump to #poem-4 must not move the page: a section or a poem opens at its top */
+/* the browser's own jump to #critical-to-escape must not move the page: a section or a poem opens at its top */
 .section,
 .poem {
     scroll-margin-top: 100svh;
@@ -1254,7 +1254,7 @@ body.in-section {
 
 /* the telescope stands to the right of its supernova, so this picture stays clear a little further before it fades */
 @media (min-aspect-ratio: 6/5) {
-    .is-poem:has(#poem-6.is-current) .windows {
+    .is-poem:has(#supernova-kenopsia.is-current) .windows {
         -webkit-mask-image: linear-gradient(to right, #000 80%, rgba(0, 0, 0, 0.7) 88%, rgba(0, 0, 0, 0.24) 95%, transparent);
         mask-image: linear-gradient(to right, #000 80%, rgba(0, 0, 0, 0.7) 88%, rgba(0, 0, 0, 0.24) 95%, transparent);
     }

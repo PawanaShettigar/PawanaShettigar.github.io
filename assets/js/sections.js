@@ -1,7 +1,7 @@
 // =========================================
 // SECTIONS
 // Opens and closes the sections by their address, so every section, poem and
-// project has a link of its own: #CV, #poem, #poem-2, #ashesha.
+// project has a link of its own: #CV, #poem, #supernova-kenopsia, #ashesha.
 // The home page reacts to body.is-article-visible (see the layout script in
 // index.html) and the sky to body[data-section] (see sections.css and, for phones, moon.css).
 // =========================================

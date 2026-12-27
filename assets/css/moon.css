@@ -672,7 +672,7 @@ body.is-article-visible[data-section="intro"] #bg-video {
 }
 
 /* its telescope stands at the foot of the picture, so this one fades out later */
-.is-poem:has(#poem-6.is-current) .windows {
+.is-poem:has(#supernova-kenopsia.is-current) .windows {
     -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
     mask-image: linear-gradient(to bottom, #000 86%, transparent);
 }

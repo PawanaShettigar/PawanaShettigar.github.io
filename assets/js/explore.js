@@ -43,7 +43,7 @@ window.Explore = (function () {
     const counter = $('.lights');
     const label = function (id) { const el = document.getElementById(id); return el.dataset.name || $('h3', el).textContent.trim(); };
     let found = [];
-    try { found = (JSON.parse(localStorage.getItem('lights')) || []).filter(function (id) { return ALL.indexOf(id) >= 0; }); } catch (e) {}
+    try { found = (JSON.parse(localStorage.getItem('lights')) || []).map(function (id) { return window.OldLinks[id] || id; }).filter(function (id) { return ALL.indexOf(id) >= 0; }); } catch (e) {}
     let waiting = null;
 
     function count() {
@@ -84,17 +84,17 @@ window.Explore = (function () {
     // What the camera looks at while a stanza is being read: across, down, how close
     const SHOTS = {
         // the cage, the bluest flames, the frozen prize, the biometric lock
-        'poem-1': [[0.5, 0.5, 1], [0.5, 0.82, 1.3], [0.58, 0.42, 1.35], [0.47, 0.56, 1.45]],
+        'thought-i-finally-seized-the-edge': [[0.5, 0.5, 1], [0.5, 0.82, 1.3], [0.58, 0.42, 1.35], [0.47, 0.56, 1.45]],
         // the core, the galaxy, the ellipse, moving away, the telescope
-        'poem-2': [[0.4, 0.36, 1.45], [0.46, 0.5, 1], [0.36, 0.4, 1.25], [0.55, 0.5, 1.1], [0.5, 0.66, 1.4]],
+        'the-whispers-of-the-galaxies': [[0.4, 0.36, 1.45], [0.46, 0.5, 1], [0.36, 0.4, 1.25], [0.55, 0.5, 1.1], [0.5, 0.66, 1.4]],
         // the wall, your window, meteors, the ninety fives, so afar, wax tears, the light, the last flicker
-        'poem-3': [[0.5, 0.5, 1], [0.46, 0.66, 1.3], [0.47, 0.4, 1.3], [0.58, 0.38, 1.35], [0.5, 0.5, 1.05], [0.46, 0.74, 1.45], [0.55, 0.45, 1.2], [0.46, 0.72, 1.45]],
+        'couldve-been-the-jupiter-to-my-earth': [[0.5, 0.5, 1], [0.46, 0.66, 1.3], [0.47, 0.4, 1.3], [0.58, 0.38, 1.35], [0.5, 0.5, 1.05], [0.46, 0.74, 1.45], [0.55, 0.45, 1.2], [0.46, 0.72, 1.45]],
         // your gravity, the question, the dust storms, how I grew, the crater, the other question, the bolter
-        'poem-4': [[0.5, 0.7, 1.2], [0.5, 0.5, 1], [0.36, 0.45, 1.25], [0.52, 0.5, 1.1], [0.52, 0.64, 1.35], [0.5, 0.5, 1.05], [0.54, 0.34, 1.25]],
+        'critical-to-escape': [[0.5, 0.7, 1.2], [0.5, 0.5, 1], [0.36, 0.45, 1.25], [0.52, 0.5, 1.1], [0.52, 0.64, 1.35], [0.5, 0.5, 1.05], [0.54, 0.34, 1.25]],
         // two stars; the one in flames; crunching; forsaken; drift away; flare; too many of 'em; eject; gone; the moon and back; drifted; the runaway star
-        'poem-5': [[0.42, 0.5, 1], [0.3, 0.6, 1.3], [0.3, 0.6, 1.4], [0.5, 0.48, 1.3], [0.5, 0.5, 1.05], [0.4, 0.55, 1.2], [0.3, 0.6, 1.2], [0.5, 0.46, 1.35], [0.68, 0.38, 1.3], [0.5, 0.5, 1.05], [0.68, 0.36, 1.35], [0.7, 0.34, 1.5]],
+        'the-star-that-got-a-way': [[0.42, 0.5, 1], [0.3, 0.6, 1.3], [0.3, 0.6, 1.4], [0.5, 0.48, 1.3], [0.5, 0.5, 1.05], [0.4, 0.55, 1.2], [0.3, 0.6, 1.2], [0.5, 0.46, 1.35], [0.68, 0.38, 1.3], [0.5, 0.5, 1.05], [0.68, 0.36, 1.35], [0.7, 0.34, 1.5]],
         // everyone, past the lens, not for your eyes, one after another, the last one to explode, another cloud, the telescope that waits, the lighthouse
-        'poem-6': [[0.59, 0.5, 1], [0.5, 0.4, 1.05], [0.52, 0.34, 1.3], [0.5, 0.34, 1.15], [0.52, 0.34, 1.45], [0.44, 0.42, 1.2], [0.64, 0.58, 1.1], [0.59, 0.5, 1]]
+        'supernova-kenopsia': [[0.59, 0.5, 1], [0.5, 0.4, 1.05], [0.52, 0.34, 1.3], [0.5, 0.34, 1.15], [0.52, 0.34, 1.45], [0.44, 0.42, 1.2], [0.64, 0.58, 1.1], [0.59, 0.5, 1]]
     };
 
     // the poems' pictures wait until the home page has opened, so they never slow it down
@@ -512,7 +512,7 @@ window.Explore = (function () {
     function paint(g, x, y, w, h, p, k) {
         const pts = stars().map(function (q) { return [x + q[0] * w, y + q[1] * h]; }), at = p * (pts.length + 0.6);
         pts.forEach(function (q, i) {
-            const on = smooth(at - i), poem = found[i].indexOf('poem') === 0, r = (poem ? 4.4 : 3.2) * k * on, a = pts[i - 1];
+            const on = smooth(at - i), poem = POEMS.indexOf(found[i]) >= 0, r = (poem ? 4.4 : 3.2) * k * on, a = pts[i - 1];
             if (!on) return;
             if (a) {
                 g.strokeStyle = 'rgba(233,188,178,' + 0.5 * on + ')';
