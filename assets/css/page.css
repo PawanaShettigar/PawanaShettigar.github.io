@@ -1,0 +1,667 @@
+/* ==========================================================================
+   A PAGE FOR ONE POEM OR ONE PROJECT
+   Every poem and project has a page of its own, so that search engines can find it by its name
+   (/supernova-kenopsia, /ashesha ...). It looks like the same poem or project opened on the main
+   page: the picture on the left, the words on the right, and on phones the picture above the words.
+   The pages are made by make-pages.py from the words in index.html.
+   ========================================================================== */
+
+/* one page changes softly into the next */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+}
+
+:root {
+    --sky: #201919;
+    --sky-deep: #1b1414;
+    --moon: #fff6f1;
+    --dust: #e4d3cd;
+    --blush: #e9bcb2;
+    --clay: #c39a92;
+    --hot: #ffc4bb;
+    --speaks: 'Fraunces', Georgia, serif;
+    --explains: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+    --lit: linear-gradient(98deg, #f0b4a4 0%, #f9d9cd 40%, #fffaf6 100%);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --side: clamp(1.25rem, 6vw, 6rem);
+    --box: 41vw;             /* the picture: how wide, how tall */
+    --tall: 100svh;
+    --full: max(var(--box), var(--tall) * 1.7778);   /* the film at that height, wider than what is seen of it */
+}
+
+*, *:before, *:after { box-sizing: border-box; }
+
+/* the same steps as on the main page (main.css) */
+html {
+    font-size: 16pt;
+    background: var(--sky);
+    -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 1680px) { html { font-size: 12pt; } }
+@media (max-width: 736px) { html { font-size: 11pt; } }
+@media (max-width: 360px) { html { font-size: 14px; } }
+
+body {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    background: linear-gradient(rgba(32, 25, 25, 0.62), rgba(32, 25, 25, 0.62)) fixed, url("../../images/stars.png") 0 0 / 480px 480px fixed, linear-gradient(to bottom, #251e1e, #1d1717) fixed;
+    font-family: var(--explains);
+    font-size: clamp(1.12rem, 1.3vw, 1.4rem);
+    line-height: 1.6;
+    color: var(--dust);
+    overflow-wrap: break-word;
+}
+
+h1, p, dl, dd, ul { margin: 0; padding: 0; }
+
+a, button { -webkit-tap-highlight-color: transparent; }
+
+:focus-visible {
+    outline: 2px solid var(--hot);
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- The bar ---------- */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem var(--side) 1.75rem;
+    font-size: 1.05rem;
+}
+
+.topbar:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(30, 23, 23, 0.97) 45%, rgba(30, 23, 23, 0));
+    -webkit-mask-image: linear-gradient(to right, transparent 40%, #000 51%);
+    mask-image: linear-gradient(to right, transparent 40%, #000 51%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.topbar.is-over:before { opacity: 1; }
+
+.topbar a {
+    color: var(--dust);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.topbar a:hover { color: var(--hot); }
+
+.topbar .topbar-name {
+    margin-right: auto;
+    font-family: var(--speaks);
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--moon);
+    white-space: nowrap;
+}
+
+.topbar ul {
+    display: flex;
+    gap: clamp(1rem, 2.2vw, 2.25rem);
+    list-style: none;
+}
+
+.topbar li a {
+    position: relative;
+    display: block;
+    padding: 0.6rem 0;
+}
+
+.topbar a[aria-current] { color: var(--moon); }
+
+.topbar a[aria-current]:after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0.15rem;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: var(--blush);
+}
+
+.topbar .topbar-home {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.6rem;
+}
+
+.topbar-home svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+}
+
+/* ---------- The picture ---------- */
+
+.picture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--box);
+    height: var(--tall);
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, #000 58%, rgba(0, 0, 0, 0.82) 70%, rgba(0, 0, 0, 0.4) 83%, rgba(0, 0, 0, 0.12) 92%, transparent);
+    mask-image: linear-gradient(to right, #000 58%, rgba(0, 0, 0, 0.82) 70%, rgba(0, 0, 0, 0.4) 83%, rgba(0, 0, 0, 0.12) 92%, transparent);
+}
+
+/* a film: --x is the spot that stands in the middle of what is seen of it */
+.film img,
+.film video {
+    position: absolute;
+    top: 0;
+    left: clamp(var(--box) - var(--full), var(--box) / 2 - var(--x, 0.5) * var(--full), 0px);
+    width: var(--full);
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* the still is the first moment of the film, so nothing jumps when the film starts */
+.film video { opacity: 0; }
+.film video.is-on { opacity: 1; }
+
+/* the whole supernova is seen, and the whole dish that points at it: this picture is a little wider and fades later */
+.is-kenopsia { --box: 43.5vw; --full: max(var(--box), var(--tall) * 1.7778); }
+
+.is-kenopsia .picture {
+    -webkit-mask-image: linear-gradient(to right, #000 88%, rgba(0, 0, 0, 0.6) 94%, transparent);
+    mask-image: linear-gradient(to right, #000 88%, rgba(0, 0, 0, 0.6) 94%, transparent);
+}
+
+.photo {
+    width: 43vw;
+    /* the black of space in a photograph becomes this sky */
+    mix-blend-mode: screen;
+    -webkit-mask-image: linear-gradient(to right, #000 58%, transparent 98%), linear-gradient(to bottom, transparent 1%, #000 16%, #000 76%, transparent 97%);
+    mask-image: linear-gradient(to right, #000 58%, transparent 98%), linear-gradient(to bottom, transparent 1%, #000 16%, #000 76%, transparent 97%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- The words ---------- */
+
+main {
+    position: relative;
+    z-index: 1;
+}
+
+.poem {
+    padding: clamp(6rem, 15svh, 9rem) var(--side) 12svh 44vw;
+}
+
+.story {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100svh;
+    max-width: calc(47vw + 46rem + var(--side));
+    padding: 6.5rem var(--side) 4rem 47vw;
+}
+
+.words a:not(.button) {
+    color: var(--moon);
+    text-decoration: underline 1px rgba(233, 188, 178, 0.5);
+    text-underline-offset: 0.26em;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.words a:not(.button):hover {
+    color: var(--hot);
+    text-decoration-color: var(--hot);
+}
+
+/* the way back: an arrowhead and the words */
+.words .back a:not(.button) {
+    color: var(--dust);
+    text-decoration: none;
+}
+
+.words .back a:hover { color: var(--hot) !important; }
+
+.back a:before {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin: 0 0.5em 0.1em 0.15em;
+    border: solid var(--blush);
+    border-width: 0 0 1.5px 1.5px;
+    transform: rotate(45deg);
+    transition: transform 0.35s var(--ease);
+}
+
+.back a:hover:before { transform: translateX(-0.25em) rotate(45deg); }
+
+.poem .back { margin-bottom: 3.5svh; }
+.story .back { margin-bottom: 1.6rem; }
+
+h1 {
+    font-family: var(--speaks);
+    font-weight: 600;
+    color: var(--moon);
+    text-wrap: balance;
+}
+
+.poem h1 {
+    margin-bottom: clamp(2rem, 6svh, 4rem);
+    font-size: clamp(2.6rem, 4.7vw, 5rem);
+    line-height: 1.07;
+}
+
+.story h1 {
+    margin: 0.4rem 0 1.2rem;
+    font-size: clamp(1.8rem, min(2.75vw, 5.4svh), 3rem);
+    line-height: 1.15;
+}
+
+.stanza {
+    margin: 0 0 clamp(1.6rem, 4.4svh, 2.7rem);
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(1.45rem, 2.1vw, 2.35rem);
+    line-height: 1.46;
+    color: var(--moon);
+}
+
+.stanza span {
+    display: block;
+    text-wrap: pretty;
+}
+
+.letter-head {
+    margin-bottom: clamp(1.5rem, 4svh, 2.5rem);
+    color: var(--clay);
+}
+
+.story-status { color: var(--blush); }
+.story-text + .story-text { margin-top: 1.1rem; }
+
+.facts {
+    display: grid;
+    gap: 0.4rem;
+    margin: 1.5rem 0 0;
+}
+
+.facts div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+}
+
+.facts dt { color: var(--clay); }
+.facts dd { color: var(--moon); }
+
+.go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.75rem;
+    margin-top: 1.7rem;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.8rem 1.5rem 0.85rem;
+    border-radius: 0.5rem;
+    background: var(--lit);
+    font: 500 1.05rem/1.3 var(--explains);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    color: #2a1f22;
+    transition: transform 0.25s var(--ease), filter 0.25s ease;
+}
+
+.button:hover {
+    filter: brightness(1.06) saturate(1.15);
+    transform: translateY(-2px);
+}
+
+.button:active { transform: translateY(0) scale(0.985); }
+
+.cite {
+    padding: 0.6rem 0;
+    border: 0;
+    background: none;
+    font: 400 1.05rem/1.3 var(--explains);
+    color: var(--moon);
+    text-decoration: underline 1px rgba(233, 188, 178, 0.5);
+    text-underline-offset: 0.26em;
+    cursor: pointer;
+}
+
+.cite:hover { color: var(--hot); }
+
+/* onwards */
+.onward { margin-top: 1.9rem; }
+.poem .onward { margin-top: clamp(2.5rem, 8svh, 5rem); }
+
+.words .next:not(.button) {
+    position: relative;
+    display: inline-block;
+    padding-right: 2.6rem;
+    font-family: var(--speaks);
+    font-style: italic;
+    font-size: 1.4rem;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.words .poem-next:not(.button) { font-size: 1.6rem; }
+
+.next span {
+    display: block;
+    font: 400 1rem var(--explains);
+    color: var(--clay);
+}
+
+.next:after {
+    content: '';
+    position: absolute;
+    right: 0.4rem;
+    bottom: 0.62rem;
+    width: 0.62rem;
+    height: 0.62rem;
+    border: solid var(--blush);
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    transition: transform 0.4s var(--ease);
+}
+
+.next:hover:after,
+.next:focus-visible:after { transform: translateX(0.5rem) rotate(45deg); }
+
+.credit {
+    position: fixed;
+    left: var(--side);
+    bottom: 1.3rem;
+    width: 33vw;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #cfaaa2;
+    text-shadow: 0 0 8px #1f1818, 0 0 3px #1f1818;
+}
+
+.words .credit a:not(.button) { color: inherit; }
+
+/* ---------- Play and pause ---------- */
+
+.pause {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(26, 19, 19, 0.4);
+    box-shadow: inset 0 0 0 1px rgba(255, 214, 229, 0.42);
+    color: #f3dde6;
+    cursor: pointer;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.pause:hover,
+.pause:focus-visible {
+    color: #ffc4bb;
+    background: rgba(255, 196, 187, 0.12);
+}
+
+.pause:focus-visible { border-radius: 50%; }
+.pause[hidden] { display: none; }
+.pause svg { fill: currentColor; }
+.pause .to-play, .pause[aria-pressed="true"] .to-pause { display: none; }
+.pause[aria-pressed="true"] .to-play { display: block; }
+
+/* ---------- Phones and other upright screens: the colours and letters of the Moon (moon.css) ---------- */
+
+@media (max-aspect-ratio: 6/5) {
+    :root {
+        --sky: #1b0a0f;
+        --sky-deep: #1b0a0f;
+        --moon: #fbe6e2;
+        --dust: #ecc9c6;
+        --blush: #e3a6a8;
+        --clay: #cf9a9d;
+        --hot: #ffe3df;
+        --lit: #fbe6e2;
+        --speaks: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+        --explains: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(to top, #2f141b, rgba(47, 20, 27, 0) 110svh), var(--sky);
+        font-size: 1.13rem;
+        line-height: 1.58;
+    }
+
+    .topbar { gap: min(2rem, 2.6vw); }
+    .topbar:before { background: linear-gradient(to bottom, rgba(27, 10, 15, 0.97) 45%, rgba(27, 10, 15, 0)); }
+
+    .topbar .topbar-name {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        font-weight: 800;
+        font-size: min(1.12rem, 4.55vw);
+        font-stretch: 125%;
+        letter-spacing: -0.03em;
+    }
+
+    .topbar .topbar-home {
+        min-width: 44px;
+        min-height: 44px;
+        color: var(--moon);
+    }
+
+    .topbar-home svg { stroke-width: 2; }
+
+    .film {
+        mix-blend-mode: screen;
+        filter: sepia(0.25);
+    }
+
+    h1 {
+        font-weight: 800;
+        font-stretch: 118%;
+        letter-spacing: -0.025em;
+    }
+
+    .poem h1 {
+        font-size: min(2.1rem, 8vw);
+        line-height: 1.04;
+    }
+
+    .story h1 {
+        font-size: min(1.7rem, 6.6vw);
+        line-height: 1.12;
+    }
+
+    .words .next:not(.button) {
+        font-style: normal;
+        font-weight: 700;
+        font-size: 1.3rem;
+        font-stretch: 108%;
+        letter-spacing: -0.01em;
+    }
+
+    .next span {
+        font-stretch: 100%;
+        letter-spacing: 0;
+    }
+
+    .button {
+        min-height: 44px;
+        margin-bottom: 0.34rem;
+        padding: 0.82rem 1.35rem 0.86rem;
+        border-radius: 0.3rem;
+        font-weight: 700;
+        font-size: 1.06rem;
+        font-stretch: 108%;
+        letter-spacing: -0.005em;
+        color: #43161f;
+        box-shadow: 0 0.34rem 0 #94505b;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .button:hover { filter: none; transform: none; }
+
+    .button:active {
+        transform: translateY(0.26rem);
+        box-shadow: 0 0.08rem 0 #94505b;
+    }
+
+    .pause {
+        background: rgba(47, 20, 27, 0.7);
+        box-shadow: inset 0 0 0 1px rgba(251, 230, 226, 0.55);
+    }
+}
+
+/* ---------- The picture above the words ---------- */
+
+@media (max-width: 60rem), (max-aspect-ratio: 1/1) {
+    :root {
+        --box: 100vw;
+        --tall: clamp(15rem, 44svh, 70vw);
+    }
+
+    /* it is part of the page here, so it leaves with it and no word crosses it */
+    .picture,
+    .is-kenopsia .picture {
+        position: absolute;
+        width: 100%;
+        -webkit-mask-image: linear-gradient(to bottom, #000 64%, transparent);
+        mask-image: linear-gradient(to bottom, #000 64%, transparent);
+        -webkit-mask-composite: source-over;
+        mask-composite: add;
+    }
+
+    /* the supernova stands below the name */
+    .is-kenopsia { --box: 100vw; --drop: 2.7rem; }
+
+    .is-kenopsia .picture {
+        top: var(--drop);
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 86%, transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 86%, transparent);
+    }
+
+    .topbar:before {
+        opacity: 0.8;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .poem,
+    .story {
+        display: block;
+        min-height: 0;
+        max-width: none;
+        padding: calc(var(--tall) + var(--drop, 0rem) - 0.5rem) var(--side) 6rem;
+    }
+
+    .poem .back,
+    .story .back { margin-bottom: 1.1rem; }
+
+    .back a { display: inline-block; padding: 0.35rem 0; }
+
+    .poem h1 { margin-bottom: 1.8rem; }
+
+    .stanza {
+        margin-bottom: 1.9rem;
+        font-size: clamp(1.25rem, 3vw, 1.7rem);
+        line-height: 1.55;
+    }
+
+    .credit {
+        position: static;
+        width: auto;
+        margin-top: 2.4rem;
+        font-size: 1rem;
+        color: var(--clay);
+        text-shadow: none;
+    }
+
+    .pause { right: 0.9rem; bottom: 0.9rem; }
+}
+
+@media (max-width: 46rem) {
+    .topbar { padding-top: 0.6rem; }
+    .topbar ul { display: none; }
+}
+
+/* ---------- A phone on its side: the picture stands beside the words ---------- */
+
+@media (max-width: 60rem) and (max-height: 30rem) and (min-aspect-ratio: 6/5) {
+    :root {
+        --box: 42vw;
+        --tall: 100svh;
+    }
+
+    .picture,
+    .is-kenopsia .picture {
+        position: fixed;
+        width: var(--box);
+        -webkit-mask-image: linear-gradient(to right, #000 74%, transparent);
+        mask-image: linear-gradient(to right, #000 74%, transparent);
+    }
+
+    .is-kenopsia { --box: 42vw; }
+    .is-kenopsia .picture { top: 0; }
+
+    .poem,
+    .story { padding: 4.2rem var(--side) 4rem 43vw; }
+
+    .poem .back,
+    .story .back { margin-bottom: 0.5rem; }
+
+    .poem h1 { margin-bottom: 1rem; font-size: 1.9rem; }
+    .story h1 { font-size: 1.6rem; }
+    .stanza { margin-bottom: 1.4rem; font-size: 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *:before, *:after { transition-duration: 0.01ms !important; }
+}

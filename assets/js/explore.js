@@ -348,7 +348,7 @@ window.Explore = (function () {
     }
     // on the first page, pointing at a work shows its photograph
     $$('.works a').forEach(function (a) {
-        const s = document.getElementById(a.hash.slice(1));
+        const s = document.getElementById(a.getAttribute('href').slice(1));
         const on = function () { if (small.matches || research.classList.contains('is-turning')) return; peek = s; show(photo(s), s); };
         const off = function () { if (peek !== s) return; peek = null; if (part) show(photo(part), stories.indexOf(part) >= 0 ? part : null); follow(); };
         a.addEventListener('mouseenter', on);
@@ -407,15 +407,22 @@ window.Explore = (function () {
         lean.s += (clamp(r.top / window.innerHeight, -0.6, 0.6) - lean.s) * k;
         stage.style.transform = 'translate3d(' + (-lean.x * 22).toFixed(1) + 'px,' + (-lean.y * 16 + lean.s * 26).toFixed(1) + 'px,0) scale(1.08)';
     }
-    // A link to another part of the same page: the words step aside instead of rushing past
+    // A link to another part of the same page: the words step aside instead of rushing past.
+    // The windows and the list of works carry the address of the page a poem or project has for itself (/supernova-kenopsia),
+    // for search engines and new tabs; a plain click opens it right here
     document.addEventListener('click', function (ev) {
-        const a = ev.target.closest('a[href^="#"]');
-        if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || !research.classList.contains('is-open')) return;
-        const to = document.getElementById(a.hash.slice(1));
-        if (!to || !research.contains(to)) return;
-        ev.preventDefault();
-        history.pushState(null, '', a.hash);
-        window.dispatchEvent(new Event('hashchange'));
+        const a = ev.target.closest('a[href^="#"], a[href^="/"]');
+        if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        const id = a.getAttribute('href').slice(1), to = id && document.getElementById(id);
+        if (!to) return;
+        if (research.classList.contains('is-open') && research.contains(to)) {
+            ev.preventDefault();
+            history.pushState(null, '', '#' + id);
+            window.dispatchEvent(new Event('hashchange'));
+        } else if (a.getAttribute('href')[0] === '/') {
+            ev.preventDefault();
+            location.hash = '#' + id;
+        }
     });
     $$('.cite').forEach(function (b) {
         const words = b.textContent;
