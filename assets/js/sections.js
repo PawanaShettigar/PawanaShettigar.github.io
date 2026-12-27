@@ -1,7 +1,8 @@
 // =========================================
 // SECTIONS
 // Opens and closes the sections by their address, so every section, poem and
-// project has a link of its own: #CV, #poem, #supernova-kenopsia, #ashesha.
+// project has a link of its own: /#CV, /#poem, /supernova-kenopsia, /ashesha
+// (see Address in index.html).
 // The home page reacts to body.is-article-visible (see the layout script in
 // index.html) and the sky to body[data-section] (see sections.css and, for phones, moon.css).
 // =========================================
@@ -33,8 +34,8 @@
     }
 
     // Which section an address belongs to, and which poem or project inside it
-    function find(hash) {
-        const el = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    function find() {
+        const el = document.getElementById(window.Address.id());
         const section = el && el.closest('.section');
         return section ? { section: section, item: el === section ? null : el } : null;
     }
@@ -45,7 +46,7 @@
     const cross = bar.querySelector('.topbar-home');
     const PAGES = { poem: 'Back to all poems', 'research-work-and-projects': 'Back to all research', 'cosmic-vault': 'Back to the vault' };
     cross.addEventListener('click', function (ev) {
-        if (cross.hash.length < 2 || cross.hash !== location.hash || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        if (cross.hash.length < 2 || cross.hash.slice(1) !== window.Address.id() || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
         ev.preventDefault();                                // the address already says so, only the screen has to follow
         go();
     });
@@ -70,7 +71,7 @@
     }
 
     async function go() {
-        const me = ++run, to = find(location.hash);
+        const me = ++run, to = find();
         const stale = function () { return me !== run; };
 
         // back to the home page
@@ -164,7 +165,7 @@
     window.addEventListener('scroll', function () { bar.classList.toggle('is-over', window.scrollY > 12); }, { passive: true });
 
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-    window.addEventListener('hashchange', go);
+    window.addEventListener('addresschange', go);
 
     // Escape does what the cross does
     document.addEventListener('keydown', function (ev) {
@@ -322,7 +323,8 @@
 
     // ---------- Start ----------
 
-    if (find(location.hash)) go();
+    window.Address.show(window.Address.id());                // a link from before (/#supernova-kenopsia) gets its new address
+    if (find()) go();
 
     // The opening (see sections.css): once per tab, and only on the home page. After that the page is simply there.
     // It waits until everything is in its place, but never long.
@@ -333,7 +335,7 @@
         }).then(function () {
             let seen = false;
             try { seen = sessionStorage.getItem('opened') === '1'; sessionStorage.setItem('opened', '1'); } catch (e) {}
-            const quick = reduce.matches || seen || !!current || !!find(location.hash);
+            const quick = reduce.matches || seen || !!current || !!find();
             body.classList.add(quick ? 'is-back' : 'is-opening');
             body.classList.remove('is-preload');
             document.dispatchEvent(new CustomEvent('opening', { detail: { quick: quick } }));

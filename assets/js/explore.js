@@ -377,7 +377,7 @@ window.Explore = (function () {
         // once someone stays, the address says where they are, and its light is theirs
         told = setTimeout(function () {
             if (!research.classList.contains('is-open')) return;
-            history.replaceState(null, '', '#' + (story || research).id);
+            window.Address.show((story || research).id);
             window.nameSection(research, story, i > 0);
             if (parts[i + 1] && !small.matches) photo(parts[i + 1]);
         }, 350);
@@ -412,22 +412,17 @@ window.Explore = (function () {
         lean.s += (clamp(r.top / window.innerHeight, -0.6, 0.6) - lean.s) * k;
         stage.style.transform = 'translate3d(' + (-lean.x * 22).toFixed(1) + 'px,' + (-lean.y * 16 + lean.s * 26).toFixed(1) + 'px,0) scale(1.08)';
     }
-    // A link to another part of the same page: the words step aside instead of rushing past.
-    // The windows and the list of works carry the address of the page a poem or project has for itself (/supernova-kenopsia),
-    // for search engines and new tabs; a plain click opens it right here
+    // Every link to a section, a poem or a project opens it right here. The windows and the list of works carry the address
+    // of the page a poem or project has for itself (/supernova-kenopsia), for search engines and new tabs
     document.addEventListener('click', function (ev) {
         const a = ev.target.closest('a[href^="#"], a[href^="/"]');
-        if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        if (!a || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
         const id = a.getAttribute('href').slice(1), to = id && document.getElementById(id);
-        if (!to) return;
-        if (research.classList.contains('is-open') && research.contains(to)) {
-            ev.preventDefault();
-            history.pushState(null, '', '#' + id);
-            window.dispatchEvent(new Event('hashchange'));
-        } else if (a.getAttribute('href')[0] === '/') {
-            ev.preventDefault();
-            location.hash = '#' + id;
-        }
+        if (id && !to) return;
+        ev.preventDefault();
+        // already there: back to its top. In the research the words step aside instead of rushing past
+        if (id === window.Address.id() && !(research.classList.contains('is-open') && research.contains(to))) window.scrollTo(0, 0);
+        else window.Address.go(id);
     });
     $$('.cite').forEach(function (b) {
         const words = b.textContent;
@@ -441,7 +436,7 @@ window.Explore = (function () {
     document.addEventListener('keydown', function (ev) {
         if (ev.altKey || ev.ctrlKey || ev.metaKey || !reading || /^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
         const way = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
-        if (way) { ev.preventDefault(); location.hash = '#' + POEMS[(reading.i + way + POEMS.length) % POEMS.length]; }
+        if (way) { ev.preventDefault(); window.Address.go(POEMS[(reading.i + way + POEMS.length) % POEMS.length]); }
     });
 
     // ---------- The vault ----------

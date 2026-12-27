@@ -404,7 +404,7 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
     function begin() {
         if (begun || !upright.matches) return;
         begun = true;
-        const inside = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        const inside = document.getElementById(window.Address.id());
         if (inside) home.classList.add('is-skipped', 'is-away');
         plan();
         // the first pictures of the other pages come as soon as the Moon is there, so none of them is late

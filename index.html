@@ -54,10 +54,34 @@
 			'poem-5': 'the-star-that-got-a-way',
 			'poem-6': 'supernova-kenopsia'
 		};
-		(function () {
-			function rename() { var name = OldLinks[location.hash.slice(1)]; if (name) history.replaceState(null, '', '#' + name); }
-			rename();
-			window.addEventListener('hashchange', rename);
+		// What the address says and how it changes. A poem or project shows the address of the page it has for itself
+		// (/supernova-kenopsia, see make-pages.py), a section is a place on this page (/#CV). "addresschange" says it has moved
+		var Address = (function () {
+			var last = null;
+			function own(id) { return !!id && !!document.querySelector('.window[href="/' + id + '"], .works a[href="/' + id + '"]'); }
+			function url(id) { return own(id) ? '/' + id : id ? '/#' + id : '/'; }
+			function id() {
+				var name = location.hash.slice(1), page = location.pathname.slice(1);
+				try { name = decodeURIComponent(name); } catch (e) {}
+				return name ? OldLinks[name] || name : own(page) ? page : '';
+			}
+			function say() { window.dispatchEvent(new Event('addresschange')); }
+			// the address follows what is on the screen, without a step for the back button
+			function show(name) {
+				last = name;
+				if (location.pathname + location.hash !== url(name)) history.replaceState(null, '', url(name));
+				document.querySelector('link[rel="canonical"]').href = 'https://pawanashettigar.github.io' + (own(name) ? '/' + name : '/');
+			}
+			function go(name) {
+				if (name !== id()) history.pushState(null, '', url(name));
+				show(name);
+				setTimeout(say, 0);
+			}
+			// the back button, or an address typed by hand: some browsers report it twice
+			function moved() { var before = last; show(id()); if (last !== before) say(); }
+			window.addEventListener('popstate', moved);
+			window.addEventListener('hashchange', moved);
+			return { id: id, show: show, go: go };
 		})();
 		</script>
 		<link rel="preload" as="image" href="images/astronaut-bg.jpg" fetchpriority="high" media="(min-aspect-ratio: 6/5)" />
@@ -810,9 +834,9 @@
 
 		<!-- Scripts -->
 			<script src="assets/js/black-hole.js?v=4"></script>
-			<script src="assets/js/explore.js?v=10"></script>
-			<script src="assets/js/moon.js?v=6"></script>
-			<script src="assets/js/sections.js?v=7"></script>
+			<script src="assets/js/explore.js?v=11"></script>
+			<script src="assets/js/moon.js?v=7"></script>
+			<script src="assets/js/sections.js?v=8"></script>
 			<script src="assets/js/astronaut.js?v=3"></script>
 			<script src="assets/js/depth.js?v=1"></script>
 

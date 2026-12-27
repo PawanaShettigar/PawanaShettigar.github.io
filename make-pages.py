@@ -16,7 +16,7 @@ import subprocess
 
 SITE = 'https://pawanashettigar.github.io'
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = 1     # of page.css and page.js: one more whenever they change
+VERSION = 2     # of page.css and page.js: one more whenever they change
 
 # film, the spot in the middle of what is seen of it, what the picture shows, the line search engines may show
 POEMS = {

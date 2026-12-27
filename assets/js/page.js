@@ -4,6 +4,12 @@
 
     const bar = document.querySelector('.topbar'), film = document.querySelector('.film video'), pause = document.querySelector('.pause');
 
+    // Refreshed on the main page, a poem comes back as this page. The back button then leads to the main page again,
+    // and a section's link opened from there in a new tab (/supernova-kenopsia#CV) belongs to it too
+    const here = location.pathname;
+    window.addEventListener('popstate', function () { if (location.pathname !== here) location.reload(); });
+    if (location.hash.length > 1) location.replace('/' + location.hash);
+
     const over = function () { bar.classList.toggle('is-over', window.scrollY > 12); };
     window.addEventListener('scroll', over, { passive: true });
     over();
