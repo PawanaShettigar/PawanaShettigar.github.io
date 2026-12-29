@@ -1253,7 +1253,7 @@ body.in-section {
 }
 
 /* the telescope stands to the right of its supernova, so this picture stays clear a little further before it fades */
-@media (min-aspect-ratio: 6/5) {
+@media (min-aspect-ratio: 6/5) and (min-width: 60.01rem) {
     .is-poem:has(#supernova-kenopsia.is-current) .windows {
         -webkit-mask-image: linear-gradient(to right, #000 80%, rgba(0, 0, 0, 0.7) 88%, rgba(0, 0, 0, 0.24) 95%, transparent);
         mask-image: linear-gradient(to right, #000 80%, rgba(0, 0, 0, 0.7) 88%, rgba(0, 0, 0, 0.24) 95%, transparent);
@@ -2083,6 +2083,25 @@ body.in-section {
     body.is-down .bg-video-toggle:not(:focus-visible) {
         opacity: 0;
         pointer-events: none;
+    }
+}
+
+/* a small window that is wider than it is tall: the film lies above the words, so it fades out below. The supernova stands
+   below the menu, and its telescope at the foot of the picture stays clear a little longer */
+@media (max-width: 60rem) and (min-height: 30.01rem) and (min-aspect-ratio: 6/5) {
+    .is-poem:has(#supernova-kenopsia.is-current) .windows {
+        top: 2.7rem;
+        height: clamp(18rem, 44svh, 70vw);
+        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 84%, transparent);
+        mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 84%, transparent);
+    }
+
+    #supernova-kenopsia.is-current {
+        padding-top: calc(clamp(18rem, 44svh, 70vw) + 2.2rem);
+    }
+
+    .is-poem.is-layered .windows {
+        transition: top 0.9s var(--ease), height 0.9s var(--ease);
     }
 }
 
