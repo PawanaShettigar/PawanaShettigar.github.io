@@ -227,15 +227,90 @@ window.Explore = (function () {
         play(alive);
     }
 
-    // How much of the film its frame shows. While the frame is still closing in from the strip it is measured as it will stand
-    function room(v) {
-        const closing = !small.matches && wall.getAnimations && wall.getAnimations().find(function (a) { return a.animationName === 'settle' && a.playState !== 'finished'; });
-        if (!closing) return wall.offsetWidth / v.offsetWidth;
-        const now = closing.currentTime;
-        closing.currentTime = closing.effect.getComputedTiming().endTime - 0.01;
-        const at = wall.offsetWidth / v.offsetWidth;
-        closing.currentTime = now;
-        return at;
+    // How much of the film its frame shows
+    function room(v) { return wall.offsetWidth / v.offsetWidth; }
+
+    // From the list into a poem and back. The page changes at once, and the picture then glides from where it was to where it
+    // is now. Only its place, its size, its light and the covers at its edges move, so nothing is laid out or drawn on the way
+    const GLIDE = { duration: 880, easing: 'cubic-bezier(0.42, 0, 0.12, 1)', fill: 'both' };
+    let seen = null, flight = null, listed = null;
+    function flies() { return !reduce.matches && !!wall.animate && poems.classList.contains('is-open'); }
+    // the picture of a window as it stands on the screen: the middle and the size of its frame, and of the film in it
+    function look(w) {
+        const b = w.getBoundingClientRect(), f = $('.film', w), r = f.getBoundingClientRect(), v = $('video', w);
+        return { el: w, x: b.left + b.width / 2, y: b.top + b.height / 2, w: b.width, h: b.height, fx: r.left + r.width / 2, fy: r.top + r.height / 2, fh: r.height, vh: v.offsetHeight, light: getComputedStyle(f).opacity * getComputedStyle(wall).opacity, shot: getComputedStyle(v).transform, dusk: getComputedStyle(w, '::after').backgroundImage };
+    }
+    // one of the list was chosen: the others and all names go out, and it plays
+    function choose(i) {
+        poems.classList.add('is-choosing');
+        windows[i].classList.add('is-chosen');
+        run(null);
+        play(i);
+    }
+    // just before the page changes
+    function before() {
+        const on = poems.classList.contains('is-poem'), w = !flies() || poems.classList.contains('is-turning') ? null : on ? reading && windows[reading.i] : $('.window.is-chosen');
+        seen = w ? look(w) : null;
+        if (seen && !on) listed = { el: w, y: window.scrollY };
+    }
+    function settleDown() {
+        if (!flight) return;
+        const f = flight;
+        flight = null;
+        f.all.forEach(function (a) { a.onfinish = null; a.cancel(); });
+        f.veils.forEach(function (v) { v.remove(); });
+        f.el.classList.remove('is-flying');
+        poems.classList.remove('is-gliding', 'is-returning');
+    }
+    function glide(a, opening) {
+        const w = a.el, f = $('.film', w), video = $('video', w), all = [], veils = [];
+        w.classList.add('is-flying');
+        poems.classList.add('is-gliding');
+        if (!opening) poems.classList.add('is-returning');
+        const b = look(w), s = Math.max(a.w / b.w, a.h / b.h), slot = opening ? a : b, q = opening ? s : 1, W = b.w / 2, H = b.h / 2, px = function (n) { return n.toFixed(2) + 'px'; };
+        const move = function (el, from, to, how) { all.push(el.animate([from, to], how || GLIDE)); };
+        move(w, { transform: 'translate(' + px(a.x - b.x) + ',' + px(a.y - b.y) + ') scale(' + s + ')' }, { transform: 'translate(0px,0px) scale(1)' });
+        const film = function (x, y, k) { return 'translate(-50%,-50%) translate(' + px(x) + ',' + px(y) + ') scale(' + k + ')'; };
+        move(f, { transform: film((a.fx - a.x) / s - (b.fx - b.x), (a.fy - a.y) / s - (b.fy - b.y), a.fh / s / b.fh), opacity: a.light }, { transform: film(0, 0, 1), opacity: opening || small.matches ? 1 : 0.92 });
+        // coming back, the camera returns to the whole picture as well
+        if (!opening && a.shot !== 'none') {
+            const m = new DOMMatrix(a.shot), k = b.vh / a.vh;
+            move(video, { transform: 'translate(' + px(m.e * k) + ',' + px(m.f * k) + ') scale(' + m.a + ')' }, { transform: 'translate(0px,0px) scale(1)' });
+        }
+        // the covers keep the edges soft all the way: in the list they lie where the picture ends there, then they go with the edges
+        // of the frame, and they fade only where the frame has all but reached the edges of the screen.
+        // end: where the picture is clear, from the edge of its frame inwards. soft: how far it takes to get dark from there
+        const veil = function (side, end, soft) {
+            if (end <= 0.5) return;
+            const v = document.createElement('i'), flat = side === 'left' || side === 'right', long = Math.max(flat ? b.w : b.h, end) * 1.5, off = Math.max(0, end - soft), away = 'translate' + (flat ? 'X' : 'Y') + '(' + px(side === 'left' || side === 'top' ? -off : off) + ')', here = 'translate' + (flat ? 'X' : 'Y') + '(0px)';
+            v.className = 'veil is-' + side;
+            v.style.cssText = (flat ? 'top:0;bottom:0;width:' : 'left:0;right:0;height:') + px(long) + ';' + side + ':' + px(end - long) + ';--soft:' + px(soft);
+            w.appendChild(v);
+            veils.push(v);
+            move(v, { transform: opening ? here : away }, { transform: opening ? away : here });
+            move(v, { opacity: opening ? 1 : 0 }, { opacity: opening ? 0 : 1 }, opening ? { delay: 640, duration: 360, easing: 'ease-in-out', fill: 'both' } : { duration: 150, easing: 'linear', fill: 'both' });
+        };
+        const w2 = slot.w / 2 / q, h2 = slot.h / 2 / q, rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / q;
+        if (small.matches) {
+            veil('top', H - h2 * 0.4, h2 * 0.6);
+            veil('bottom', H - h2 * 0.28, h2 * 0.7);
+        } else {
+            const edge = Math.min(2.6 * rem, w2 * 0.84);
+            veil('left', W - w2 + edge, edge);
+            veil('right', W - w2 + edge, edge);
+            veil('top', H - h2 + 7 * rem, 7 * rem);
+        }
+        if (!opening && a.dusk !== 'none') {
+            const v = document.createElement('i');
+            v.className = 'veil';
+            v.style.cssText = 'left:' + px(W - a.w / 2 / s) + ';top:' + px(H - a.h / 2 / s) + ';width:' + px(a.w / s + 1) + ';height:' + px(a.h / s) + ';background:' + a.dusk;
+            w.appendChild(v);
+            veils.push(v);
+            move(v, { opacity: 1 }, { opacity: 0 });
+        }
+        flight = { el: w, all: all, veils: veils };
+        // the covers go last
+        all.reduce(function (x, y) { return y.effect.getComputedTiming().endTime > x.effect.getComputedTiming().endTime ? y : x; }).onfinish = settleDown;
     }
 
     // The light belongs to the place on the screen, not to a clock: whatever stands in the middle is bright, and it dims
@@ -323,7 +398,11 @@ window.Explore = (function () {
     }
 
     function openPoem(id) {
-        const i = POEMS.indexOf(id), was = reading, turned = i >= 0 && poems.classList.contains('is-turning');
+        const i = POEMS.indexOf(id), was = reading, turned = i >= 0 && poems.classList.contains('is-turning'), from = seen;
+        seen = null;
+        settleDown();
+        poems.classList.remove('is-choosing');
+        windows.forEach(function (w) { w.classList.remove('is-chosen'); });
         clearTimeout(waiting);
         arrive();
         poems.classList.remove('is-turning');
@@ -355,24 +434,36 @@ window.Explore = (function () {
         });
         if (i < 0) {
             alive = was ? was.i : 0;
-            if (!was) { wide.fill(1); windows.forEach(function (w, k) { rewind(film(k)); }); }
+            wide.fill(1);
+            speed.fill(0);
+            wall.style.setProperty('--away', 0);
+            wall.style.opacity = '';
+            windows.forEach(function (w, k) { w.style.flexGrow = 1; w.style.setProperty('--g', small.matches && from && from.el === w ? 1 : 0); if (!was) rewind(film(k)); });
             rest(900);
             run(wallStep);
             if (!still()) butterfly.prepare();
-            if (was && !small.matches && !reduce.matches && wall.animate) wall.animate([{ top: 0, width: '41vw', height: '100vh' }, {}], { duration: 900, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+            if (from) {
+                // a list that scrolls is found again where it was left
+                if (small.matches) {
+                    const b = from.el.getBoundingClientRect();
+                    window.scrollTo(0, listed && listed.el === from.el ? listed.y : b.top + window.scrollY + b.height / 2 - window.innerHeight / 2);
+                }
+                glide(from, false);
+            }
             // have all of them ready, so pointing at one starts it at once
             if (!small.matches) setTimeout(function () { if (poems.classList.contains('is-shown')) windows.forEach(function (w, k) { load(k); }); }, 1500);
             return null;
         }
         run(null);
         play(i, true);
+        if (from) glide(from, true);
         begin(id, i);
         return document.getElementById(id);
     }
     function begin(id, i) {
         reading = { id: id, i: i, stanzas: $$('#' + id + ' .stanza'), at: null };
         setTimeout(read, 60);
-        if (!still()) butterfly.prepare();
+        setTimeout(function () { if (reading && !still()) butterfly.prepare(); }, 1000);
         // a poem that is on the screen as a whole asks for no scrolling, only for a moment
         waiting = setTimeout(function () {
             if (window.scrollY < 40 && reading.stanzas[reading.stanzas.length - 1].getBoundingClientRect().bottom < window.innerHeight) light(id, windows[i]);
@@ -720,7 +811,16 @@ window.Explore = (function () {
 
     // another poem or project in the open section is about to be shown: how long the words need to leave
     function turn(section, item) {
-        if (section === poems && item && poems.classList.contains('is-poem') && !(reading && reading.id === item.id)) { dissolve(item.id); return 520; }
+        if (section === poems) {
+            settleDown();
+            const on = poems.classList.contains('is-poem');
+            if (item && on && !(reading && reading.id === item.id)) { dissolve(item.id); return 520; }
+            if (item && !on && flies()) { choose(POEMS.indexOf(item.id)); return 200; }
+            if (!item && reading && flies()) {
+                leaving = $('.poem.is-current').animate([{}, { opacity: 0 }], { duration: 180, easing: 'ease-out', fill: 'forwards' });
+                return 180;
+            }
+        }
         if (section === research) { clearTimeout(told); clearTimeout(waiting); research.classList.add('is-turning'); return 360; }
         return 0;
     }
@@ -743,7 +843,10 @@ window.Explore = (function () {
         hint.classList.remove('is-on');
         settle = function () {};
         reading = part = null;
-        poems.classList.remove('is-poem', 'is-layered', 'is-turning');
+        settleDown();
+        seen = listed = null;
+        poems.classList.remove('is-poem', 'is-layered', 'is-turning', 'is-choosing');
+        windows.forEach(function (w) { w.classList.remove('is-chosen'); });
         research.classList.remove('is-turning');
         if (leaving) { leaving.cancel(); leaving = null; }
         windows.forEach(function (w, k) { w.classList.remove('is-under'); film(k).pause(); });
@@ -756,5 +859,5 @@ window.Explore = (function () {
         if (still()) play(-1); else if (reading && playing !== reading.i) play(reading.i, true);
     }).observe(body, { attributes: true, attributeFilter: ['class'] });
 
-    return { enter: enter, turn: turn, leave: leave, settled: function () { settle(); read(); tell(); stepBack(); } };
+    return { enter: enter, turn: turn, before: before, leave: leave, settled: function () { settle(); read(); tell(); stepBack(); } };
 })();

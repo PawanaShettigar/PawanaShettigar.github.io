@@ -649,6 +649,10 @@ body.is-article-visible[data-section="intro"] #bg-video {
     background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 10%, rgba(0, 0, 0, 0.843), rgba(0, 0, 0, 0.791), rgba(0, 0, 0, 0.705), rgba(0, 0, 0, 0.593), rgba(0, 0, 0, 0.464), rgba(0, 0, 0, 0.335), rgba(0, 0, 0, 0.215), rgba(0, 0, 0, 0.112), rgba(0, 0, 0, 0.039), rgba(0, 0, 0, 0));
 }
 
+.windows {
+    --night: 0 0 0;
+}
+
 /* the film fills its window from edge to edge, in the Moon's warmer light */
 .film {
     left: 50%;
@@ -677,9 +681,10 @@ body.is-article-visible[data-section="intro"] #bg-video {
 }
 
 /* its telescope stands at the foot of the picture, so this one fades out later */
-.is-poem:has(#supernova-kenopsia.is-current) .windows {
-    -webkit-mask-image: linear-gradient(to bottom, #000 76%, var(--out), transparent);
-    mask-image: linear-gradient(to bottom, #000 76%, var(--out), transparent);
+@media (max-width: 60rem), (max-aspect-ratio: 1/1) {
+    .is-poem .window[href$="supernova-kenopsia"]:after {
+        background: linear-gradient(to bottom, rgb(var(--night) / 0) 76%, var(--dusk), rgb(var(--night)));
+    }
 }
 
 .section.is-poem .window {
@@ -792,6 +797,16 @@ body.in-section .ground {
 
 #main[hidden] + .ground {
     display: none !important;
+}
+
+/* it goes and comes with the list of poems (glide() in explore.js) */
+#main:has(.is-choosing) + .ground {
+    opacity: 0;
+    transition: opacity 0.22s ease;
+}
+
+#main:has(.is-returning) + .ground {
+    animation: appear 0.5s ease 0.34s both;
 }
 
 .ground:before {

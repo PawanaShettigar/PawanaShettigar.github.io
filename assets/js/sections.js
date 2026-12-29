@@ -119,6 +119,7 @@
         if (current === section && section.classList.contains('is-open')) {
             await wait(window.Explore.turn(section, to.item));
             if (stale()) return;
+            window.Explore.before();
             window.scrollTo(0, 0);
             const open = window.Explore.enter(section, to.item);
             name(section, to.item);

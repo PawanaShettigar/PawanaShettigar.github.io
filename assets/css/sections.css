@@ -1170,6 +1170,11 @@ body.in-section {
     width: 100vw;
     height: calc(100svh - var(--top));
     display: flex;
+    /* where a picture ends it is covered by the black of the page, in the same slow curve as --in and --out. A cover can be
+       moved and faded without anything being drawn anew, which a mask cannot */
+    --night: 9 8 8;
+    --dusk: rgb(var(--night) / 0.02), rgb(var(--night) / 0.08), rgb(var(--night) / 0.18), rgb(var(--night) / 0.31), rgb(var(--night) / 0.46), rgb(var(--night) / 0.61), rgb(var(--night) / 0.75), rgb(var(--night) / 0.87), rgb(var(--night) / 0.955);
+    --dawn: rgb(var(--night) / 0.955), rgb(var(--night) / 0.87), rgb(var(--night) / 0.75), rgb(var(--night) / 0.61), rgb(var(--night) / 0.46), rgb(var(--night) / 0.31), rgb(var(--night) / 0.18), rgb(var(--night) / 0.08), rgb(var(--night) / 0.02);
 }
 
 /* how far a picture takes to come and to go */
@@ -1214,8 +1219,20 @@ body.in-section {
         mask: linear-gradient(to right, transparent, var(--in), #000 min(var(--edge), 42%), #000 calc(100% - min(var(--edge), 42%)), var(--out), transparent) calc(50% - var(--shift)) 0 / 100cqw 100% no-repeat;
     }
 
-    .section.is-layered .window {
-        --edge: 0px;
+    /* and out of the black above them */
+    .window:after {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        z-index: 1;
+        height: 7rem;
+        background: linear-gradient(to bottom, rgb(var(--night)), var(--dawn), rgb(var(--night) / 0));
+    }
+
+    .section.is-poem .film,
+    .section .window.is-flying .film {
+        -webkit-mask: none;
+        mask: none;
     }
 
     /* the grey skies sink towards the black of the page; the supernova's night is black already */
@@ -1223,20 +1240,9 @@ body.in-section {
         filter: contrast(1.16);
     }
 
-    /* a poem opens: the soft edges go with the movement, not before it */
-    .section.is-poem:not(.is-layered) .window {
-        --edge: 0px;
-        transition: flex-grow 0.9s var(--ease), margin 0.9s var(--ease), --edge 0.6s ease-in-out 0.3s;
-    }
-
     .section.is-poem .window + .window {
         margin-left: 0;
     }
-}
-
-.windows {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, var(--in), #000 7rem);
-    mask-image: linear-gradient(to bottom, transparent, var(--in), #000 7rem);
 }
 
 .film {
@@ -1302,11 +1308,6 @@ body.in-section {
 
 /* ---------- A poem: its film on the left, the words on the right ---------- */
 
-.windows,
-.is-poem .window {
-    transition: none;
-}
-
 .is-poem .poems-head {
     opacity: 0;
     visibility: hidden;
@@ -1316,34 +1317,133 @@ body.in-section {
     top: 0;
     width: 41vw;
     height: 100svh;
-    animation: settle 1s var(--ease);
-    -webkit-mask-image: linear-gradient(to right, #000 42%, var(--out), transparent);
-    mask-image: linear-gradient(to right, #000 42%, var(--out), transparent);
     pointer-events: none;
+}
+
+.is-poem .window:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    height: auto;
+    background: linear-gradient(to right, rgb(var(--night) / 0) 42%, var(--dusk), rgb(var(--night)));
 }
 
 /* the telescope stands to the right of its supernova, so this picture stays clear a little further before it fades */
 @media (min-aspect-ratio: 6/5) and (min-width: 60.01rem) {
-    .is-poem:has(#supernova-kenopsia.is-current) .windows {
-        -webkit-mask-image: linear-gradient(to right, #000 88%, var(--out), transparent);
-        mask-image: linear-gradient(to right, #000 88%, var(--out), transparent);
+    .is-poem .window[href$="supernova-kenopsia"]:after {
+        background: linear-gradient(to right, rgb(var(--night) / 0) 88%, var(--dusk), rgb(var(--night)));
     }
 }
 
-@keyframes settle {
-    from { top: var(--top); width: 100vw; height: calc(100svh - var(--top)); }
-}
-
 .is-poem .window {
-    transition: flex-grow 0.9s var(--ease), margin 0.9s var(--ease);
     -webkit-mask-image: none;
     mask-image: none;
+}
+
+.is-poem:not(.is-layered) .window:not(.is-open) {
+    visibility: hidden;
 }
 
 .is-poem .window:before,
 .is-poem .window-name {
     opacity: 0;
     transition: opacity 0.3s ease;
+}
+
+/* From the list into a poem, and back. First everything else goes out. Then the page changes at once and the one picture
+   glides from its old place to its new one: glide() in explore.js only moves, sizes and uncovers it */
+.poems.is-choosing .windows {
+    pointer-events: none;
+}
+
+.poems.is-choosing .window,
+.poems.is-choosing .poems-head {
+    opacity: 0;
+    transition: opacity 0.22s ease;
+}
+
+.poems.is-choosing .window.is-chosen {
+    opacity: 1;
+}
+
+.window.is-chosen:before,
+.window.is-chosen .window-name {
+    opacity: 0;
+    transition: opacity 0.22s ease;
+}
+
+/* nothing else fades by itself meanwhile, seen or unseen */
+.section.poems.is-gliding :is(.window, .window-name, .film, .stanza, .poems-head) {
+    transition: none;
+}
+
+.section.poems.is-gliding .window:before {
+    transition: none;
+}
+
+/* the very edge of the moving frame lies between two pixels: without this it shows as a hairline */
+.section.poems .window.is-flying {
+    outline: 4px solid rgb(var(--night));
+    outline-offset: -2px;
+}
+
+.section.poems.is-poem .window.is-flying {
+    animation: rim 0.2s linear 0.78s forwards;
+}
+
+@keyframes rim {
+    to { outline-color: transparent; }
+}
+
+.window.is-flying .film {
+    z-index: -2;
+}
+
+.veil {
+    position: absolute;
+    z-index: -1;
+    display: block;
+    pointer-events: none;
+}
+
+.veil.is-left { background: linear-gradient(to right, rgb(var(--night)) calc(100% - var(--soft)), var(--dawn), rgb(var(--night) / 0)); }
+.veil.is-right { background: linear-gradient(to left, rgb(var(--night)) calc(100% - var(--soft)), var(--dawn), rgb(var(--night) / 0)); }
+.veil.is-top { background: linear-gradient(to bottom, rgb(var(--night)) calc(100% - var(--soft)), var(--dawn), rgb(var(--night) / 0)); }
+.veil.is-bottom { background: linear-gradient(to top, rgb(var(--night)) calc(100% - var(--soft)), var(--dawn), rgb(var(--night) / 0)); }
+
+.is-poem .window.is-flying:after {
+    animation: appear 0.88s cubic-bezier(0.42, 0, 0.12, 1) both;
+}
+
+.poems:not(.is-poem) .window.is-flying:after {
+    content: none;
+}
+
+.is-returning .window {
+    z-index: 1;
+}
+
+.is-returning .window.is-flying {
+    z-index: 0;
+}
+
+.is-returning .poems-head {
+    z-index: 2;
+}
+
+.is-returning .poems-head,
+.is-returning .window:not(.is-flying) {
+    animation: appear 0.5s ease 0.34s both;
+}
+
+.is-returning .window.is-flying:before,
+.is-returning .window.is-flying .window-name {
+    animation: appear 0.36s ease 0.48s both;
+}
+
+@keyframes appear {
+    from { opacity: 0; }
 }
 
 /* From one poem to the next the new film dissolves over the old one */
@@ -2090,8 +2190,6 @@ body.in-section {
         flex-direction: column;
         height: auto;
         padding-bottom: 5rem;
-        -webkit-mask-image: none;
-        mask-image: none;
     }
 
     .section .window {
@@ -2140,9 +2238,10 @@ body.in-section {
         width: 100vw;
         height: clamp(15rem, 44svh, 70vw);
         padding: 0;
-        animation: none;
-        -webkit-mask-image: linear-gradient(to bottom, #000 42%, var(--out), transparent);
-        mask-image: linear-gradient(to bottom, #000 42%, var(--out), transparent);
+    }
+
+    .is-poem .window:after {
+        background: linear-gradient(to bottom, rgb(var(--night) / 0) 42%, var(--dusk), rgb(var(--night)));
     }
 
     .section.is-poem .window {
@@ -2152,7 +2251,8 @@ body.in-section {
         background: #090808;
     }
 
-    .is-poem .film {
+    .is-poem .film,
+    .window.is-flying .film {
         -webkit-mask-image: none;
         mask-image: none;
     }
@@ -2202,8 +2302,10 @@ body.in-section {
     .is-poem:has(#supernova-kenopsia.is-current) .windows {
         top: 2.7rem;
         height: clamp(18rem, 44svh, 70vw);
-        -webkit-mask-image: linear-gradient(to bottom, transparent, var(--in), #000 11%, #000 80%, var(--out), transparent);
-        mask-image: linear-gradient(to bottom, transparent, var(--in), #000 11%, #000 80%, var(--out), transparent);
+    }
+
+    .is-poem .window[href$="supernova-kenopsia"]:after {
+        background: linear-gradient(to bottom, rgb(var(--night)), var(--dawn), rgb(var(--night) / 0) 11%, rgb(var(--night) / 0) 80%, var(--dusk), rgb(var(--night)));
     }
 
     #supernova-kenopsia.is-current {
@@ -2221,8 +2323,10 @@ body.in-section {
     .is-poem .windows {
         width: 42vw;
         height: 100svh;
-        -webkit-mask-image: linear-gradient(to right, #000 50%, var(--out), transparent);
-        mask-image: linear-gradient(to right, #000 50%, var(--out), transparent);
+    }
+
+    .is-poem .window:after {
+        background: linear-gradient(to right, rgb(var(--night) / 0) 50%, var(--dusk), rgb(var(--night)));
     }
 
     .poem.is-current {
