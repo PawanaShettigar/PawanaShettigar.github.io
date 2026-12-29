@@ -31,6 +31,9 @@
 
 html {
     background: #201919;
+    /* how every picture ends: a slow curve instead of a straight fade, so nobody sees where it begins or stops */
+    --out: rgba(0, 0, 0, 0.98), rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.69), rgba(0, 0, 0, 0.54), rgba(0, 0, 0, 0.39), rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.13), rgba(0, 0, 0, 0.045);
+    --in: rgba(0, 0, 0, 0.045), rgba(0, 0, 0, 0.13), rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.39), rgba(0, 0, 0, 0.54), rgba(0, 0, 0, 0.69), rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.98);
 }
 
 /* the phones' home page and its ground (see moon.css) */
@@ -240,7 +243,9 @@ body.is-article-visible:not(.is-leaving)[data-section="poem"] .bg-planet,
 body.is-article-visible:not(.is-leaving)[data-section="poem"] .bg-planet-gl,
 body.is-article-visible:not(.is-leaving)[data-section="research-work-and-projects"] #bg-video,
 body.is-article-visible:not(.is-leaving)[data-section="research-work-and-projects"] .bg-planet,
-body.is-article-visible:not(.is-leaving)[data-section="research-work-and-projects"] .bg-planet-gl {
+body.is-article-visible:not(.is-leaving)[data-section="research-work-and-projects"] .bg-planet-gl,
+body.is-article-visible:not(.is-leaving)[data-section="CV"] .bg-planet,
+body.is-article-visible:not(.is-leaving)[data-section="CV"] .bg-planet-gl {
     opacity: 0 !important;
 }
 
@@ -271,8 +276,8 @@ body.is-article-visible:not(.is-leaving)[data-section="research-work-and-project
         width: 100%;
         height: 37svh;
         background: url("../../images/astronaut-bg.jpg") 0 100% / auto 150% no-repeat;
-        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 34%, #000 74%, transparent);
-        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 34%, #000 74%, transparent);
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 40%, #000 56%, var(--out), transparent);
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 40%, #000 56%, var(--out), transparent);
         animation: appear 1s ease both;
     }
 }
@@ -283,6 +288,13 @@ body.is-article-visible:not(.is-leaving)[data-section="research-work-and-project
     body.is-article-visible[data-section="research-work-and-projects"] #bg:before,
     body.is-article-visible[data-section="poem"] #bg:before {
         background-color: rgba(30, 23, 23, 0.72);
+    }
+
+    /* and the sky has one even tone, the one its pictures fade into */
+    body.is-article-visible[data-section="CV"] #bg,
+    body.is-article-visible[data-section="research-work-and-projects"] #bg,
+    body.is-article-visible[data-section="poem"] #bg {
+        background: url("../../images/stars.png") 0 0 / 480px 480px, #221b1b;
     }
 }
 
@@ -309,7 +321,7 @@ body.is-article-visible:not(.is-leaving)[data-section="research-work-and-project
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(to bottom, rgba(30, 23, 23, 0.97) 45%, rgba(30, 23, 23, 0));
+    background: linear-gradient(to bottom, rgba(31, 24, 24, 0.97) 30%, rgba(31, 24, 24, 0.951), rgba(31, 24, 24, 0.892), rgba(31, 24, 24, 0.795), rgba(31, 24, 24, 0.669), rgba(31, 24, 24, 0.524), rgba(31, 24, 24, 0.378), rgba(31, 24, 24, 0.242), rgba(31, 24, 24, 0.126), rgba(31, 24, 24, 0.044), rgba(31, 24, 24, 0));
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -322,8 +334,8 @@ body.is-article-visible:not(.is-leaving)[data-section="research-work-and-project
     body[data-section="poem"] .topbar:before,
     body[data-section="research-work-and-projects"] .topbar:before {
         left: 40%;
-        -webkit-mask-image: linear-gradient(to right, transparent, #000 18%);
-        mask-image: linear-gradient(to right, transparent, #000 18%);
+        -webkit-mask-image: linear-gradient(to right, transparent, var(--in), #000 26%);
+        mask-image: linear-gradient(to right, transparent, var(--in), #000 26%);
     }
 }
 
@@ -683,7 +695,7 @@ body.in-section {
     z-index: 4;
     margin: 0;
     padding: 5.5rem var(--side) 1.1rem;
-    background: linear-gradient(to top, #1f1818 32%, rgba(31, 24, 24, 0));
+    background: linear-gradient(to top, #1f1818 26%, rgba(31, 24, 24, 0.98), rgba(31, 24, 24, 0.92), rgba(31, 24, 24, 0.82), rgba(31, 24, 24, 0.69), rgba(31, 24, 24, 0.54), rgba(31, 24, 24, 0.39), rgba(31, 24, 24, 0.25), rgba(31, 24, 24, 0.13), rgba(31, 24, 24, 0.045), rgba(31, 24, 24, 0));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -810,7 +822,7 @@ body.in-section {
     min-height: 100svh;
     padding: 0 var(--side) 0 47vw;
     font-size: clamp(1.12rem, 1.3vw, 1.4rem);
-    background: linear-gradient(rgba(32, 25, 25, 0.62), rgba(32, 25, 25, 0.62)) fixed, url("../../images/stars.png") 0 0 / 480px 480px fixed, linear-gradient(to bottom, #251e1e, #1d1717) fixed;
+    background: linear-gradient(rgba(32, 25, 25, 0.62), rgba(32, 25, 25, 0.62)) fixed, url("../../images/stars.png") 0 0 / 480px 480px fixed, #1d1616;
     isolation: isolate;
 }
 
@@ -824,8 +836,8 @@ body.in-section {
     /* the black of space in a photograph becomes this sky */
     mix-blend-mode: screen;
     clip-path: inset(0 1.5% 0 0);
-    -webkit-mask-image: linear-gradient(to right, #000 58%, transparent 98%), linear-gradient(to bottom, transparent 1%, #000 16%, #000 76%, transparent 97%);
-    mask-image: linear-gradient(to right, #000 58%, transparent 98%), linear-gradient(to bottom, transparent 1%, #000 16%, #000 76%, transparent 97%);
+    -webkit-mask-image: linear-gradient(to right, #000 38%, var(--out), transparent 98%), linear-gradient(to bottom, transparent, var(--in), #000 24%, #000 68%, var(--out), transparent 98%);
+    mask-image: linear-gradient(to right, #000 38%, var(--out), transparent 98%), linear-gradient(to bottom, transparent, var(--in), #000 24%, #000 68%, var(--out), transparent 98%);
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
     -webkit-mask-repeat: no-repeat;
@@ -1160,14 +1172,28 @@ body.in-section {
     overflow: hidden;
     container-type: size;
     text-decoration: none;
-    /* each picture melts into the dark before the next one begins */
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent);
-    mask-image: linear-gradient(to right, transparent, #000 1.6rem, #000 calc(100% - 1.6rem), transparent);
+    /* the black of space in a film becomes this sky, so no dark plate lies on the page */
+    background: #1f1818;
+    isolation: isolate;
+    /* each picture melts into the sky before the next one begins */
+    -webkit-mask-image: linear-gradient(to right, transparent, var(--in), #000 min(5rem, 42%), #000 calc(100% - min(5rem, 42%)), var(--out), transparent);
+    mask-image: linear-gradient(to right, transparent, var(--in), #000 min(5rem, 42%), #000 calc(100% - min(5rem, 42%)), var(--out), transparent);
+}
+
+/* and side by side, the next one already shines through where it ends */
+@media (min-width: 60.01rem) and (min-aspect-ratio: 1/1) {
+    .section .window + .window {
+        margin-left: -2.6rem;
+    }
+
+    .section.is-poem .window + .window {
+        margin-left: 0;
+    }
 }
 
 .windows {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3.5rem);
-    mask-image: linear-gradient(to bottom, transparent, #000 3.5rem);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, var(--in), #000 7rem);
+    mask-image: linear-gradient(to bottom, transparent, var(--in), #000 7rem);
 }
 
 .film {
@@ -1177,8 +1203,14 @@ body.in-section {
     width: max(100cqw, 177.8cqh);
     height: max(100cqh, 56.25cqw);
     transform: translate(-50%, -50%);
+    mix-blend-mode: lighten;
     /* all six are lit alike; when one is chosen the others step back a little */
     opacity: calc(0.92 + 0.08 * var(--g, 0) - 0.34 * var(--away, 0) * (1 - var(--g, 0)));
+}
+
+/* the night of this copy of the film already is this sky (kenopsia-brown.mp4), so the dark telescope stays a dark shape */
+.film.is-brown {
+    mix-blend-mode: normal;
 }
 
 .film video {
@@ -1196,7 +1228,7 @@ body.in-section {
     bottom: 0;
     z-index: 1;
     height: 60%;
-    background: linear-gradient(to top, rgba(27, 20, 20, 0.96), rgba(27, 20, 20, 0.82) 34%, rgba(27, 20, 20, 0.4) 66%, rgba(27, 20, 20, 0));
+    background: linear-gradient(to top, #1f1818 8%, rgba(31, 24, 24, 0.98), rgba(31, 24, 24, 0.92), rgba(31, 24, 24, 0.82), rgba(31, 24, 24, 0.69), rgba(31, 24, 24, 0.54), rgba(31, 24, 24, 0.39), rgba(31, 24, 24, 0.25), rgba(31, 24, 24, 0.13), rgba(31, 24, 24, 0.045), rgba(31, 24, 24, 0));
 }
 
 /* a name is as wide as the narrowest its window ever gets, so its lines never break anew while the windows move */
@@ -1247,16 +1279,16 @@ body.in-section {
     width: 41vw;
     height: 100svh;
     animation: settle 1s var(--ease);
-    -webkit-mask-image: linear-gradient(to right, #000 58%, rgba(0, 0, 0, 0.82) 70%, rgba(0, 0, 0, 0.4) 83%, rgba(0, 0, 0, 0.12) 92%, transparent);
-    mask-image: linear-gradient(to right, #000 58%, rgba(0, 0, 0, 0.82) 70%, rgba(0, 0, 0, 0.4) 83%, rgba(0, 0, 0, 0.12) 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 42%, var(--out), transparent);
+    mask-image: linear-gradient(to right, #000 42%, var(--out), transparent);
     pointer-events: none;
 }
 
 /* the telescope stands to the right of its supernova, so this picture stays clear a little further before it fades */
 @media (min-aspect-ratio: 6/5) and (min-width: 60.01rem) {
     .is-poem:has(#supernova-kenopsia.is-current) .windows {
-        -webkit-mask-image: linear-gradient(to right, #000 80%, rgba(0, 0, 0, 0.7) 88%, rgba(0, 0, 0, 0.24) 95%, transparent);
-        mask-image: linear-gradient(to right, #000 80%, rgba(0, 0, 0, 0.7) 88%, rgba(0, 0, 0, 0.24) 95%, transparent);
+        -webkit-mask-image: linear-gradient(to right, #000 88%, var(--out), transparent);
+        mask-image: linear-gradient(to right, #000 88%, var(--out), transparent);
     }
 }
 
@@ -1964,16 +1996,18 @@ body.in-section {
         height: clamp(13rem, 60vw, 46svh);
         margin: 0 calc(-1 * var(--side)) 0.4rem;
         object-fit: cover;
-        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
-        mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent);
+        mix-blend-mode: lighten;
+        -webkit-mask-image: linear-gradient(to bottom, transparent, var(--in), #000 24%, #000 52%, var(--out), transparent);
+        mask-image: linear-gradient(to bottom, transparent, var(--in), #000 24%, #000 52%, var(--out), transparent);
     }
 
     .research-head .story-photo {
-        -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent);
-        mask-image: linear-gradient(to bottom, #000 66%, transparent);
+        -webkit-mask-image: linear-gradient(to bottom, #000 44%, var(--out), transparent);
+        mask-image: linear-gradient(to bottom, #000 44%, var(--out), transparent);
     }
 
     .research > :not(.stage):not(.stage-credit) {
+        z-index: auto;
         max-width: none;
     }
 
@@ -2026,18 +2060,23 @@ body.in-section {
         flex: none;
         width: 100vw;
         height: clamp(11rem, 52vw, 44svh);
-        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1.4rem, #000 calc(100% - 1.4rem), transparent);
-        mask-image: linear-gradient(to bottom, transparent, #000 1.4rem, #000 calc(100% - 1.4rem), transparent);
+        background: linear-gradient(to bottom, rgba(31, 24, 24, 0), #1f1818 24%, #1f1818 76%, rgba(31, 24, 24, 0));
+        -webkit-mask-image: none;
+        mask-image: none;
     }
 
+    /* only the film melts away above and below, never the name on it */
     .film {
+        left: 50%;
+        -webkit-mask-image: linear-gradient(to bottom, transparent calc(50% - 50cqh), var(--in), #000 calc(50% - 20cqh), #000 calc(50% + 14cqh), var(--out), transparent calc(50% + 49cqh));
+        mask-image: linear-gradient(to bottom, transparent calc(50% - 50cqh), var(--in), #000 calc(50% - 20cqh), #000 calc(50% + 14cqh), var(--out), transparent calc(50% + 49cqh));
         opacity: calc(0.72 + 0.28 * var(--g, 0));
         transition: opacity 0.6s ease;
     }
 
     .window:before {
         height: 62%;
-        background: linear-gradient(to top, rgba(27, 20, 20, 0.92) 18%, rgba(27, 20, 20, 0));
+        background: linear-gradient(to top, #1f1818 10%, rgba(31, 24, 24, 0.98), rgba(31, 24, 24, 0.92), rgba(31, 24, 24, 0.82), rgba(31, 24, 24, 0.69), rgba(31, 24, 24, 0.54), rgba(31, 24, 24, 0.39), rgba(31, 24, 24, 0.25), rgba(31, 24, 24, 0.13), rgba(31, 24, 24, 0.045), rgba(31, 24, 24, 0));
     }
 
     .window-name {
@@ -2064,14 +2103,18 @@ body.in-section {
         height: clamp(15rem, 44svh, 70vw);
         padding: 0;
         animation: none;
-        -webkit-mask-image: linear-gradient(to bottom, #000 64%, transparent);
-        mask-image: linear-gradient(to bottom, #000 64%, transparent);
+        -webkit-mask-image: linear-gradient(to bottom, #000 42%, var(--out), transparent);
+        mask-image: linear-gradient(to bottom, #000 42%, var(--out), transparent);
     }
 
     .section.is-poem .window {
         flex: 1 1 0;
         width: auto;
         height: 100%;
+        background: #1f1818;
+    }
+
+    .is-poem .film {
         -webkit-mask-image: none;
         mask-image: none;
     }
@@ -2121,8 +2164,8 @@ body.in-section {
     .is-poem:has(#supernova-kenopsia.is-current) .windows {
         top: 2.7rem;
         height: clamp(18rem, 44svh, 70vw);
-        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 84%, transparent);
-        mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 84%, transparent);
+        -webkit-mask-image: linear-gradient(to bottom, transparent, var(--in), #000 11%, #000 80%, var(--out), transparent);
+        mask-image: linear-gradient(to bottom, transparent, var(--in), #000 11%, #000 80%, var(--out), transparent);
     }
 
     #supernova-kenopsia.is-current {
@@ -2140,8 +2183,8 @@ body.in-section {
     .is-poem .windows {
         width: 42vw;
         height: 100svh;
-        -webkit-mask-image: linear-gradient(to right, #000 74%, transparent);
-        mask-image: linear-gradient(to right, #000 74%, transparent);
+        -webkit-mask-image: linear-gradient(to right, #000 50%, var(--out), transparent);
+        mask-image: linear-gradient(to right, #000 50%, var(--out), transparent);
     }
 
     .poem.is-current {
@@ -2189,8 +2232,8 @@ body.in-section {
 
     #bg-video {
         height: var(--scene);
-        -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
-        mask-image: linear-gradient(to bottom, #000 68%, transparent);
+        -webkit-mask-image: linear-gradient(to bottom, #000 50%, var(--out), transparent);
+        mask-image: linear-gradient(to bottom, #000 50%, var(--out), transparent);
         transition: none;
     }
 
@@ -2281,8 +2324,8 @@ body.in-section {
     /* Intro keeps the film, below the bar; the CV is for reading */
     body.is-article-visible[data-section="intro"] #bg-video {
         top: 3.4rem;
-        -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 68%, transparent);
-        mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 68%, transparent);
+        -webkit-mask-image: linear-gradient(to bottom, transparent, var(--in), #000 22%, #000 50%, var(--out), transparent);
+        mask-image: linear-gradient(to bottom, transparent, var(--in), #000 22%, #000 50%, var(--out), transparent);
     }
 
     body.is-article-visible[data-section="intro"] #bg:before {
@@ -2386,8 +2429,8 @@ body #footer .copyright .licence a:hover {
 @media (max-aspect-ratio: 6/5) {
     body:not([data-section="intro"]) #bg-video {
         height: 46vw;
-        -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, #000 55%, transparent 96%);
-        mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, #000 55%, transparent 96%);
+        -webkit-mask-image: linear-gradient(to bottom, #000 46%, var(--out), transparent), linear-gradient(to right, #000 40%, var(--out), transparent 98%);
+        mask-image: linear-gradient(to bottom, #000 46%, var(--out), transparent), linear-gradient(to right, #000 40%, var(--out), transparent 98%);
         -webkit-mask-composite: source-in;
         mask-composite: intersect;
     }

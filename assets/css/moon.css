@@ -403,7 +403,7 @@ body:not(.in-section) .scroll-hint {
 }
 
 .topbar:before {
-    background: linear-gradient(to bottom, rgba(27, 10, 15, 0.97) 45%, rgba(27, 10, 15, 0));
+    background: linear-gradient(to bottom, rgba(27, 10, 15, 0.97) 30%, rgba(27, 10, 15, 0.951), rgba(27, 10, 15, 0.892), rgba(27, 10, 15, 0.795), rgba(27, 10, 15, 0.669), rgba(27, 10, 15, 0.524), rgba(27, 10, 15, 0.378), rgba(27, 10, 15, 0.242), rgba(27, 10, 15, 0.126), rgba(27, 10, 15, 0.044), rgba(27, 10, 15, 0));
 }
 
 /* until the section is there, the name belongs to the home page (words() in moon.js) */
@@ -532,6 +532,11 @@ body:not(.in-section) .topbar-name {
     mix-blend-mode: screen;
 }
 
+.section .window,
+.section.is-poem .window {
+    background: #000;
+}
+
 .lens {
     isolation: isolate;
     background: #2f141b;
@@ -574,7 +579,7 @@ body:not(.in-section) .topbar-name {
 
 /* the ground of the line is there at once and only its words fade in, so they never lie over the words of the page */
 .scroll-hint {
-    background: linear-gradient(to top, #1b0a0f 52%, rgba(27, 10, 15, 0));
+    background: linear-gradient(to top, #1b0a0f 44%, rgba(27, 10, 15, 0.98), rgba(27, 10, 15, 0.92), rgba(27, 10, 15, 0.82), rgba(27, 10, 15, 0.69), rgba(27, 10, 15, 0.54), rgba(27, 10, 15, 0.39), rgba(27, 10, 15, 0.25), rgba(27, 10, 15, 0.13), rgba(27, 10, 15, 0.045), rgba(27, 10, 15, 0));
 }
 
 .scroll-hint.is-on {
@@ -641,13 +646,13 @@ body.is-article-visible[data-section="intro"] #bg-video {
 /* ---------- Poems: the titles speak with the Moon's letters, the poems with their own ---------- */
 
 .window:before {
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 14%, rgba(0, 0, 0, 0));
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.86) 10%, rgba(0, 0, 0, 0.843), rgba(0, 0, 0, 0.791), rgba(0, 0, 0, 0.705), rgba(0, 0, 0, 0.593), rgba(0, 0, 0, 0.464), rgba(0, 0, 0, 0.335), rgba(0, 0, 0, 0.215), rgba(0, 0, 0, 0.112), rgba(0, 0, 0, 0.039), rgba(0, 0, 0, 0));
 }
 
 /* the film fills its window from edge to edge, in the Moon's warmer light */
 .film {
     left: 50%;
-    filter: sepia(0.25);
+    filter: sepia(0.25) contrast(1.12);     /* and its night is truly black, so it leaves no patch */
 }
 
 .window-name {
@@ -673,8 +678,8 @@ body.is-article-visible[data-section="intro"] #bg-video {
 
 /* its telescope stands at the foot of the picture, so this one fades out later */
 .is-poem:has(#supernova-kenopsia.is-current) .windows {
-    -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
-    mask-image: linear-gradient(to bottom, #000 86%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 76%, var(--out), transparent);
+    mask-image: linear-gradient(to bottom, #000 76%, var(--out), transparent);
 }
 
 .section.is-poem .window {
@@ -735,8 +740,8 @@ body.is-article-visible[data-section="contact"] .bg-planet {
     background: url("../../images/astronaut-bg.jpg") 0 100% / auto 150% no-repeat;
     filter: contrast(1.26) brightness(0.98);
     mix-blend-mode: screen;
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 34%, #000 74%, transparent);
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 34%, #000 74%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 40%, #000 56%, var(--out), transparent);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 40%, #000 56%, var(--out), transparent);
 }
 
 .ask label {
@@ -795,8 +800,8 @@ body.in-section .ground {
     width: 100%;
     height: 30svh;
     background: url("../../images/moon-ground.webp") 50% 0 / cover no-repeat;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
-    mask-image: linear-gradient(to bottom, transparent, #000 30%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, var(--in), #000 46%);
+    mask-image: linear-gradient(to bottom, transparent, var(--in), #000 46%);
 }
 
 .ground span {

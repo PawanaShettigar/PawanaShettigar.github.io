@@ -1,13 +1,13 @@
 // =========================================
 // BUTTERFLY
 // Every light somebody finds, in a poem or in a project, is carried up to the counter by a butterfly. Dust rises from a bottom
-// corner of the screen, left or right, and becomes its wings within a second. One flight, about five seconds, and its canvas is gone again.
+// corner of the screen, left or right, and becomes its wings in half a second. One flight, about five seconds, and its canvas is gone again.
 // When all of them are found and the vault is opened, they come out together, fly around and settle as the stars of the constellation.
 // The wing (images/poems/wing.webp) holds three things: red how light it is, green its shape, blue the grain it forms in.
 // =========================================
 window.Butterfly = (function () {
 
-    const GATHER = 0.9, LAND = 4.6, END = 6.3;      // seconds: the wings are whole, it reaches the counter, the last dust is gone
+    const GATHER = 0.5, LAND = 4.4, END = 6.1;      // seconds: the wings are whole, it reaches the counter, the last dust is gone
     const clamp = function (x, a, b) { return Math.min(b, Math.max(a, x)); };
     const ease = function (a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
     const mix = function (a, b, k) { return a + (b - a) * k; };
@@ -52,7 +52,7 @@ window.Butterfly = (function () {
         'float seg=.5+.5*sin(p.y*95.);vec3 c=ramp(.30+.34*(1.-d)+.10*seg);c=mix(vec3(.86,.60,.58),c,b);float a=max(b,f*.8)*uA;gl_FragColor=vec4(c*a,a*.95);}';
     // The dust: it rises, is part of a wing for a while, is shed on the way, drifts and goes out
     const DUST_V = 'attribute vec4 aFrom,aWay,aShed;attribute vec3 aLook;uniform float uTime,uDpr,uLand;uniform vec2 uTo;varying float vA,vTone,vSoft;' + POSE +
-        'void main(){float seed=aWay.w,side=aWay.x,shed=aWay.y,start=aWay.z,age=uTime-shed,e=clamp((uTime-start)/.65,0.,1.);e=e*e*(3.-2.*e);vec2 p;float a,z=aLook.x;' +
+        'void main(){float seed=aWay.w,side=aWay.x,shed=aWay.y,start=aWay.z,age=uTime-shed,e=clamp((uTime-start)/.45,0.,1.);e=e*e*(3.-2.*e);vec2 p;float a,z=aLook.x;' +
         'vec2 w=at(aFrom.zw,side).xy;' +
         'if(age<0.){float s=sin(e*3.1416);p=mix(aFrom.xy,w,e)+vec2(cos(seed*43.+uTime*2.1),sin(seed*57.+uTime*1.7))*s*uC.z*(.22+.3*fract(seed*7.));a=smoothstep(0.,.16,e)*mix(.95,.16+.3*pow(.5+.5*sin(seed*90.+uTime*7.),4.),smoothstep(.72,1.,e))*(1.-smoothstep(uLand-.25,uLand,uTime));}' +
         'else{float k=(1.-exp(-1.5*age))/1.5;p=aShed.xy+aShed.zw*k+vec2(sin(seed*31.+age*1.9)+.6*sin(seed*77.+age*3.3),cos(seed*41.+age*1.6))*uC.z*.085*age+vec2(0.,uC.z*.05*age*age);float l=clamp(age/aLook.z,0.,1.);a=pow(1.-l,1.4)*smoothstep(0.,.05,age);if(aLook.y>0.)z*=1.+1.5*l;else a*=.7+.5*sin(seed*60.+uTime*9.);}' +
@@ -77,9 +77,9 @@ window.Butterfly = (function () {
     function route(left, to, W, H, small) {
         const y = H * 0.99, up = function (k) { return mix(y, to[1], k); }, x = function (k) { return W * (left ? k : 1 - k); };
         // a large screen: over the picture and above the words from the left, along the margin from the right. A phone: near the side
-        const p = small ? [[x(0.03), y], [x(0.17), up(0.17)], [x(0.27), up(0.36)], [x(0.15), up(0.56)], [x(0.25), up(0.76)], [left ? W * 0.46 : W * 0.80, up(0.92)], to]
-            : left ? [[x(0.01), y], [x(0.085), up(0.17)], [x(0.25), up(0.34)], [x(0.15), up(0.56)], [x(0.23), up(0.80)], [x(0.55), up(0.95)], to]
-            : [[x(0.01), y], [x(0.065), up(0.17)], [x(0.035), up(0.36)], [x(0.075), up(0.56)], [x(0.035), up(0.76)], [x(0.07), up(0.93)], to];
+        const p = small ? [[x(0.05), up(0.05)], [x(0.17), up(0.17)], [x(0.27), up(0.36)], [x(0.15), up(0.56)], [x(0.25), up(0.76)], [left ? W * 0.46 : W * 0.80, up(0.92)], to]
+            : left ? [[x(0.03), up(0.05)], [x(0.085), up(0.17)], [x(0.25), up(0.34)], [x(0.15), up(0.56)], [x(0.23), up(0.80)], [x(0.55), up(0.95)], to]
+            : [[x(0.03), up(0.05)], [x(0.065), up(0.17)], [x(0.035), up(0.36)], [x(0.075), up(0.56)], [x(0.035), up(0.76)], [x(0.07), up(0.93)], to];
         const n = p.length - 1;
         return function (k) {
             k = clamp(k, 0, 1) * n;
@@ -92,17 +92,17 @@ window.Butterfly = (function () {
     // wings, and when it rests them for a second
     function pose(b, t) {
         const born = b.born, land = b.land, size = b.size, wave = function (s) { return 2 * Math.PI * b.beat * s + b.phase; };
-        const along = b.path || function (s) { const k = clamp((s - born - 0.35) / (land - born - 0.35), 0, 1); return b.way(k * k * (3 - 2 * k) * 0.55 + k * 0.45); };
+        const along = b.path || function (s) { const k = clamp((s - born - 0.15) / (land - born - 0.15), 0, 1); return b.way(k * k * (3 - 2 * k) * 0.55 + k * 0.45); };
         const p = along(t), q = along(t + 0.05), o = along(t - 0.05), vx = (q[0] - o[0]) / 0.1 / size, vy = -(q[1] - o[1]) / 0.1 / size;
-        const glide = ease(b.rest, b.rest + 0.4, t) * (1 - ease(b.rest + 0.8, b.rest + 1.2, t)), power = ease(born + 0.6, born + 1.1, t) * (1 - 0.8 * glide);
-        const angle = function (s) { return mix(1.32, 0.30 + 0.06 * glide, ease(born + 0.45, born + 1.1, s)) + power * 0.78 * Math.sin(wave(s)); };
+        const glide = ease(b.rest, b.rest + 0.4, t) * (1 - ease(b.rest + 0.8, b.rest + 1.2, t)), power = ease(born + 0.3, born + 0.75, t) * (1 - 0.8 * glide);
+        const angle = function (s) { return mix(1.32, 0.30 + 0.06 * glide, ease(born + 0.2, born + 0.75, s)) + power * 0.78 * Math.sin(wave(s)); };
         const head = unit([vx * 0.20, vy * b.dive + 0.9, 0]), B = unit([head[0], head[1], 0.36]);
         const roll = 0.50 * Math.tanh(vx * 0.5) + 0.06 * Math.sin(t * 1.9 + b.phase), V = [0, 0.25, 1], d = V[0] * B[0] + V[1] * B[1] + V[2] * B[2];
         const U0 = unit([V[0] - d * B[0], V[1] - d * B[1], V[2] - d * B[2]]), S0 = cross(B, U0), c = Math.cos(roll), s = Math.sin(roll);
         const S = [0, 1, 2].map(function (i) { return S0[i] * c + U0[i] * s; }), U = [0, 1, 2].map(function (i) { return U0[i] * c - S0[i] * s; });
         const near = mix(0.72, 1.12, ease(born + 0.6, born + 2.1, t)) * mix(1, 0.20, ease(land - 1.7, land, t));
         return { x: p[0], y: p[1] - size * 0.11 * power * Math.sin(wave(t) - 1.2), z: size * near, B: B, S: S, U: U, W: unit(cross(B, [0, 0, 1])), angle: angle,
-            form: ease(born + 0.25, born + GATHER + 0.15, t), show: 1 - ease(land - 0.22, land, t) };
+            form: ease(born, born + GATHER + 0.1, t), show: 1 - ease(land - 0.22, land, t) };
     }
     function place(o, t, q, side) {
         const h = mix(o.angle(t), o.angle(t - 0.07), clamp(q[0] * 1.1, 0, 1)), c = Math.cos(h), s = Math.sin(h);
@@ -189,7 +189,7 @@ window.Butterfly = (function () {
             f.at = grains.length / 15;
             for (let i = 0; i < f.grains + f.haze; i++) {
                 const haze = i >= f.grains, k = R(), from = f.from(k), q = spot(!haze && R() < 0.75), side = R() < 0.5 ? -1 : 1, seed = R();
-                const start = born + 0.25 * k + R() * 0.08, shed = haze ? mix(born + 1.1, land - 0.15, R()) : R() < 0.22 ? land + 1 : mix(born + GATHER - 0.1, land - 0.05, Math.pow(R(), 0.9));
+                const start = born + 0.1 * k + R() * 0.05, shed = haze ? mix(born + 0.7, land - 0.15, R()) : R() < 0.22 ? land + 1 : mix(born + GATHER - 0.1, land - 0.05, Math.pow(R(), 0.9));
                 const o = hold(shed), o2 = hold(shed - 0.03), a = haze ? [o.x, o.y] : place(o, shed, q, side), b = haze ? [o2.x, o2.y] : place(o2, shed - 0.03, q, side), m = haze ? 0.16 : 0.13;
                 grains.push(from[0], from[1], q[0], q[1], side, shed, haze ? 99 : start, seed, a[0], a[1], (a[0] - b[0]) / 0.03 * m + (R() - 0.5) * size * 0.22, (a[1] - b[1]) / 0.03 * m + (R() - 0.5) * size * 0.22,
                     haze ? size * mix(0.6, 1.5, R()) : mix(1.5, 3.6, Math.pow(R(), 3)) * (small ? 0.95 : 1.1), haze ? 1 : 0, haze ? mix(1.2, 2.2, R()) : mix(0.8, 2.6, Math.pow(R(), 1.4)));

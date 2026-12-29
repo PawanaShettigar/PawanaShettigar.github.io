@@ -17,7 +17,7 @@ import subprocess
 
 SITE = 'https://pawanashettigar.github.io'
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = 3     # of page.css and page.js: one more whenever they change
+VERSION = 4     # of page.css and page.js: one more whenever they change
 
 # film, the spot in the middle of what is seen of it, what the picture shows, the line search engines may show
 POEMS = {
@@ -196,8 +196,11 @@ def make():
         share = f'images/poems/{film}-share.jpg'
         data = {'@context': 'https://schema.org', '@type': 'CreativeWork', 'name': names[slug], 'genre': 'Poetry', 'inLanguage': 'en', 'author': person(),
                 'isPartOf': {'@type': 'CreativeWork', 'name': 'The Gravity of Cosmic Emotions'}, 'url': f'{SITE}/{slug}', 'image': f'{SITE}/{share}'}
-        picture = (f'<div class="picture film" style="--x: {x}"><img src="/{still}" alt="{attr(alt)}" width="1280" height="720" />'
-                   f'<video data-src="/{film_file}" muted{loop} playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>')
+        brown = re.search(rf'data-src="images/poems/{film}\.mp4[^>]*data-brown="([^"]+)" data-brown-poster="([^"]+)"', main)     # its night is the brown of the large screens
+        img = f'<img src="/{still}" alt="{attr(alt)}" width="1280" height="720" />'
+        if brown: img = f'<picture><source media="(min-aspect-ratio: 6/5)" srcset="/{brown[2]}" />{img}</picture>'
+        picture = (f'<div class="picture film" style="--x: {x}">{img}'
+                   f'<video data-src="/{film_file}"{f' data-brown="/{brown[1]}"' if brown else ''} muted{loop} playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>')
         write(slug + '.html', page(slug, 'poem', f'{names[slug]}, a poem by Pawana Shettigar', names[slug], about, share, alt, data, '/' + still, picture, words,
                                    ' class="is-kenopsia"' if film == 'kenopsia' else ''))
 

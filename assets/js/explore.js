@@ -126,6 +126,19 @@ window.Explore = (function () {
         'supernova-kenopsia': [[0.59, 0.5, 1], [0.5, 0.4, 1.05], [0.52, 0.34, 1.3], [0.5, 0.34, 1.15], [0.52, 0.34, 1.45], [0.44, 0.42, 1.2], [0.64, 0.58, 1.1], [0.59, 0.5, 1]]
     };
 
+    // The supernova has a second copy whose night is the brown of the large screens; the phones have their own sky
+    const upright = window.matchMedia('(max-aspect-ratio: 6/5)');
+    function night() {
+        $$('video[data-brown]').forEach(function (v) {
+            const own = v.own = v.own || [v.dataset.src, v.dataset.poster], use = upright.matches ? own : [v.dataset.brown, v.dataset.brownPoster];
+            v.closest('.film').classList.toggle('is-brown', !upright.matches);
+            if (v.hasAttribute('src')) v.src = use[0]; else v.dataset.src = use[0];
+            if (v.hasAttribute('poster')) v.poster = use[1]; else v.dataset.poster = use[1];
+        });
+    }
+    night();
+    upright.addEventListener('change', night);
+
     // the poems' pictures wait until the home page has opened, so they never slow it down
     function posters() {
         $$('video[data-poster]').forEach(function (v) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); });
@@ -229,6 +242,12 @@ window.Explore = (function () {
             const d = Math.max(0, r.top - middle, middle - r.bottom) - (i === reading.at ? h * 0.05 : 0);
             if (d < near) { near = d; best = i; }
         });
+        // the last line has been read: its butterfly rises at once
+        if (!reading.read && y > 40 && (list[last].getBoundingClientRect().bottom < h * (small.matches ? 0.66 : 0.76) || range - y < 30)) {
+            reading.read = true;
+            clearTimeout(waiting);
+            light(reading.id, windows[reading.i]);
+        }
         if (y < 20) best = 0;
         if (y > 40 && range - y < 30) best = last;
         if (best === reading.at) return;
@@ -339,9 +358,11 @@ window.Explore = (function () {
     function begin(id, i) {
         reading = { id: id, i: i, stanzas: $$('#' + id + ' .stanza'), at: null };
         setTimeout(read, 60);
-        // its light is theirs as soon as it is open: few people stay until the last line
         if (!still()) butterfly.prepare();
-        waiting = setTimeout(light, 600, id, windows[i]);
+        // a poem that is on the screen as a whole asks for no scrolling, only for a moment
+        waiting = setTimeout(function () {
+            if (window.scrollY < 40 && reading.stanzas[reading.stanzas.length - 1].getBoundingClientRect().bottom < window.innerHeight) light(id, windows[i]);
+        }, 9000);
         // the film after this one is ready before it is asked for
         setTimeout(function () { if (reading && reading.id === id) { const k = (i + 1) % POEMS.length; load(k).load(); } }, 2500);
     }
@@ -395,10 +416,18 @@ window.Explore = (function () {
         a.addEventListener('mouseleave', off);
         a.addEventListener('blur', off);
     });
+    // a project is read when its last words are on the screen and someone has stayed for a moment
+    let stayed = 0;
+    function finish() {
+        const s = stories.indexOf(part) >= 0 ? part : null;
+        if (!s || !research.classList.contains('is-open') || performance.now() - stayed < 2400 || $('.facts', s).getBoundingClientRect().bottom > window.innerHeight) return;
+        light(s.id, small.matches ? $('.story-photo', s) || s : stage);
+    }
     // which part is being read
     function follow() {
         if (peek) return;
         if (!research.classList.contains('is-shown') || research.classList.contains('is-turning')) return;
+        finish();
         const line = window.innerHeight * 0.55;
         let now = parts[0];
         parts.forEach(function (p) { if (p.getBoundingClientRect().top <= line) now = p; });
@@ -408,14 +437,15 @@ window.Explore = (function () {
         if (!small.matches) show(photo(part), story);
         clearTimeout(waiting);
         clearTimeout(told);
-        // once someone stays, the address says where they are, and its light is theirs
+        // once someone stays, the address says where they are
         told = setTimeout(function () {
             if (!research.classList.contains('is-open')) return;
             window.Address.show((story || research).id);
             window.nameSection(research, story, i > 0);
             if (parts[i + 1] && !small.matches) photo(parts[i + 1]);
         }, 350);
-        if (story) waiting = setTimeout(light, 600, story.id, small.matches ? $('.story-photo', story) || story : stage);
+        stayed = performance.now();
+        if (story) waiting = setTimeout(finish, 2450);
     }
     window.addEventListener('scroll', follow, { passive: true });
     window.addEventListener('resize', follow);

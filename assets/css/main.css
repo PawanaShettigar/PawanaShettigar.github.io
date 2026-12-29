@@ -1766,8 +1766,8 @@ body.is-article-visible .bg-planet {
         height: 100%;
         z-index: 1;
         background: url("../../images/astronaut-bg.jpg") center / cover no-repeat;
-        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 40%, transparent 56%);
-        mask-image: linear-gradient(to right, #000 0%, #000 40%, transparent 56%);
+        -webkit-mask-image: linear-gradient(to right, #000 32%, var(--out), transparent 58%);
+        mask-image: linear-gradient(to right, #000 32%, var(--out), transparent 58%);
     }
 
     /* The moving Saturn (drawn by the script) covers the left 60% of the screen */
@@ -1779,8 +1779,8 @@ body.is-article-visible .bg-planet {
         width: 60vw;
         height: 100vh;
         z-index: 1;
-        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 66%, transparent 93%);
-        mask-image: linear-gradient(to right, #000 0%, #000 66%, transparent 93%);
+        -webkit-mask-image: linear-gradient(to right, #000 52%, var(--out), transparent 97%);
+        mask-image: linear-gradient(to right, #000 52%, var(--out), transparent 97%);
     }
 
     #bg.has-planet-gl .bg-planet {
@@ -1792,11 +1792,11 @@ body.is-article-visible .bg-planet {
         right: 0;
         object-fit: cover;
         -webkit-mask-image:
-            linear-gradient(to right, transparent 0%, transparent 50%, #000 64%, #000 100%),
-            linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+            linear-gradient(to right, transparent 46%, var(--in), #000 68%),
+            linear-gradient(to bottom, transparent, var(--in), #000 20%, #000 80%, var(--out), transparent);
         mask-image:
-            linear-gradient(to right, transparent 0%, transparent 50%, #000 64%, #000 100%),
-            linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+            linear-gradient(to right, transparent 46%, var(--in), #000 68%),
+            linear-gradient(to bottom, transparent, var(--in), #000 20%, #000 80%, var(--out), transparent);
     }
 }
 
