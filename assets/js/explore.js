@@ -126,19 +126,6 @@ window.Explore = (function () {
         'supernova-kenopsia': [[0.59, 0.5, 1], [0.5, 0.4, 1.05], [0.52, 0.34, 1.3], [0.5, 0.34, 1.15], [0.52, 0.34, 1.45], [0.44, 0.42, 1.2], [0.64, 0.58, 1.1], [0.59, 0.5, 1]]
     };
 
-    // The supernova has a second copy whose night is the brown of the large screens; the phones have their own sky
-    const upright = window.matchMedia('(max-aspect-ratio: 6/5)');
-    function night() {
-        $$('video[data-brown]').forEach(function (v) {
-            const own = v.own = v.own || [v.dataset.src, v.dataset.poster], use = upright.matches ? own : [v.dataset.brown, v.dataset.brownPoster];
-            v.closest('.film').classList.toggle('is-brown', !upright.matches);
-            if (v.hasAttribute('src')) v.src = use[0]; else v.dataset.src = use[0];
-            if (v.hasAttribute('poster')) v.poster = use[1]; else v.dataset.poster = use[1];
-        });
-    }
-    night();
-    upright.addEventListener('change', night);
-
     // the poems' pictures wait until the home page has opened, so they never slow it down
     function posters() {
         $$('video[data-poster]').forEach(function (v) { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); });
@@ -650,7 +637,7 @@ window.Explore = (function () {
     window.addEventListener('resize', function () { if (!box.hidden) draw(drawn); });
     $('.constellation-save').addEventListener('click', function () {
         const c = document.createElement('canvas'), w = c.width = 1600, h = c.height = 1000, g = c.getContext('2d');
-        g.fillStyle = '#201919';
+        g.fillStyle = '#090808';
         g.fillRect(0, 0, w, h);
         for (let i = 0; i < 420; i++) {
             g.fillStyle = 'rgba(255,246,241,' + (Math.random() * 0.35).toFixed(3) + ')';

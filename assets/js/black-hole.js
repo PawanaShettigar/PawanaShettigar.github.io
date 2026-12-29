@@ -8,7 +8,7 @@ window.BlackHole = (function () {
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const upright = window.matchMedia('(max-aspect-ratio: 6/5)');
-    const CHARCOAL = { sky: [0.106, 0.078, 0.078], warm: [0.5, 0.25, 0.22], hot: [1, 0.93, 0.87] }, MOON = { sky: [0.0872, 0.0294, 0.0461], warm: [0.52, 0.215, 0.26], hot: [1, 0.905, 0.885] };
+    const CHARCOAL = { sky: [0.0264, 0.0232, 0.0232], warm: [0.5, 0.25, 0.22], hot: [1, 0.93, 0.87] }, MOON = { sky: [0.0264, 0.0232, 0.0232], warm: [0.52, 0.215, 0.26], hot: [1, 0.905, 0.885] };
     const still = function () { return reduce.matches || document.body.classList.contains('motion-paused'); };
     let running = [];            // functions that stop a moving figure
 

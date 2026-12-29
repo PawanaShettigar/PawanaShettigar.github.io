@@ -13,8 +13,8 @@
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="icon" type="image/png" href="/images/icon-192.png" sizes="192x192" />
 		<link rel="apple-touch-icon" href="/images/icon-180.png" />
-		<meta name="theme-color" content="#1e0b11" media="(max-aspect-ratio: 6/5)" />
-		<meta name="theme-color" content="#201919" />
+		<meta name="theme-color" content="#090808" media="(max-aspect-ratio: 6/5)" />
+		<meta name="theme-color" content="#090808" />
 		<link rel="canonical" href="https://pawanashettigar.github.io/" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Pawana Shettigar" />
@@ -93,13 +93,13 @@
 			return { id: id, of: of, url: url, show: show, go: go };
 		})();
 		</script>
-		<link rel="preload" as="image" href="images/astronaut-bg.jpg" fetchpriority="high" media="(min-aspect-ratio: 6/5)" />
+		<link rel="preload" as="image" href="images/astronaut-bg.jpg?v=2" fetchpriority="high" media="(min-aspect-ratio: 6/5)" />
 		<script>
 		// Phones: the finished picture of the Moon for this shape of screen is on its way before anything else, and stays (assets/js/moon.js).
 		// The shapes are height by width. The tallest one that still fits is used, so nothing on it is ever cut off
 		var MoonShape = (function (page) {
 			var SHAPES = [2.2, 2.1, 2, 1.9, 1.8, 1.7, 1.6, 1.5, 1.4, 1.25, 1.1, 0.95, 0.83], now = 0, img = null;
-			function file() { return '/images/moon-' + Math.round(now * 100) + '.webp?v=1'; }
+			function file() { return '/images/moon-' + Math.round(now * 100) + '.webp?v=2'; }
 			function put() {
 				if (!img || !now) return;
 				var me = file(), here = function () { if (me === file()) img.classList.add('is-here'); };
@@ -120,9 +120,9 @@
 			return it;
 		})(document.documentElement);
 		</script>
-		<link rel="stylesheet" href="assets/css/main.css?v=sections5" />
-		<link rel="stylesheet" href="assets/css/sections.css?v=12" />
-		<link rel="stylesheet" href="assets/css/moon.css?v=10" media="(max-aspect-ratio: 6/5)" />
+		<link rel="stylesheet" href="assets/css/main.css?v=sections6" />
+		<link rel="stylesheet" href="assets/css/sections.css?v=13" />
+		<link rel="stylesheet" href="assets/css/moon.css?v=11" media="(max-aspect-ratio: 6/5)" />
 		<script>document.documentElement.classList.add('js')</script>
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css?v=4" /></noscript>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -457,7 +457,7 @@
 	</header>
 	<div class="windows">
 		<a class="window" href="/supernova-kenopsia" style="--shift: 0%">
-			<span class="film"><video data-src="images/poems/kenopsia.mp4?v=4" data-poster="images/poems/kenopsia.webp?v=4" muted playsinline data-brown="images/poems/kenopsia-brown.mp4" data-brown-poster="images/poems/kenopsia-brown.webp" preload="none" tabindex="-1" aria-hidden="true"></video></span>
+			<span class="film"><video data-src="images/poems/kenopsia.mp4?v=4" data-poster="images/poems/kenopsia.webp?v=4" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>
 			<span class="window-name">Supernova Kenopsia</span>
 		</a>
 		<a class="window" href="/the-star-that-got-a-way" style="--shift: 4%">
@@ -832,8 +832,8 @@
 				<canvas class="bg-planet-gl" aria-hidden="true"></canvas>
 				<!-- Astronaut loop. Started by the script below so reduced motion and data saver are respected. -->
 				<div id="bg-video" aria-hidden="true">
-					<video id="bg-film" muted loop playsinline preload="none" poster="images/astronaut-bg.jpg" tabindex="-1">
-						<source src="images/astronaut-bg.mp4" type="video/mp4" />
+					<video id="bg-film" muted loop playsinline preload="none" poster="images/astronaut-bg.jpg?v=2" tabindex="-1">
+						<source src="images/astronaut-bg.mp4?v=2" type="video/mp4" />
 					</video>
 				</div>
 			</div>
@@ -842,10 +842,10 @@
 			</button>
 
 		<!-- Scripts -->
-			<script src="assets/js/black-hole.js?v=5"></script>
+			<script src="assets/js/black-hole.js?v=6"></script>
 			<script src="assets/js/butterfly.js?v=2"></script>
-			<script src="assets/js/explore.js?v=14"></script>
-			<script src="assets/js/moon.js?v=8"></script>
+			<script src="assets/js/explore.js?v=15"></script>
+			<script src="assets/js/moon.js?v=9"></script>
 			<script src="assets/js/sections.js?v=9"></script>
 			<script src="assets/js/astronaut.js?v=3"></script>
 			<script src="assets/js/depth.js?v=1"></script>
@@ -1043,7 +1043,7 @@
         bg.classList.add('has-planet-gl');
         requestAnimationFrame(frame);
     };
-    const fetchIt = function () { if (wide.matches && !img.src) img.src = 'images/astronaut-bg.jpg'; };
+    const fetchIt = function () { if (wide.matches && !img.src) img.src = 'images/astronaut-bg.jpg?v=2'; };
     fetchIt();
     wide.addEventListener('change', fetchIt);
 
@@ -1775,7 +1775,7 @@
     window.sceneReady = Promise.all([h1, tag, names[0]].map(function (el) {
         const cs = getComputedStyle(el);
         return document.fonts && document.fonts.load ? document.fonts.load(cs.fontStyle + ' ' + cs.fontWeight + ' 48px ' + cs.fontFamily).catch(function () {}) : null;
-    }).concat([new Promise(function (done) { if (!wide.matches) { done(); return; } const i = new Image(); i.onload = i.onerror = done; i.src = 'images/astronaut-bg.jpg'; })])).then(function () {
+    }).concat([new Promise(function (done) { if (!wide.matches) { done(); return; } const i = new Image(); i.onload = i.onerror = done; i.src = 'images/astronaut-bg.jpg?v=2'; })])).then(function () {
         schedule();
         return new Promise(function (done) { requestAnimationFrame(function () { requestAnimationFrame(done); }); });
     });

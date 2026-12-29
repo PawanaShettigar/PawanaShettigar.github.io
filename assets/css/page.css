@@ -12,8 +12,8 @@
 }
 
 :root {
-    --sky: #201919;
-    --sky-deep: #1b1414;
+    --sky: #090808;
+    --sky-deep: #090808;
     --moon: #fff6f1;
     --dust: #e4d3cd;
     --blush: #e9bcb2;
@@ -50,7 +50,7 @@ body {
     min-height: 100vh;
     min-height: 100svh;
     margin: 0;
-    background: linear-gradient(rgba(32, 25, 25, 0.62), rgba(32, 25, 25, 0.62)) fixed, url("../../images/stars.png") 0 0 / 480px 480px fixed, #1d1616;
+    background: linear-gradient(rgba(9, 8, 8, 0.62), rgba(9, 8, 8, 0.62)) fixed, url("../../images/stars.png") 0 0 / 480px 480px fixed, #090808;
     font-family: var(--explains);
     font-size: clamp(1.12rem, 1.3vw, 1.4rem);
     line-height: 1.6;
@@ -97,7 +97,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(to bottom, rgba(31, 24, 24, 0.97) 30%, rgba(31, 24, 24, 0.951), rgba(31, 24, 24, 0.892), rgba(31, 24, 24, 0.795), rgba(31, 24, 24, 0.669), rgba(31, 24, 24, 0.524), rgba(31, 24, 24, 0.378), rgba(31, 24, 24, 0.242), rgba(31, 24, 24, 0.126), rgba(31, 24, 24, 0.044), rgba(31, 24, 24, 0));
+    background: linear-gradient(to bottom, rgba(9, 8, 8, 0.97) 30%, rgba(9, 8, 8, 0.951), rgba(9, 8, 8, 0.892), rgba(9, 8, 8, 0.795), rgba(9, 8, 8, 0.669), rgba(9, 8, 8, 0.524), rgba(9, 8, 8, 0.378), rgba(9, 8, 8, 0.242), rgba(9, 8, 8, 0.126), rgba(9, 8, 8, 0.044), rgba(9, 8, 8, 0));
     -webkit-mask-image: linear-gradient(to right, transparent 38%, var(--in), #000 56%);
     mask-image: linear-gradient(to right, transparent 38%, var(--in), #000 56%);
     opacity: 0;
@@ -182,9 +182,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* the black of space in a film becomes this sky, so no dark plate lies on the page */
 .film { mix-blend-mode: lighten; }
 
-/* the night of this copy of the film already is this sky (kenopsia-brown.mp4), so the dark telescope stays a dark shape */
-@media (min-aspect-ratio: 6/5) {
-    .is-kenopsia .film { mix-blend-mode: normal; }
+/* the grey skies sink towards the black of the page; the supernova's night is black already */
+@media (min-width: 60.01rem) and (min-aspect-ratio: 1/1) {
+    body:not(.is-kenopsia) .film { filter: contrast(1.16); }
 }
 
 /* a film: --x is the spot that stands in the middle of what is seen of it */
@@ -429,7 +429,7 @@ h1 {
     font-size: 0.95rem;
     line-height: 1.4;
     color: #cfaaa2;
-    text-shadow: 0 0 8px #1f1818, 0 0 3px #1f1818;
+    text-shadow: 0 0 8px #090808, 0 0 3px #090808;
 }
 
 .words .credit a:not(.button) { color: inherit; }
@@ -448,7 +448,7 @@ h1 {
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: rgba(26, 19, 19, 0.4);
+    background: rgba(9, 8, 8, 0.4);
     box-shadow: inset 0 0 0 1px rgba(255, 214, 229, 0.42);
     color: #f3dde6;
     cursor: pointer;
@@ -471,8 +471,8 @@ h1 {
 
 @media (max-aspect-ratio: 6/5) {
     :root {
-        --sky: #1b0a0f;
-        --sky-deep: #1b0a0f;
+        --sky: #090808;
+        --sky-deep: #090808;
         --moon: #fbe6e2;
         --dust: #ecc9c6;
         --blush: #e3a6a8;
@@ -484,13 +484,13 @@ h1 {
     }
 
     body {
-        background: linear-gradient(to top, #2f141b, rgba(47, 20, 27, 0) 110svh), var(--sky);
+        background: var(--sky);
         font-size: 1.13rem;
         line-height: 1.58;
     }
 
     .topbar { gap: min(2rem, 2.6vw); }
-    .topbar:before { background: linear-gradient(to bottom, rgba(27, 10, 15, 0.97) 30%, rgba(27, 10, 15, 0.951), rgba(27, 10, 15, 0.892), rgba(27, 10, 15, 0.795), rgba(27, 10, 15, 0.669), rgba(27, 10, 15, 0.524), rgba(27, 10, 15, 0.378), rgba(27, 10, 15, 0.242), rgba(27, 10, 15, 0.126), rgba(27, 10, 15, 0.044), rgba(27, 10, 15, 0)); }
+    .topbar:before { background: linear-gradient(to bottom, rgba(9, 8, 8, 0.97) 30%, rgba(9, 8, 8, 0.951), rgba(9, 8, 8, 0.892), rgba(9, 8, 8, 0.795), rgba(9, 8, 8, 0.669), rgba(9, 8, 8, 0.524), rgba(9, 8, 8, 0.378), rgba(9, 8, 8, 0.242), rgba(9, 8, 8, 0.126), rgba(9, 8, 8, 0.044), rgba(9, 8, 8, 0)); }
 
     .topbar .topbar-name {
         display: flex;
@@ -566,7 +566,7 @@ h1 {
     }
 
     .pause {
-        background: rgba(47, 20, 27, 0.7);
+        background: rgba(23, 21, 21, 0.7);
         box-shadow: inset 0 0 0 1px rgba(251, 230, 226, 0.55);
     }
 }

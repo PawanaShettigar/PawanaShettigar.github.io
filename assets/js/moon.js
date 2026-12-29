@@ -94,7 +94,7 @@ vec3 skin(float v){ vec3 a = vec3(0.215, 0.088, 0.115), b = vec3(0.435, 0.212, 0
 float star(vec2 g, float many, float big){ vec2 c = floor(g), f = fract(g) - 0.5, m = (vec2(h1(c + 3.1), h1(c + 7.7)) - 0.5) * 0.7; return step(many, h1(c)) * (0.15 + 0.85 * pow(h1(c + 1.3), 3.0)) * smoothstep(big, 0.0, length(f - m)); }
 void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: how much further down the picture goes than the screen it was composed for
   float cp = cos(pitch), sp = sin(pitch); vec2 uv = p * lens; vec3 rd = normalize(vec3(uv.x, uv.y * cp - sp, cp + uv.y * sp)), L = normalize(vec3(sin(sun), 0.235, 0.16 * cos(sun)));
-  vec3 col = mix(vec3(0.200, 0.085, 0.112), vec3(0.106, 0.039, 0.059), smoothstep(0.0, 0.40, rd.y)); float tg = 1e5;
+  vec3 col = vec3(0.0353, 0.0314, 0.0314); float tg = 1e5;
   vec2 at = vec2(p.x * 0.5 + 0.5, 0.5 - p.y * 0.5); float quiet = mix(1.0, smoothstep(0.0, 0.03, max(at.y - 0.284, at.x - 0.90)), hush);
   if (rd.y > -0.02) { vec3 sd = vec3(rd.x, rd.y * 0.86 - rd.z * 0.51, rd.y * 0.51 + rd.z * 0.86); vec2 g = sd.xy / sd.z; col += vec3(1.0, 0.86, 0.83) * quiet * (star(g * 62.0, 0.80, 0.066) + 1.2 * star(g * 23.0 + 9.0, 0.88, 0.040)); }
   vec2 ep = (p - earth.xy) * vec2(1.0, lens.y / lens.x) / earth.z; float er = length(ep); if (er < 1.04) { vec3 en = vec3(ep, -sqrt(max(0.0, 1.0 - er * er))); vec2 es = en.xy / (1.0 - 0.45 * en.z) * 1.7; es += 0.22 * vec2(n2(es * 2.3 + 3.0), n2(es * 2.3 + 8.0)); float ground = smoothstep(0.50, 0.57, n2(es * 1.5 + 11.0) * 0.65 + n2(es * 4.0 + 2.0) * 0.35), cl = n2(es * vec2(2.2, 3.0) + 2.0) * 0.5 + n2(es * vec2(5.0, 6.4) + 5.0) * 0.3 + n2(es * 12.0) * 0.2, cloud = smoothstep(0.46, 0.80, cl), day = smoothstep(-0.10, 0.50, dot(en, normalize(vec3(L.x, L.y, -0.30))));
@@ -399,7 +399,7 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
     let begun = false;
     const still = land.querySelector('.still'), got = {};
     function bring(u) { if (!got[u]) { const i = new Image(); i.src = u; got[u] = i.decode ? i.decode().catch(function () {}) : Promise.resolve(); } return got[u]; }
-    const FIRST_SEEN = { 'intro': 'images/circles.webp', 'research-work-and-projects': 'images/circles.webp', 'contact': 'images/astronaut-bg.jpg' };
+    const FIRST_SEEN = { 'intro': 'images/circles.webp', 'research-work-and-projects': 'images/circles.webp', 'contact': 'images/astronaut-bg.jpg?v=2' };
     function flatten() { flat = true; ready = false; home.classList.add('is-flat'); home.classList.remove('is-drawn'); }
     function begin() {
         if (begun || !upright.matches) return;
@@ -408,7 +408,7 @@ void main(){ vec2 p = p + nudge; p.y = 1.0 - (1.0 - p.y) * span;      // span: h
         if (inside) home.classList.add('is-skipped', 'is-away');
         plan();
         // the first pictures of the other pages come as soon as the Moon is there, so none of them is late
-        const next = function () { if (!(navigator.connection && navigator.connection.saveData)) ['images/circles.webp', 'images/astronaut-bg.jpg', 'images/research/seyfert-galaxies.webp'].forEach(bring); };
+        const next = function () { if (!(navigator.connection && navigator.connection.saveData)) ['images/circles.webp', 'images/astronaut-bg.jpg?v=2', 'images/research/seyfert-galaxies.webp'].forEach(bring); };
         if (inside || !still || still.complete) setTimeout(next, 300); else still.addEventListener('load', function () { setTimeout(next, 300); }, { once: true });
     }
     begin();

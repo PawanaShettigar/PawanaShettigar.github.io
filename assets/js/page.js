@@ -51,7 +51,7 @@
         pause.title = label;
     }
     function play() {
-        if (!film.src) film.src = (film.dataset.brown && window.matchMedia('(min-aspect-ratio: 6/5)').matches && film.dataset.brown) || film.dataset.src;
+        if (!film.src) film.src = film.dataset.src;
         const go = film.play();
         if (go && go.catch) go.catch(show);
     }

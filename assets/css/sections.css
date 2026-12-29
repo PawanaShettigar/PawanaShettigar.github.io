@@ -6,16 +6,16 @@
    ========================================================================== */
 
 :root {
-    --sky: #201919;
-    --sky-deep: #1b1414;
+    --sky: #090808;
+    --sky-deep: #090808;
     --moon: #fff6f1;     /* headings, names */
     --dust: #e4d3cd;     /* reading text */
     --blush: #e9bcb2;    /* links, lit things */
     --clay: #c39a92;     /* quiet text, 6.9:1 on the sky */
     --ember: #8b605e;    /* faint lines */
     --hot: #ffc4bb;      /* a link that is pointed at */
-    --field: #393130;    /* the boxes of the contact form: solid, so no star shines through a word */
-    --field-lit: #433a39;
+    --field: #211e1e;    /* the boxes of the contact form: solid, so no star shines through a word */
+    --field-lit: #2c2828;
     --speaks: 'Fraunces', Georgia, serif;
     --explains: 'Jost', 'Helvetica Neue', Arial, sans-serif;
     --lit: linear-gradient(98deg, #f0b4a4 0%, #f9d9cd 40%, #fffaf6 100%);   /* the light on Pawana's name */
@@ -30,7 +30,7 @@
    Everything can be clicked from the start. */
 
 html {
-    background: #201919;
+    background: #090808;
     /* how every picture ends: a slow curve instead of a straight fade, so nobody sees where it begins or stops */
     --out: rgba(0, 0, 0, 0.98), rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.69), rgba(0, 0, 0, 0.54), rgba(0, 0, 0, 0.39), rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.13), rgba(0, 0, 0, 0.045);
     --in: rgba(0, 0, 0, 0.045), rgba(0, 0, 0, 0.13), rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.39), rgba(0, 0, 0, 0.54), rgba(0, 0, 0, 0.69), rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.98);
@@ -233,7 +233,7 @@ body.is-preload #header {
 
 @media (max-aspect-ratio: 6/5) {
     body.is-article-visible #bg:before {
-        background-color: rgba(27, 20, 20, 0.86);
+        background-color: rgba(9, 8, 8, 0.86);
     }
 }
 
@@ -252,14 +252,14 @@ body.is-article-visible:not(.is-leaving)[data-section="CV"] .bg-planet-gl {
 @media (max-aspect-ratio: 6/5) {
     body.is-article-visible[data-section="poem"] #bg:before,
     body.is-article-visible[data-section="research-work-and-projects"] #bg:before {
-        background-color: #1f1818;
+        background-color: #090808;
     }
 }
 
 /* Contact on narrow screens: Saturn above, the questions below, like the poems and their films */
 @media (max-aspect-ratio: 6/5) {
     body.is-article-visible[data-section="contact"] #bg:before {
-        background-color: rgba(27, 20, 20, 0.25);
+        background-color: rgba(9, 8, 8, 0.25);
     }
 
     body.is-article-visible[data-section="contact"] #bg:after,
@@ -275,7 +275,7 @@ body.is-article-visible:not(.is-leaving)[data-section="CV"] .bg-planet-gl {
         z-index: 1;
         width: 100%;
         height: 37svh;
-        background: url("../../images/astronaut-bg.jpg") 0 100% / auto 150% no-repeat;
+        background: url("../../images/astronaut-bg.jpg?v=2") 0 100% / auto 150% no-repeat;
         -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 40%, #000 56%, var(--out), transparent);
         mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 40%, #000 56%, var(--out), transparent);
         animation: appear 1s ease both;
@@ -287,14 +287,14 @@ body.is-article-visible:not(.is-leaving)[data-section="CV"] .bg-planet-gl {
     body.is-article-visible[data-section="CV"] #bg:before,
     body.is-article-visible[data-section="research-work-and-projects"] #bg:before,
     body.is-article-visible[data-section="poem"] #bg:before {
-        background-color: rgba(30, 23, 23, 0.72);
+        background-color: rgba(9, 8, 8, 0.72);
     }
 
     /* and the sky has one even tone, the one its pictures fade into */
     body.is-article-visible[data-section="CV"] #bg,
     body.is-article-visible[data-section="research-work-and-projects"] #bg,
     body.is-article-visible[data-section="poem"] #bg {
-        background: url("../../images/stars.png") 0 0 / 480px 480px, #221b1b;
+        background: url("../../images/stars.png") 0 0 / 480px 480px, #090808;
     }
 }
 
@@ -321,7 +321,7 @@ body.is-article-visible:not(.is-leaving)[data-section="CV"] .bg-planet-gl {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(to bottom, rgba(31, 24, 24, 0.97) 30%, rgba(31, 24, 24, 0.951), rgba(31, 24, 24, 0.892), rgba(31, 24, 24, 0.795), rgba(31, 24, 24, 0.669), rgba(31, 24, 24, 0.524), rgba(31, 24, 24, 0.378), rgba(31, 24, 24, 0.242), rgba(31, 24, 24, 0.126), rgba(31, 24, 24, 0.044), rgba(31, 24, 24, 0));
+    background: linear-gradient(to bottom, rgba(9, 8, 8, 0.97) 30%, rgba(9, 8, 8, 0.951), rgba(9, 8, 8, 0.892), rgba(9, 8, 8, 0.795), rgba(9, 8, 8, 0.669), rgba(9, 8, 8, 0.524), rgba(9, 8, 8, 0.378), rgba(9, 8, 8, 0.242), rgba(9, 8, 8, 0.126), rgba(9, 8, 8, 0.044), rgba(9, 8, 8, 0));
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -677,7 +677,7 @@ body.in-section {
 
 .lens-research { --view: url("../../images/research/seyfert-galaxies.webp") 50% 46% / auto 210% no-repeat; }
 .lens-poems { --view: url("../../images/poems/window.webp") 51% 38% / auto 250% no-repeat; }
-.lens-hello { --view: url("../../images/astronaut-bg.jpg") 8% 40% / auto 230% no-repeat; }
+.lens-hello { --view: url("../../images/astronaut-bg.jpg?v=2") 8% 40% / auto 230% no-repeat; }
 
 @media (min-aspect-ratio: 6/5) and (min-width: 46rem) {
     .section .paths {
@@ -695,7 +695,7 @@ body.in-section {
     z-index: 4;
     margin: 0;
     padding: 5.5rem var(--side) 1.1rem;
-    background: linear-gradient(to top, #1f1818 26%, rgba(31, 24, 24, 0.98), rgba(31, 24, 24, 0.92), rgba(31, 24, 24, 0.82), rgba(31, 24, 24, 0.69), rgba(31, 24, 24, 0.54), rgba(31, 24, 24, 0.39), rgba(31, 24, 24, 0.25), rgba(31, 24, 24, 0.13), rgba(31, 24, 24, 0.045), rgba(31, 24, 24, 0));
+    background: linear-gradient(to top, #090808 26%, rgba(9, 8, 8, 0.98), rgba(9, 8, 8, 0.92), rgba(9, 8, 8, 0.82), rgba(9, 8, 8, 0.69), rgba(9, 8, 8, 0.54), rgba(9, 8, 8, 0.39), rgba(9, 8, 8, 0.25), rgba(9, 8, 8, 0.13), rgba(9, 8, 8, 0.045), rgba(9, 8, 8, 0));
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -822,7 +822,7 @@ body.in-section {
     min-height: 100svh;
     padding: 0 var(--side) 0 47vw;
     font-size: clamp(1.12rem, 1.3vw, 1.4rem);
-    background: linear-gradient(rgba(32, 25, 25, 0.62), rgba(32, 25, 25, 0.62)) fixed, url("../../images/stars.png") 0 0 / 480px 480px fixed, #1d1616;
+    background: linear-gradient(rgba(9, 8, 8, 0.62), rgba(9, 8, 8, 0.62)) fixed, url("../../images/stars.png") 0 0 / 480px 480px fixed, #090808;
     isolation: isolate;
 }
 
@@ -977,7 +977,7 @@ body.in-section {
     font-size: 0.95rem;
     line-height: 1.4;
     color: #cfaaa2;
-    text-shadow: 0 0 8px #1f1818, 0 0 3px #1f1818;
+    text-shadow: 0 0 8px #090808, 0 0 3px #090808;
 }
 
 .section .next-down:after {
@@ -1165,7 +1165,15 @@ body.in-section {
     display: flex;
 }
 
+/* how far a picture takes to come and to go */
+@property --edge {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 80px;
+}
+
 .section .window {
+    --edge: 5rem;
     position: relative;
     flex: 1 1 0;
     min-width: 0;
@@ -1173,17 +1181,34 @@ body.in-section {
     container-type: size;
     text-decoration: none;
     /* the black of space in a film becomes this sky, so no dark plate lies on the page */
-    background: #1f1818;
+    background: #090808;
     isolation: isolate;
     /* each picture melts into the sky before the next one begins */
-    -webkit-mask-image: linear-gradient(to right, transparent, var(--in), #000 min(5rem, 42%), #000 calc(100% - min(5rem, 42%)), var(--out), transparent);
-    mask-image: linear-gradient(to right, transparent, var(--in), #000 min(5rem, 42%), #000 calc(100% - min(5rem, 42%)), var(--out), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, var(--in), #000 min(var(--edge), 42%), #000 calc(100% - min(var(--edge), 42%)), var(--out), transparent);
+    mask-image: linear-gradient(to right, transparent, var(--in), #000 min(var(--edge), 42%), #000 calc(100% - min(var(--edge), 42%)), var(--out), transparent);
 }
 
-/* and side by side, the next one already shines through where it ends */
+/* and side by side, each comes exactly as much as the one before it goes, so no dark stripe stands between two of them */
 @media (min-width: 60.01rem) and (min-aspect-ratio: 1/1) {
+    .section:not(.is-layered) .window {
+        mix-blend-mode: plus-lighter;
+    }
+
     .section .window + .window {
-        margin-left: -2.6rem;
+        margin-left: -5rem;
+    }
+
+    /* the grey skies sink towards the black of the page; the supernova's night is black already */
+    .film video:not([data-src*="kenopsia"]) {
+        filter: contrast(1.16);
+    }
+
+    /* a poem opens: the soft edges go with the movement, not before it */
+    .section.is-poem:not(.is-layered) .window {
+        --edge: 0px;
+        transition: flex-grow 0.9s var(--ease), margin 0.9s var(--ease), --edge 0.6s ease-in-out 0.3s;
+        -webkit-mask-image: linear-gradient(to right, transparent, var(--in), #000 min(var(--edge), 42%), #000 calc(100% - min(var(--edge), 42%)), var(--out), transparent);
+        mask-image: linear-gradient(to right, transparent, var(--in), #000 min(var(--edge), 42%), #000 calc(100% - min(var(--edge), 42%)), var(--out), transparent);
     }
 
     .section.is-poem .window + .window {
@@ -1208,11 +1233,6 @@ body.in-section {
     opacity: calc(0.92 + 0.08 * var(--g, 0) - 0.34 * var(--away, 0) * (1 - var(--g, 0)));
 }
 
-/* the night of this copy of the film already is this sky (kenopsia-brown.mp4), so the dark telescope stays a dark shape */
-.film.is-brown {
-    mix-blend-mode: normal;
-}
-
 .film video {
     display: block;
     width: 100%;
@@ -1228,7 +1248,7 @@ body.in-section {
     bottom: 0;
     z-index: 1;
     height: 60%;
-    background: linear-gradient(to top, #1f1818 8%, rgba(31, 24, 24, 0.98), rgba(31, 24, 24, 0.92), rgba(31, 24, 24, 0.82), rgba(31, 24, 24, 0.69), rgba(31, 24, 24, 0.54), rgba(31, 24, 24, 0.39), rgba(31, 24, 24, 0.25), rgba(31, 24, 24, 0.13), rgba(31, 24, 24, 0.045), rgba(31, 24, 24, 0));
+    background: linear-gradient(to top, #090808 8%, rgba(9, 8, 8, 0.98), rgba(9, 8, 8, 0.92), rgba(9, 8, 8, 0.82), rgba(9, 8, 8, 0.69), rgba(9, 8, 8, 0.54), rgba(9, 8, 8, 0.39), rgba(9, 8, 8, 0.25), rgba(9, 8, 8, 0.13), rgba(9, 8, 8, 0.045), rgba(9, 8, 8, 0));
 }
 
 /* a name is as wide as the narrowest its window ever gets, so its lines never break anew while the windows move */
@@ -1527,7 +1547,7 @@ body.in-section {
     inset: calc(50% - 6px);
     border: 1.5px solid #d9a79b;
     border-radius: 50%;
-    background: rgba(27, 20, 20, 0.75);
+    background: rgba(9, 8, 8, 0.75);
     transition: transform 0.35s var(--ease);
 }
 
@@ -1553,7 +1573,7 @@ body.in-section {
     line-height: 1.2;
     text-align: center;
     color: var(--moon);
-    text-shadow: 0 0 10px #1b1414, 0 0 4px #1b1414;
+    text-shadow: 0 0 10px #090808, 0 0 4px #090808;
     opacity: 0;
     transform: translateX(-50%) translateY(-0.4rem);
     transition: opacity 0.25s ease, transform 0.35s var(--ease);
@@ -1980,7 +2000,7 @@ body.in-section {
 @media (max-width: 60rem), (max-aspect-ratio: 1/1) {
     .research.is-shown {
         padding: 0 var(--side);
-        background: url("../../images/stars.png") 0 0 / 480px 480px, #1f1818;
+        background: url("../../images/stars.png") 0 0 / 480px 480px, #090808;
         background-blend-mode: soft-light;
     }
 
@@ -2060,7 +2080,7 @@ body.in-section {
         flex: none;
         width: 100vw;
         height: clamp(11rem, 52vw, 44svh);
-        background: linear-gradient(to bottom, rgba(31, 24, 24, 0), #1f1818 24%, #1f1818 76%, rgba(31, 24, 24, 0));
+        background: linear-gradient(to bottom, rgba(9, 8, 8, 0), #090808 24%, #090808 76%, rgba(9, 8, 8, 0));
         -webkit-mask-image: none;
         mask-image: none;
     }
@@ -2076,7 +2096,7 @@ body.in-section {
 
     .window:before {
         height: 62%;
-        background: linear-gradient(to top, #1f1818 10%, rgba(31, 24, 24, 0.98), rgba(31, 24, 24, 0.92), rgba(31, 24, 24, 0.82), rgba(31, 24, 24, 0.69), rgba(31, 24, 24, 0.54), rgba(31, 24, 24, 0.39), rgba(31, 24, 24, 0.25), rgba(31, 24, 24, 0.13), rgba(31, 24, 24, 0.045), rgba(31, 24, 24, 0));
+        background: linear-gradient(to top, #090808 10%, rgba(9, 8, 8, 0.98), rgba(9, 8, 8, 0.92), rgba(9, 8, 8, 0.82), rgba(9, 8, 8, 0.69), rgba(9, 8, 8, 0.54), rgba(9, 8, 8, 0.39), rgba(9, 8, 8, 0.25), rgba(9, 8, 8, 0.13), rgba(9, 8, 8, 0.045), rgba(9, 8, 8, 0));
     }
 
     .window-name {
@@ -2111,7 +2131,7 @@ body.in-section {
         flex: 1 1 0;
         width: auto;
         height: 100%;
-        background: #1f1818;
+        background: #090808;
     }
 
     .is-poem .film {
@@ -2507,7 +2527,7 @@ body #footer .copyright .licence a:hover {
 /* a phone on its side: the form needs the whole width, so Saturn goes dim behind the words */
 @media (min-aspect-ratio: 6/5) and (max-width: 60rem) {
     body.is-article-visible[data-section="contact"] #bg:before {
-        background-color: rgba(30, 23, 23, 0.84);
+        background-color: rgba(9, 8, 8, 0.84);
     }
 
     .ring-lights {
