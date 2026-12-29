@@ -74,10 +74,12 @@ window.Butterfly = (function () {
     }
 
     // Where a light is carried: from a corner to the counter
-    function route(left, to, W, H, small, around) {
+    function route(left, to, W, H, small, around, room) {
         const y = H * 0.99, up = function (k) { return mix(y, to[1], k); }, x = function (k) { return W * (left ? k : 1 - k); };
         // a large screen: over the picture and above the words from the left, along the margin from the right. A phone: near the side
         const p = small ? [[x(0.05), up(0.05)], [x(0.17), up(0.17)], [x(0.27), up(0.36)], [x(0.15), up(0.56)], [x(0.25), up(0.76)], [left ? W * 0.46 : W * 0.80, up(0.92)], to]
+            // beside short lines: up through the middle of what they leave free
+            : room ? [0.05, 0.17, 0.34, 0.52, 0.70, 0.88].map(function (k, i) { return [W - (i ? room(up(k)) : W * 0.035), up(k)]; }).concat([to])
             // low over the ground of the picture and up between it and the words: what stands in the picture stays free
             : around ? [[x(0.03), up(0.05)], [x(0.12), up(0.13)], [x(0.25), up(0.17)], [x(0.36), up(0.31)], [x(0.385), up(0.55)], [x(0.42), up(0.80)], [x(0.60), up(0.95)], to]
             : left ? [[x(0.03), up(0.05)], [x(0.085), up(0.17)], [x(0.25), up(0.34)], [x(0.15), up(0.56)], [x(0.23), up(0.80)], [x(0.55), up(0.95)], to]
@@ -150,9 +152,9 @@ window.Butterfly = (function () {
         return { W: W, H: H, small: small, size: small ? clamp(Math.min(W * 0.125, H * 0.1), 34, 74) : clamp(H * 0.092, 58, 104) };
     }
     // One of them, from a corner to an element
-    function flight(target, left, tiny, around) {
+    function flight(target, left, tiny, around, room) {
         const m = screen(), W = m.W, H = m.H, size = m.size, box = target.getBoundingClientRect(), corner = Math.min(W * 0.24, size * 3.2);
-        return scene([{ way: route(left, [box.left + box.width / 2, box.top + box.height / 2], W, H, m.small, around), size: size, born: 0, land: LAND, beat: 2.6, phase: 0, rest: 2.1, dive: 0.14, moments: 4,
+        return scene([{ way: route(left, [box.left + box.width / 2, box.top + box.height / 2], W, H, m.small, around, room), size: size, born: 0, land: LAND, beat: 2.6, phase: 0, rest: 2.1, dive: 0.14, moments: 4,
             grains: m.small ? 2000 : 4200, haze: m.small ? 90 : 170, from: function (k) { return [left ? k * corner : W - k * corner, H + size * (0.05 + 0.5 * Math.random())]; } }], tiny);
     }
     // All of them: each one starts where its light is, circles the middle in a room of its own and settles on its star, one after
@@ -294,12 +296,12 @@ window.Butterfly = (function () {
     }
 
     // One light to an element, from the corner that is asked for ('around': from the left, past the picture) or else from the left
-    // and the right in turn. landed() is called when it arrives
+    // and the right in turn. landed() is called when it arrives. room(y) says how far from the right edge it may fly at a height
     let left = Math.random() < 0.5;
-    function fly(target, landed, side) {
+    function fly(target, landed, side, room) {
         let there = false;
         const land = function () { if (!there) { there = true; landed(); } }, from = side ? side !== 'right' : left;
-        if (!play(function () { return flight(target, from, 0, side === 'around'); }, END, function (t) { if (t >= LAND) land(); }, land)) return false;
+        if (!play(function () { return flight(target, from, 0, side === 'around', room); }, END, function (t) { if (t >= LAND) land(); }, land)) return false;
         if (!side) left = !left;
         return true;
     }
@@ -310,7 +312,7 @@ window.Butterfly = (function () {
 
     function leave() { const go = away; away = null; if (flying && go) go(); }
 
-    return { prepare: prepare, fly: fly, dance: dance, leave: leave, flight: flight, swarm: swarm, ready: function () { return ready; },
+    return { prepare: prepare, size: function () { return screen().size; }, fly: fly, dance: dance, leave: leave, flight: flight, swarm: swarm, ready: function () { return ready; },
         // still on its way with another light, or not made yet: it can fly in a moment
         soon: function () { return flying || (!!wing && !ready && !failed); } };
 })();

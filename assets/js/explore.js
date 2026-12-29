@@ -57,6 +57,25 @@ window.Explore = (function () {
     // A new light flies to the counter, carried by a butterfly from a bottom corner of the screen (butterfly.js). One flies for
     // each poem and each project in a visit, also when its light was found before
     // (an older page kept by a browser does not have that file: then the light flies as a plain one)
+    // Beside short lines there is room for it on the right as well. The page looks for itself, so a new poem or project needs
+    // nothing: the answer says, for a height on the screen, how far from the right edge the middle of the free space is
+    function beside(words) {
+        if (small.matches || !words || !butterfly.size) return null;
+        const W = document.documentElement.clientWidth, H = window.innerHeight, size = butterfly.size(), wings = size * 2.1, lines = [], text = document.createTreeWalker(words, NodeFilter.SHOW_TEXT);
+        while (text.nextNode()) {
+            if (!text.currentNode.data.trim()) continue;
+            const r = document.createRange();
+            r.selectNodeContents(text.currentNode);
+            // what is about to leave at the top does not matter
+            [].forEach.call(r.getClientRects(), function (q) { if (q.width && q.bottom > H * 0.2 && q.top < H * 1.15) lines.push([q.top, q.bottom, W - q.right]); });
+        }
+        const tight = lines.filter(function (l) { return l[2] < wings; });
+        if (!lines.length || tight.length > lines.length * 0.15 || tight.some(function (l) { return l[2] < wings * 0.55; })) return null;
+        return function (y) {
+            const free = Math.min.apply(null, lines.filter(function (l) { return l[1] > y - size && l[0] < y + size; }).map(function (l) { return l[2]; }).concat(W * 0.3));
+            return Math.max(size * 0.72, free * 0.48);
+        };
+    }
     let barStays = 0;
     const flown = [], butterfly = window.Butterfly || { prepare: function () {}, leave: function () {}, soon: function () { return false; }, fly: function () { return false; }, dance: function () { return false; } };
     function light(id, from) {
@@ -86,10 +105,11 @@ window.Explore = (function () {
         (function go(tries) {
             // the one before is still on its way, or the first one is not made yet: a moment
             if (butterfly.soon() && tries < 25) { butterfly.leave(); clearTimeout(pending); pending = setTimeout(go, 200, tries + 1); return; }
-            // beside words it rises from the left, over the picture, and goes around the supernova, which has nothing in front of it.
-            // On a phone the poems send it from the left and the right in turn
-            const star = id === 'supernova-kenopsia', side = small.matches ? (from === stage ? 'left' : star ? 'right' : undefined) : star ? 'around' : 'left';
-            if (butterfly.fly($('i', counter), land, side)) return;
+            // beside words it rises from the left, over the picture, and goes around the supernova, which has nothing in front of it;
+            // from the right where the lines of a poem or a project leave it enough room. On a phone the poems send it from both sides in turn
+            const star = id === 'supernova-kenopsia', words = document.getElementById(id), room = beside(from === stage ? words.parentNode : words);      // the next project may be in sight too
+            const side = small.matches ? (from === stage ? 'left' : star ? 'right' : undefined) : room ? 'right' : star ? 'around' : 'left';
+            if (butterfly.fly($('i', counter), land, side, room)) return;
             if (known) land(); else plain(from, land);
         })(0);
     }
