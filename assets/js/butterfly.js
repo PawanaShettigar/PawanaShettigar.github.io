@@ -74,10 +74,12 @@ window.Butterfly = (function () {
     }
 
     // Where a light is carried: from a corner to the counter
-    function route(left, to, W, H, small) {
+    function route(left, to, W, H, small, around) {
         const y = H * 0.99, up = function (k) { return mix(y, to[1], k); }, x = function (k) { return W * (left ? k : 1 - k); };
         // a large screen: over the picture and above the words from the left, along the margin from the right. A phone: near the side
         const p = small ? [[x(0.05), up(0.05)], [x(0.17), up(0.17)], [x(0.27), up(0.36)], [x(0.15), up(0.56)], [x(0.25), up(0.76)], [left ? W * 0.46 : W * 0.80, up(0.92)], to]
+            // low over the ground of the picture and up between it and the words: what stands in the picture stays free
+            : around ? [[x(0.03), up(0.05)], [x(0.12), up(0.13)], [x(0.25), up(0.17)], [x(0.36), up(0.31)], [x(0.385), up(0.55)], [x(0.42), up(0.80)], [x(0.60), up(0.95)], to]
             : left ? [[x(0.03), up(0.05)], [x(0.085), up(0.17)], [x(0.25), up(0.34)], [x(0.15), up(0.56)], [x(0.23), up(0.80)], [x(0.55), up(0.95)], to]
             : [[x(0.03), up(0.05)], [x(0.065), up(0.17)], [x(0.035), up(0.36)], [x(0.075), up(0.56)], [x(0.035), up(0.76)], [x(0.07), up(0.93)], to];
         const n = p.length - 1;
@@ -148,9 +150,9 @@ window.Butterfly = (function () {
         return { W: W, H: H, small: small, size: small ? clamp(Math.min(W * 0.125, H * 0.1), 34, 74) : clamp(H * 0.092, 58, 104) };
     }
     // One of them, from a corner to an element
-    function flight(target, left, tiny) {
+    function flight(target, left, tiny, around) {
         const m = screen(), W = m.W, H = m.H, size = m.size, box = target.getBoundingClientRect(), corner = Math.min(W * 0.24, size * 3.2);
-        return scene([{ way: route(left, [box.left + box.width / 2, box.top + box.height / 2], W, H, m.small), size: size, born: 0, land: LAND, beat: 2.6, phase: 0, rest: 2.1, dive: 0.14, moments: 4,
+        return scene([{ way: route(left, [box.left + box.width / 2, box.top + box.height / 2], W, H, m.small, around), size: size, born: 0, land: LAND, beat: 2.6, phase: 0, rest: 2.1, dive: 0.14, moments: 4,
             grains: m.small ? 2000 : 4200, haze: m.small ? 90 : 170, from: function (k) { return [left ? k * corner : W - k * corner, H + size * (0.05 + 0.5 * Math.random())]; } }], tiny);
     }
     // All of them: each one starts where its light is, circles the middle in a room of its own and settles on its star, one after
@@ -272,8 +274,11 @@ window.Butterfly = (function () {
         flying = true;
         document.body.appendChild(f.canvas);
         let t = 0, last = null, over = false;
-        const stop = function () { window.removeEventListener('resize', stop); if (over) return; over = true; flying = false; f.end(); done(); };
-        window.addEventListener('resize', stop);
+        const W = window.innerWidth, H = window.innerHeight;
+        const stop = function () { window.removeEventListener('resize', resized); if (over) return; over = true; flying = false; f.end(); done(); };
+        // a phone's address bar comes and goes while somebody scrolls: that is not another window
+        const resized = function () { if (window.innerWidth !== W || Math.abs(window.innerHeight - H) > H * 0.2) stop(); };
+        window.addEventListener('resize', resized);
         // someone goes on to another page: it fades at once
         away = function () { f.canvas.style.opacity = 0; setTimeout(stop, 450); };
         requestAnimationFrame(function step(now) {
@@ -288,13 +293,13 @@ window.Butterfly = (function () {
         return true;
     }
 
-    // One light to an element, from the corner that is asked for or else from the left and the right in turn. landed() is called
-    // when it arrives
+    // One light to an element, from the corner that is asked for ('around': from the left, past the picture) or else from the left
+    // and the right in turn. landed() is called when it arrives
     let left = Math.random() < 0.5;
     function fly(target, landed, side) {
         let there = false;
-        const land = function () { if (!there) { there = true; landed(); } }, from = side ? side === 'left' : left;
-        if (!play(function () { return flight(target, from); }, END, function (t) { if (t >= LAND) land(); }, land)) return false;
+        const land = function () { if (!there) { there = true; landed(); } }, from = side ? side !== 'right' : left;
+        if (!play(function () { return flight(target, from, 0, side === 'around'); }, END, function (t) { if (t >= LAND) land(); }, land)) return false;
         if (!side) left = !left;
         return true;
     }

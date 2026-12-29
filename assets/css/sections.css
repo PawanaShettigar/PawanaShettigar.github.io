@@ -330,12 +330,19 @@ body.is-article-visible:not(.is-leaving)[data-section="CV"] .bg-planet-gl {
     opacity: 1;
 }
 
+/* here the bar stays while a butterfly brings its light, so no line may show between its names */
+body[data-section="poem"] .topbar:before,
+body[data-section="research-work-and-projects"] .topbar:before {
+    bottom: -0.8rem;
+    background: linear-gradient(to bottom, #090808 58%, rgba(9, 8, 8, 0.98), rgba(9, 8, 8, 0.92), rgba(9, 8, 8, 0.82), rgba(9, 8, 8, 0.69), rgba(9, 8, 8, 0.54), rgba(9, 8, 8, 0.39), rgba(9, 8, 8, 0.25), rgba(9, 8, 8, 0.13), rgba(9, 8, 8, 0.045), rgba(9, 8, 8, 0));
+}
+
 @media (min-width: 60rem) {
     body[data-section="poem"] .topbar:before,
     body[data-section="research-work-and-projects"] .topbar:before {
-        left: 40%;
-        -webkit-mask-image: linear-gradient(to right, transparent, var(--in), #000 26%);
-        mask-image: linear-gradient(to right, transparent, var(--in), #000 26%);
+        left: 35%;
+        -webkit-mask-image: linear-gradient(to right, transparent, var(--in), #000 13%);
+        mask-image: linear-gradient(to right, transparent, var(--in), #000 13%);
     }
 }
 
@@ -1188,14 +1195,27 @@ body.in-section {
     mask-image: linear-gradient(to right, transparent, var(--in), #000 min(var(--edge), 42%), #000 calc(100% - min(var(--edge), 42%)), var(--out), transparent);
 }
 
-/* and side by side, each comes exactly as much as the one before it goes, so no dark stripe stands between two of them */
+/* side by side they are six pictures of their own: soft at the edges, with the black of the page between them */
 @media (min-width: 60.01rem) and (min-aspect-ratio: 1/1) {
-    .section:not(.is-layered) .window {
-        mix-blend-mode: plus-lighter;
+    .section .window {
+        --edge: 2.6rem;
+        -webkit-mask-image: none;
+        mask-image: none;
     }
 
     .section .window + .window {
-        margin-left: -5rem;
+        margin-left: 1.25rem;
+    }
+
+    /* only the picture is soft at its edges, so a name is never dimmed by them */
+    .section .film {
+        --edge: inherit;
+        -webkit-mask: linear-gradient(to right, transparent, var(--in), #000 min(var(--edge), 42%), #000 calc(100% - min(var(--edge), 42%)), var(--out), transparent) calc(50% - var(--shift)) 0 / 100cqw 100% no-repeat;
+        mask: linear-gradient(to right, transparent, var(--in), #000 min(var(--edge), 42%), #000 calc(100% - min(var(--edge), 42%)), var(--out), transparent) calc(50% - var(--shift)) 0 / 100cqw 100% no-repeat;
+    }
+
+    .section.is-layered .window {
+        --edge: 0px;
     }
 
     /* the grey skies sink towards the black of the page; the supernova's night is black already */
@@ -1207,8 +1227,6 @@ body.in-section {
     .section.is-poem:not(.is-layered) .window {
         --edge: 0px;
         transition: flex-grow 0.9s var(--ease), margin 0.9s var(--ease), --edge 0.6s ease-in-out 0.3s;
-        -webkit-mask-image: linear-gradient(to right, transparent, var(--in), #000 min(var(--edge), 42%), #000 calc(100% - min(var(--edge), 42%)), var(--out), transparent);
-        mask-image: linear-gradient(to right, transparent, var(--in), #000 min(var(--edge), 42%), #000 calc(100% - min(var(--edge), 42%)), var(--out), transparent);
     }
 
     .section.is-poem .window + .window {

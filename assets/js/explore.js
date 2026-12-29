@@ -57,6 +57,7 @@ window.Explore = (function () {
     // A new light flies to the counter, carried by a butterfly from a bottom corner of the screen (butterfly.js). One flies for
     // each poem and each project in a visit, also when its light was found before
     // (an older page kept by a browser does not have that file: then the light flies as a plain one)
+    let barStays = 0;
     const flown = [], butterfly = window.Butterfly || { prepare: function () {}, leave: function () {}, soon: function () { return false; }, fly: function () { return false; }, dance: function () { return false; } };
     function light(id, from) {
         const known = found.indexOf(id) >= 0, flies = flown.indexOf(id) < 0 && !still();
@@ -69,8 +70,11 @@ window.Explore = (function () {
             if (found.length === 1) count();
         }
         const number = found.length;
+        // the bar comes back and stays until the light is in, however much somebody scrolls meanwhile
+        barStays = Infinity;
         body.classList.remove('is-reading');
         const land = function () {
+            barStays = performance.now() + 2200;
             if (known) return;
             landed = Math.min(found.length, Math.max(landed, number));
             count();
@@ -82,12 +86,15 @@ window.Explore = (function () {
         (function go(tries) {
             // the one before is still on its way, or the first one is not made yet: a moment
             if (butterfly.soon() && tries < 25) { butterfly.leave(); clearTimeout(pending); pending = setTimeout(go, 200, tries + 1); return; }
-            // beside the words of a project it flies over the photograph, and the supernova has nothing in front of it
-            if (!butterfly.fly($('i', counter), land, from === stage ? 'left' : id === 'supernova-kenopsia' ? 'right' : undefined) && !known) plain(from, land);
+            // beside words it rises from the left, over the picture, and goes around the supernova, which has nothing in front of it.
+            // On a phone the poems send it from the left and the right in turn
+            const star = id === 'supernova-kenopsia', side = small.matches ? (from === stage ? 'left' : star ? 'right' : undefined) : star ? 'around' : 'left';
+            if (butterfly.fly($('i', counter), land, side)) return;
+            if (known) land(); else plain(from, land);
         })(0);
     }
     // somebody goes somewhere else: what is on its way has arrived
-    function arrive() { clearTimeout(pending); butterfly.leave(); landed = found.length; count(); }
+    function arrive() { clearTimeout(pending); barStays = 0; butterfly.leave(); landed = found.length; count(); }
     // without a butterfly: a small light, from the middle of the picture
     function plain(from, land) {
         const to = $('i', counter).getBoundingClientRect(), a = from.getBoundingClientRect(), s = document.createElement('span');
@@ -262,7 +269,7 @@ window.Explore = (function () {
     window.addEventListener('scroll', function () {
         const y = window.scrollY;
         if (Math.abs(y - lastY) < 8) return;
-        body.classList.toggle('is-reading', !!reading && y > lastY && y > 80);
+        body.classList.toggle('is-reading', !!reading && y > lastY && y > 80 && performance.now() > barStays);
         lastY = y;
     }, { passive: true });
     window.addEventListener('mousemove', function (ev) { if (ev.clientY < 70) body.classList.remove('is-reading'); }, { passive: true });
