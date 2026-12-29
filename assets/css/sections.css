@@ -1411,6 +1411,17 @@ body.in-section {
     pointer-events: none;
 }
 
+/* the butterfly that carries a poem's light (butterfly.js): there for its one flight, and never in the way of a click */
+.butterfly {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
 /* ---------- Vault ---------- */
 
 .vault {
@@ -1530,6 +1541,24 @@ body.in-section {
 
 .is-unlocked .black-hole {
     opacity: 0;
+}
+
+/* while the butterflies fly, the hole is still there, and the words wait until half of the stars are */
+.is-dancing .black-hole {
+    opacity: 0.6;
+}
+
+.constellation-text {
+    transition: opacity 1.2s ease;
+}
+
+.is-waiting .constellation-text {
+    opacity: 0;
+    transition: none;
+}
+
+.is-waiting .constellation-text p {
+    visibility: hidden;
 }
 
 .constellation {

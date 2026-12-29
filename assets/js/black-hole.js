@@ -143,7 +143,8 @@ window.BlackHole = (function () {
         const step = function (now) {
             if (stop) return;
             requestAnimationFrame(step);
-            if (now - drawn < 32) return;
+            // the vault is open: it stands still behind the butterflies, and then it is gone
+            if (now - drawn < 32 || canvas.parentNode.classList.contains('is-unlocked')) return;
             drawn = now;
             if (still()) { last = null; if (shape !== canvas.clientWidth + 'x' + canvas.clientHeight) draw(); return; }
             if (last !== null) H.t += Math.min(0.1, (now - last) / 1000);

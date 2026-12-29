@@ -46,21 +46,50 @@ window.Explore = (function () {
     try { found = (JSON.parse(localStorage.getItem('lights')) || []).map(function (id) { return window.OldLinks[id] || id; }).filter(function (id) { return ALL.indexOf(id) >= 0; }); } catch (e) {}
     let waiting = null;
 
+    let landed = found.length, pending = null;      // how many have arrived at the counter, and one that waits to leave
     function count() {
         counter.hidden = !found.length;
-        counter.innerHTML = '<i></i>' + found.length + ' of ' + ALL.length;
-        counter.setAttribute('aria-label', found.length + ' of ' + ALL.length + ' lights found. Go to the vault');
+        counter.innerHTML = '<i></i>' + landed + ' of ' + ALL.length;
+        counter.setAttribute('aria-label', landed + ' of ' + ALL.length + ' lights found. Go to the vault');
     }
     count();
 
-    // A new light leaves from the picture and flies to the counter
+    // A new light flies to the counter, carried by a butterfly from a bottom corner of the screen (butterfly.js). One flies for
+    // each poem and each project in a visit, also when its light was found before
+    // (an older page kept by a browser does not have that file: then the light flies as a plain one)
+    const flown = [], butterfly = window.Butterfly || { prepare: function () {}, leave: function () {}, soon: function () { return false; }, fly: function () { return false; }, dance: function () { return false; } };
     function light(id, from) {
-        if (found.indexOf(id) >= 0) return;
-        found.push(id);
-        try { localStorage.setItem('lights', JSON.stringify(found)); } catch (e) {}
-        const land = function () { count(); counter.classList.remove('is-new'); void counter.offsetWidth; counter.classList.add('is-new'); };
+        const known = found.indexOf(id) >= 0, flies = flown.indexOf(id) < 0 && !still();
+        if (known && !flies) return;
+        if (flies) flown.push(id);
+        // it is theirs from now on, however far its butterfly comes
+        if (!known) {
+            found.push(id);
+            try { localStorage.setItem('lights', JSON.stringify(found)); } catch (e) {}
+            if (found.length === 1) count();
+        }
+        const number = found.length;
         body.classList.remove('is-reading');
-        if (found.length === 1) { counter.hidden = false; counter.innerHTML = '<i></i>0 of ' + ALL.length; }
+        const land = function () {
+            if (known) return;
+            landed = Math.min(found.length, Math.max(landed, number));
+            count();
+            counter.classList.remove('is-new');
+            void counter.offsetWidth;
+            counter.classList.add('is-new');
+        };
+        if (!flies) { plain(from, land); return; }
+        (function go(tries) {
+            // the one before is still on its way, or the first one is not made yet: a moment
+            if (butterfly.soon() && tries < 25) { butterfly.leave(); clearTimeout(pending); pending = setTimeout(go, 200, tries + 1); return; }
+            // beside the words of a project it flies over the photograph, and the supernova has nothing in front of it
+            if (!butterfly.fly($('i', counter), land, from === stage ? 'left' : id === 'supernova-kenopsia' ? 'right' : undefined) && !known) plain(from, land);
+        })(0);
+    }
+    // somebody goes somewhere else: what is on its way has arrived
+    function arrive() { clearTimeout(pending); butterfly.leave(); landed = found.length; count(); }
+    // without a butterfly: a small light, from the middle of the picture
+    function plain(from, land) {
         const to = $('i', counter).getBoundingClientRect(), a = from.getBoundingClientRect(), s = document.createElement('span');
         if (reduce.matches || !s.animate || !to.width) { land(); return; }
         s.className = 'flying-light';
@@ -208,7 +237,6 @@ window.Explore = (function () {
         const shot = SHOTS[reading.id][best] || [0.5, 0.5, 1], z = shot[2], v = film(reading.i), pad = (1 - Math.min(1, room(v))) * 50;
         const move = function (f, far) { return clamp((0.5 - f) * 100 * z, -far, far).toFixed(1) + '%'; };
         v.style.transform = 'translate(' + move(shot[0], (z - 1) * 50 + pad) + ',' + move(shot[1], (z - 1) * 50) + ') scale(' + z + ')';
-        if (best === list.length - 1) { clearTimeout(waiting); waiting = setTimeout(light, range < 60 ? 9000 : 1400, reading.id, windows[reading.i]); }
     }
     window.addEventListener('scroll', read, { passive: true });
     window.addEventListener('resize', read);
@@ -239,6 +267,7 @@ window.Explore = (function () {
         const i = POEMS.indexOf(id), old = windows.findIndex(function (w) { return w.classList.contains('is-open'); }), v = load(i), first = SHOTS[id][0];
         clearTimeout(waiting);
         clearTimeout(under);
+        arrive();
         reading = null;
         body.classList.remove('is-reading');
         poems.classList.add('is-layered', 'is-turning');
@@ -263,6 +292,7 @@ window.Explore = (function () {
     function openPoem(id) {
         const i = POEMS.indexOf(id), was = reading, turned = i >= 0 && poems.classList.contains('is-turning');
         clearTimeout(waiting);
+        arrive();
         poems.classList.remove('is-turning');
         if (leaving) { leaving.cancel(); leaving = null; }
         if (turned) {
@@ -295,6 +325,7 @@ window.Explore = (function () {
             if (!was) { wide.fill(1); windows.forEach(function (w, k) { rewind(film(k)); }); }
             rest(900);
             run(wallStep);
+            if (!still()) butterfly.prepare();
             if (was && !small.matches && !reduce.matches && wall.animate) wall.animate([{ top: 0, width: '41vw', height: '100vh' }, {}], { duration: 900, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
             // have all of them ready, so pointing at one starts it at once
             if (!small.matches) setTimeout(function () { if (poems.classList.contains('is-shown')) windows.forEach(function (w, k) { load(k); }); }, 1500);
@@ -308,6 +339,9 @@ window.Explore = (function () {
     function begin(id, i) {
         reading = { id: id, i: i, stanzas: $$('#' + id + ' .stanza'), at: null };
         setTimeout(read, 60);
+        // its light is theirs as soon as it is open: few people stay until the last line
+        if (!still()) butterfly.prepare();
+        waiting = setTimeout(light, 600, id, windows[i]);
         // the film after this one is ready before it is asked for
         setTimeout(function () { if (reading && reading.id === id) { const k = (i + 1) % POEMS.length; load(k).load(); } }, 2500);
     }
@@ -381,7 +415,7 @@ window.Explore = (function () {
             window.nameSection(research, story, i > 0);
             if (parts[i + 1] && !small.matches) photo(parts[i + 1]);
         }, 350);
-        if (story) waiting = setTimeout(light, 2600, story.id, small.matches ? $('.story-photo', story) || story : stage);
+        if (story) waiting = setTimeout(light, 600, story.id, small.matches ? $('.story-photo', story) || story : stage);
     }
     window.addEventListener('scroll', follow, { passive: true });
     window.addEventListener('resize', follow);
@@ -390,6 +424,7 @@ window.Explore = (function () {
     let settle = function () {};
     function openStory(item) {
         peek = null;
+        if (!still()) butterfly.prepare();
         research.classList.remove('is-turning');
         pictures();
         const place = function () { return item ? Math.round(item.getBoundingClientRect().top + window.scrollY) : 0; }, top = place();
@@ -477,23 +512,49 @@ window.Explore = (function () {
             d.li.style.visibility = over ? 'hidden' : '';
         });
     }
-    function closeVault() { vault.classList.remove('is-unlocked'); box.hidden = true; }
+    let opened = 0, drawn = 0;
+    function closeVault() { opened++; butterfly.leave(); vault.classList.remove('is-unlocked', 'is-dancing', 'is-waiting'); box.hidden = true; }
     go.addEventListener('click', function (ev) {
         if (found.length < ALL.length) return;
         ev.preventDefault();
+        const mine = ++opened, now = function () { return mine === opened && !box.hidden; };
         vault.classList.add('is-unlocked');
         box.hidden = false;
         window.nameSection(vault, null, true);
         $('h3', box).focus({ preventScroll: true });
-        const start = performance.now();
-        const grow = function (now) {
-            if (box.hidden) return;
-            const p = reduce.matches ? 1 : clamp((now - start) / 5200, 0, 1);
-            draw(p);
-            if (p < 1) requestAnimationFrame(grow);
+        const grow = function (p) {
+            let last = null;
+            vault.classList.remove('is-dancing', 'is-waiting');
+            requestAnimationFrame(function step(t) {
+                if (!now()) return;
+                if (last !== null) p = Math.min(1, p + (t - last) / 5200);
+                last = t;
+                draw(p);
+                if (p < 1) requestAnimationFrame(step);
+            });
         };
-        grow(start);
+        if (still()) { draw(1); return; }
+        // the lights come out as butterflies, fly around, and each one becomes its star
+        vault.classList.add('is-dancing', 'is-waiting');
+        draw(0);
+        (function begin(tries) {
+            if (!now()) return;
+            if (butterfly.soon() && tries < 20) { butterfly.leave(); setTimeout(begin, 200, tries + 1); return; }
+            const w = window.innerWidth, h = window.innerHeight, hole = window.BlackHole.place(w, h), at = sky(), c = $('canvas', box).getBoundingClientRect();
+            const starts = found.map(function (id) { const r = dots[ALL.indexOf(id)].a.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+            const ends = stars().map(function (q) { return [c.left + at.x + q[0] * at.w, c.top + at.y + q[1] * at.h]; });
+            const out = butterfly.dance(starts, ends, [w / 2 + hole.x * w / 2, h / 2 - hole.y * h / 2], function (landed) {
+                if (!now() || landed <= 0) return;
+                vault.classList.remove('is-dancing');
+                if (landed > found.length * 0.45) vault.classList.remove('is-waiting');
+                draw(clamp(landed / (found.length + 0.6), 0, 1));
+            }, function () { if (now() && drawn < 1) grow(drawn); });
+            if (!out) grow(0);
+        })(0);
     });
+    // in a hurry: a click, or the enter key, and they are gone
+    box.addEventListener('click', function () { if (vault.classList.contains('is-waiting')) butterfly.leave(); });
+    box.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.repeat && vault.classList.contains('is-waiting')) butterfly.leave(); });
 
     // Every visited place is a star. Where it lands (both ways from 0 to 1) depends on what was found, and in which order.
     function stars() {
@@ -543,16 +604,20 @@ window.Explore = (function () {
             g.globalAlpha = 1;
         });
     }
-    function draw(p) {
-        const c = $('canvas', box), d = Math.min(2, window.devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight, g = c.getContext('2d');
-        const words = $('.constellation-text').getBoundingClientRect(), beside = w > 700 && w > h * 0.9, x = beside ? words.right + 50 : 0.1 * w;
-        c.width = w * d;
-        c.height = h * d;
-        g.scale(d, d);
-        if (beside) paint(g, x, 0.17 * h, w * 0.94 - x, 0.68 * h, p, 1);
-        else paint(g, x, 0.14 * h, 0.8 * w, words.top - 0.14 * h - 30, p, 0.8);
+    // where the stars have room on the screen: beside the words, or above them
+    function sky() {
+        const c = $('canvas', box), w = c.clientWidth, h = c.clientHeight, words = $('.constellation-text').getBoundingClientRect(), beside = w > 700 && w > h * 0.9, x = beside ? words.right + 50 : 0.1 * w;
+        return beside ? { x: x, y: 0.17 * h, w: w * 0.94 - x, h: 0.68 * h, k: 1 } : { x: x, y: 0.14 * h, w: 0.8 * w, h: words.top - 0.14 * h - 30, k: 0.8 };
     }
-    window.addEventListener('resize', function () { if (!box.hidden) draw(1); });
+    function draw(p) {
+        const c = $('canvas', box), d = Math.min(2, window.devicePixelRatio || 1), g = c.getContext('2d'), at = sky();
+        drawn = p;
+        c.width = c.clientWidth * d;
+        c.height = c.clientHeight * d;
+        g.scale(d, d);
+        paint(g, at.x, at.y, at.w, at.h, p, at.k);
+    }
+    window.addEventListener('resize', function () { if (!box.hidden) draw(drawn); });
     $('.constellation-save').addEventListener('click', function () {
         const c = document.createElement('canvas'), w = c.width = 1600, h = c.height = 1000, g = c.getContext('2d');
         g.fillStyle = '#201919';
@@ -580,6 +645,7 @@ window.Explore = (function () {
     });
     $('.constellation-again').addEventListener('click', function () {
         found = [];
+        landed = 0;
         try { localStorage.removeItem('lights'); } catch (e) {}
         count();
         closeVault();
@@ -619,10 +685,11 @@ window.Explore = (function () {
         posters();
         if (section === poems) return openPoem(item && item.id);
         if (section === research) return openStory(item);
-        if (section === vault) { closeVault(); fillVault(); run(orbitStep); }
+        if (section === vault) { closeVault(); fillVault(); run(orbitStep); if (found.length === ALL.length && !still()) butterfly.prepare(); }
         return null;
     }
     function leave() {
+        arrive();
         run(null);
         clearTimeout(waiting);
         play(-1);
